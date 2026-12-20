@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
@@ -13,10 +13,18 @@ const inter = Inter({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  colorScheme: "light",
+  themeColor: "#ffffff",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: SITE_CONFIG.defaultTitle,
   description: SITE_CONFIG.defaultDescription,
+  other: {
+    "color-scheme": "light only",
+  },
   alternates: {
     canonical: "/",
   },
@@ -60,8 +68,12 @@ const ORGANIZATION_JSON_LD = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} h-full`}>
-      <body className="font-sans bg-white text-deep-navy min-h-full flex flex-col">
+    <html
+      lang="en"
+      className={`${inter.variable} light h-full bg-white`}
+      style={{ colorScheme: "light" }}
+    >
+      <body className="font-sans bg-white text-[#0B1F33] min-h-full flex flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

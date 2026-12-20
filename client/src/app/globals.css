@@ -1,6 +1,11 @@
 @import "tailwindcss";
 
+/* Disable OS-driven prefers-color-scheme dark variant in Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
+  color-scheme: light only;
+
   /* Core Brand & Surface Palette */
   --color-deep-navy: #0b1f33;
   --color-tech-teal: #006d77;
@@ -71,7 +76,9 @@
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: light only;
+    background-color: #ffffff;
+    color: #0b1f33;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -79,8 +86,8 @@
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: #ffffff;
+    color: #0b1f33;
     font-family: var(--font-sans);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     line-height: 1.625;
