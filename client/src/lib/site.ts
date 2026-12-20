@@ -1,8 +1,25 @@
 const DEFAULT_SITE_URL = "https://maventech.example";
 
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || DEFAULT_SITE_URL
-).replace(/\/+$/, "");
+function resolveSiteUrl(): string {
+  const explicitUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (explicitUrl) {
+    return explicitUrl.replace(/\/+$/, "");
+  }
+
+  const vercelUrl = (
+    process.env.NEXT_PUBLIC_VERCEL_URL ?? process.env.VERCEL_URL
+  )?.trim();
+  if (vercelUrl) {
+    const normalized = vercelUrl.startsWith("http")
+      ? vercelUrl
+      : `https://${vercelUrl}`;
+    return normalized.replace(/\/+$/, "");
+  }
+
+  return DEFAULT_SITE_URL;
+}
+
+export const SITE_URL = resolveSiteUrl();
 
 export const SITE_CONFIG = {
   name: "Maven Tech",

@@ -61,7 +61,7 @@ export function MavenLogo({
         aria-hidden={markOnly ? undefined : true}
         width={64}
         height={64}
-        priority={!markOnly}
+        preload={!markOnly}
         className={cn(styles.mark, "shrink-0 object-contain")}
       />
 
