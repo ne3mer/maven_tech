@@ -5,7 +5,11 @@
 
 :root {
   color-scheme: light only;
+  --background: #ffffff;
+  --foreground: #0b1f33;
+}
 
+@theme {
   /* Core Brand & Surface Palette */
   --color-deep-navy: #0b1f33;
   --color-tech-teal: #006d77;
@@ -30,42 +34,9 @@
   --color-border-dark: rgba(255, 255, 255, 0.14);
   --color-on-dark-muted: #cbd5e1;
 
+  /* Semantic Defaults */
   --color-background: #ffffff;
   --color-foreground: #0b1f33;
-}
-
-@theme inline {
-  /* Core Brand & Surface Palette */
-  --color-deep-navy: var(--color-deep-navy);
-  --color-tech-teal: var(--color-tech-teal);
-  --color-tech-teal-hover: var(--color-tech-teal-hover);
-  --color-bright-teal: var(--color-bright-teal);
-  --color-light-surface: var(--color-light-surface);
-  --color-white: var(--color-white);
-  --color-slate: var(--color-slate);
-
-  /* Supporting Micro-Accent Tints */
-  --color-ice-teal: var(--color-ice-teal);
-  --color-sky-slate: var(--color-sky-slate);
-  --color-tonal-pill: var(--color-tonal-pill);
-  --color-crisp-indigo: var(--color-crisp-indigo);
-  --color-indigo-soft: var(--color-indigo-soft);
-  --color-warm-amber: var(--color-warm-amber);
-  --color-amber-soft: var(--color-amber-soft);
-
-  /* Structural Borders & On-Dark Contrast */
-  --color-border-subtle: var(--color-border-subtle);
-  --color-border-strong: var(--color-border-strong);
-  --color-border-dark: var(--color-border-dark);
-  --color-on-dark-muted: var(--color-on-dark-muted);
-
-  /* Semantic Defaults */
-  --color-background: var(--color-background);
-  --color-foreground: var(--color-foreground);
-
-  /* Typography */
-  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
-    "Segoe UI", Roboto, sans-serif;
 
   /* Container & Restrained Radius Scale (8px–14px) */
   --container-site: 77.5rem; /* 1240px within 1200–1280px */
@@ -74,11 +45,22 @@
   --radius-panel: 0.875rem; /* 14px */
 }
 
+@theme inline {
+  /* Typography (maps external next/font variable --font-inter) */
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+}
+
+/* Hard Light Mode lock for iOS Safari / OS Dark Mode */
+html,
+body {
+  background-color: #ffffff !important;
+  color: #0b1f33 !important;
+  color-scheme: light only !important;
+}
+
 @layer base {
   html {
-    color-scheme: light only;
-    background-color: #ffffff;
-    color: #0b1f33;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -86,8 +68,6 @@
   }
 
   body {
-    background-color: #ffffff;
-    color: #0b1f33;
     font-family: var(--font-sans);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     line-height: 1.625;

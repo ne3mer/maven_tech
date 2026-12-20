@@ -14,7 +14,7 @@ const inter = Inter({
 });
 
 export const viewport: Viewport = {
-  colorScheme: "light",
+  colorScheme: "only light",
   themeColor: "#ffffff",
 };
 
@@ -22,9 +22,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
   title: SITE_CONFIG.defaultTitle,
   description: SITE_CONFIG.defaultDescription,
-  other: {
-    "color-scheme": "light only",
-  },
   alternates: {
     canonical: "/",
   },
@@ -66,14 +63,26 @@ const ORGANIZATION_JSON_LD = {
   },
 } as const;
 
+const LIGHT_ROOT_STYLE = {
+  backgroundColor: "#ffffff",
+  color: "#0B1F33",
+  colorScheme: "light only",
+} as const;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       className={`${inter.variable} light h-full bg-white`}
-      style={{ colorScheme: "light" }}
+      style={LIGHT_ROOT_STYLE}
     >
-      <body className="font-sans bg-white text-[#0B1F33] min-h-full flex flex-col">
+      <head>
+        <meta name="color-scheme" content="light only" />
+      </head>
+      <body
+        className="font-sans bg-white text-[#0B1F33] min-h-full flex flex-col"
+        style={LIGHT_ROOT_STYLE}
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -82,7 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         <Providers>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 bg-white">{children}</main>
           <Footer />
         </Providers>
       </body>
