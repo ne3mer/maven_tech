@@ -28,6 +28,12 @@ All colors are configured as CSS custom properties and Tailwind v4 theme tokens 
 | **White** | `#FFFFFF` | `bg-white`, `text-white` | Primary page canvas, cards, form containers, elevated content surfaces |
 | **Slate** | `#64748B` | `text-slate`, `border-slate` | Secondary body copy, muted captions, form labels/helper text, subtle iconography |
 
+### Luminous Artwork Spectrum (Focal Graphic Modules Only)
+While all UI chrome (`MavenLogo`, buttons, headings, body copy, Navbar, Footer, forms, and borders) stays strictly within Maven Tech's calm core palette (`#0B1F33`, `#006D77`, `#00B3A4`, `#F4F7F9`, `#FFFFFF`, `#64748B`), our four signature generative visual centerpieces (`FluidRibbon`, Bento art studies, `ParticleGlobe`, and `RadialBurst`) may draw from a disciplined **Luminous Artwork Spectrum** for rich optical depth:
+- **Electric Cyan / Aqua (`#06B6D4` / `#22D3EE`):** Luminous highlights, ribbon crests, and orbital arc accents.
+- **Vivid Cobalt / Indigo (`#2563EB` / `#4F46E5`):** Deep chromatic folds, cool radial washes, and integration route nodes.
+- **Warm Amber / Coral (`#F59E0B` / `#FB7185` — 5–10% accent only):** Restrained warm-vs-cool contrast on a single outer ribbon strand, corner glow, horizon core, or pulse dot—never used on UI controls, headings, or full surfaces.
+
 ### Supporting Micro-Accent Tints (Controlled Visual Depth Only)
 To keep interfaces crisp and tactile without introducing loud gradients or off-brand color washes, the following restrained supporting tints are permitted **strictly for small icon badges, diagram nodes, progress connectors, and tiny status indicators**:
 - **Ice Teal (`#E6F7F5` / `bg-ice-teal`):** Soft tinted badge fills paired with Tech Teal (`#006D77`) icons or pills.

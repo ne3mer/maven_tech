@@ -3,14 +3,14 @@
 import { type RefObject, useEffect, useRef } from "react";
 
 export interface RadialBurstPointer {
-  x: number; // Normalized 0..1 within section
-  y: number; // Normalized 0..1 within section
+  x: number;
+  y: number;
   active: boolean;
-  velocity: number; // Smoothed cursor speed impulse
+  velocity: number;
 }
 
 interface RaySpec {
-  angle: number; // Radians fanning upward (-PI to 0)
+  angle: number;
   lengthScale: number;
   baseAlpha: number;
   width: number;
@@ -20,22 +20,30 @@ interface RaySpec {
 
 interface PhotonSpec {
   rayIndex: number;
-  progress: number; // 0 (horizon) -> 1 (outer edge)
+  progress: number;
   speed: number;
   size: number;
   color: string;
   alpha: number;
 }
 
+// Luminous Artwork Spectrum: Bright Teal, Electric Cyan, Soft Cobalt-Blue, Crisp White
 const RAY_COLORS = [
   "rgba(0, 179, 164, 1)", // Bright Teal
-  "rgba(45, 212, 191, 1)", // Luminous Cyan
-  "rgba(0, 109, 119, 1)", // Tech Teal
-  "rgba(124, 235, 224, 1)", // Aqua
-  "rgba(255, 255, 255, 0.85)", // Soft White core ray
+  "rgba(34, 211, 238, 1)", // Electric Cyan
+  "rgba(6, 182, 212, 1)", // Cyan
+  "rgba(59, 130, 246, 0.92)", // Soft Cobalt-Blue
+  "rgba(99, 102, 241, 0.78)", // Crisp Indigo ray
+  "rgba(255, 255, 255, 0.85)", // Crisp White core ray
 ] as const;
 
-const PHOTON_COLORS = ["#00B3A4", "#5EEAD4", "#7CEBE0", "#FFFFFF"] as const;
+const PHOTON_COLORS = [
+  "#00B3A4",
+  "#22D3EE",
+  "#38BDF8",
+  "#60A5FA",
+  "#FFFFFF",
+] as const;
 
 function createSeededRandom(seed: number) {
   let s = seed >>> 0;
@@ -52,6 +60,10 @@ function angleDelta(a: number, b: number) {
   return diff;
 }
 
+/**
+ * Meditative, water-like mouse-reactive radial light horizon enriched with
+ * Bright Teal, Electric Cyan, soft Cobalt-Blue, crisp white, and a subtle warm horizon core.
+ */
 export function RadialBurst({
   className,
   pointerRef,
@@ -71,7 +83,7 @@ export function RadialBurst({
     let prefersReducedMotion = motionQuery.matches;
 
     const rand = createSeededRandom(202604);
-    const rayCount = 72;
+    const rayCount = 70;
     const rays: RaySpec[] = [];
 
     for (let i = 0; i < rayCount; i++) {
@@ -83,23 +95,29 @@ export function RadialBurst({
       rays.push({
         angle: baseAngle + jitter,
         lengthScale: 0.74 + rand() * 0.44,
-        baseAlpha: 0.07 + centerWeight * 0.16 + rand() * 0.08,
-        width: 0.65 + rand() * 0.75,
+        baseAlpha: 0.07 + centerWeight * 0.16 + rand() * 0.07,
+        width: 0.62 + rand() * 0.68,
         color: RAY_COLORS[Math.floor(rand() * RAY_COLORS.length)],
         phase: rand() * Math.PI * 2,
       });
     }
 
-    const photonCount = 34;
+    const photonCount = 26;
     const photons: PhotonSpec[] = [];
     for (let i = 0; i < photonCount; i++) {
+      // Reserve ~10% of photons for subtle warm Amber/Coral focal sparkles
+      const isWarmAccent = i % 10 === 3;
       photons.push({
         rayIndex: Math.floor(rand() * rayCount),
         progress: rand(),
-        speed: 0.0022 + rand() * 0.0038,
-        size: 1.2 + rand() * 1.4,
-        color: PHOTON_COLORS[Math.floor(rand() * PHOTON_COLORS.length)],
-        alpha: 0.55 + rand() * 0.42,
+        speed: 0.00085 + rand() * 0.0014,
+        size: 1.2 + rand() * 1.2,
+        color: isWarmAccent
+          ? i % 2 === 0
+            ? "#F59E0B"
+            : "#FB7185"
+          : PHOTON_COLORS[Math.floor(rand() * PHOTON_COLORS.length)],
+        alpha: 0.5 + rand() * 0.4,
       });
     }
 
@@ -110,7 +128,6 @@ export function RadialBurst({
     let rafId: number | null = null;
     let isVisible = true;
 
-    // Smoothly interpolated pointer state (zero React re-renders)
     let smoothX = 0.5;
     let smoothY = 0.5;
     let smoothHover = 0;
@@ -133,41 +150,55 @@ export function RadialBurst({
 
       ctx.clearRect(0, 0, width, height);
 
-      // Origin smoothly shifts horizontally & subtly vertically with cursor
-      const originX = width * 0.5 + (smoothX - 0.5) * width * 0.3 * smoothHover;
+      const originX = width * 0.5 + (smoothX - 0.5) * width * 0.24 * smoothHover;
       const originY =
-        height * 1.15 + (smoothY - 0.5) * height * 0.14 * smoothHover;
+        height * 1.16 + (smoothY - 0.5) * height * 0.12 * smoothHover;
       const maxRayLen = Math.hypot(width * 0.72, height * 1.32);
 
       const cursorPxX = smoothX * width;
       const cursorPxY = smoothY * height;
       const cursorAngle = Math.atan2(cursorPxY - originY, cursorPxX - originX);
 
-      // Soft luminous horizon core glow tracking the shifted focal point
+      // Luminous outer Cyan + Cobalt + Teal horizon bloom
       const horizonGlow = ctx.createRadialGradient(
         originX,
         originY,
         8,
         originX,
         originY,
-        Math.max(width * 0.56, height * 1.1)
+        Math.max(width * 0.58, height * 1.15)
       );
       horizonGlow.addColorStop(
         0,
-        `rgba(124, 235, 224, ${(0.34 + smoothHover * 0.1).toFixed(3)})`
+        `rgba(34, 211, 238, ${(0.34 + smoothHover * 0.08).toFixed(3)})`
       );
       horizonGlow.addColorStop(
         0.24,
-        `rgba(0, 179, 164, ${(0.2 + smoothHover * 0.06).toFixed(3)})`
+        `rgba(0, 179, 164, ${(0.22 + smoothHover * 0.06).toFixed(3)})`
       );
-      horizonGlow.addColorStop(0.55, "rgba(0, 109, 119, 0.10)");
+      horizonGlow.addColorStop(0.52, "rgba(37, 99, 235, 0.12)");
       horizonGlow.addColorStop(1, "rgba(11, 31, 51, 0)");
       ctx.fillStyle = horizonGlow;
       ctx.fillRect(0, 0, width, height);
 
-      // Subtle interactive cursor spotlight glow in Aqua/Teal
+      // Very faint warm Amber/Coral glow tucked strictly at the bottom-center origin
+      const warmCore = ctx.createRadialGradient(
+        originX,
+        originY,
+        4,
+        originX,
+        originY,
+        Math.min(width * 0.24, height * 0.52)
+      );
+      warmCore.addColorStop(0, "rgba(245, 158, 11, 0.16)");
+      warmCore.addColorStop(0.45, "rgba(251, 113, 133, 0.07)");
+      warmCore.addColorStop(1, "rgba(11, 31, 51, 0)");
+      ctx.fillStyle = warmCore;
+      ctx.fillRect(0, 0, width, height);
+
+      // Interactive cursor spotlight glow in Electric Cyan / Cobalt
       if (smoothHover > 0.01) {
-        const cursorRadius = Math.max(180, Math.min(width, height) * 0.55);
+        const cursorRadius = Math.max(200, Math.min(width, height) * 0.58);
         const cursorGlow = ctx.createRadialGradient(
           cursorPxX,
           cursorPxY,
@@ -178,18 +209,17 @@ export function RadialBurst({
         );
         cursorGlow.addColorStop(
           0,
-          `rgba(124, 235, 224, ${(0.15 * smoothHover).toFixed(3)})`
+          `rgba(34, 211, 238, ${(0.14 * smoothHover).toFixed(3)})`
         );
         cursorGlow.addColorStop(
-          0.45,
-          `rgba(0, 179, 164, ${(0.07 * smoothHover).toFixed(3)})`
+          0.48,
+          `rgba(59, 130, 246, ${(0.06 * smoothHover).toFixed(3)})`
         );
         cursorGlow.addColorStop(1, "rgba(11, 31, 51, 0)");
         ctx.fillStyle = cursorGlow;
         ctx.fillRect(0, 0, width, height);
       }
 
-      // Compute dynamic per-ray angles & cursor proximity illumination
       const dynamicAngles: number[] = new Array(rayCount);
       const dynamicBoosts: number[] = new Array(rayCount);
 
@@ -198,43 +228,40 @@ export function RadialBurst({
         const delta = angleDelta(cursorAngle, ray.angle);
         const absDelta = Math.abs(delta);
 
-        // Smooth Gaussian spotlight around cursor angle (~22 deg half-width)
         const proximity =
-          smoothHover * Math.exp(-(absDelta * absDelta) / 0.12);
-
-        // Gentle magnetic attraction toward cursor direction
-        const bend = delta * proximity * 0.14;
+          smoothHover * Math.exp(-(absDelta * absDelta) / 0.16);
+        const bend = delta * proximity * 0.1;
         const finalAngle = ray.angle + bend;
 
         dynamicAngles[i] = finalAngle;
         dynamicBoosts[i] = proximity;
 
-        const len = maxRayLen * (ray.lengthScale + proximity * 0.14);
+        const len = maxRayLen * (ray.lengthScale + proximity * 0.1);
         const endX = originX + Math.cos(finalAngle) * len;
         const endY = originY + Math.sin(finalAngle) * len;
 
-        const breathe = 0.8 + 0.2 * Math.sin(time * 0.9 + ray.phase);
+        const breathe = 0.84 + 0.16 * Math.sin(time * 0.36 + ray.phase);
         const alpha = Math.min(
-          0.82,
-          ray.baseAlpha * breathe + proximity * 0.42
+          0.78,
+          ray.baseAlpha * breathe + proximity * 0.36
         );
 
         const rayGrad = ctx.createLinearGradient(originX, originY, endX, endY);
-        rayGrad.addColorStop(0, "rgba(124, 235, 224, 0)");
+        rayGrad.addColorStop(0, "rgba(34, 211, 238, 0)");
         rayGrad.addColorStop(
-          0.18,
-          proximity > 0.35 ? "rgba(124, 235, 224, 1)" : ray.color
+          0.2,
+          proximity > 0.38 ? "rgba(34, 211, 238, 0.96)" : ray.color
         );
         rayGrad.addColorStop(
-          0.72,
-          proximity > 0.5 ? "rgba(255, 255, 255, 0.92)" : ray.color
+          0.74,
+          proximity > 0.55 ? "rgba(255, 255, 255, 0.90)" : ray.color
         );
         rayGrad.addColorStop(1, "rgba(11, 31, 51, 0)");
 
         ctx.save();
         ctx.globalAlpha = alpha;
         ctx.strokeStyle = rayGrad;
-        ctx.lineWidth = ray.width + proximity * 0.95;
+        ctx.lineWidth = ray.width + proximity * 0.75;
         ctx.beginPath();
         ctx.moveTo(originX, originY);
         ctx.lineTo(endX, endY);
@@ -242,15 +269,14 @@ export function RadialBurst({
         ctx.restore();
       }
 
-      // Draw traveling photon dots along the live bent rays
       for (const photon of photons) {
         const ray = rays[photon.rayIndex];
         const finalAngle = dynamicAngles[photon.rayIndex];
         const boost = dynamicBoosts[photon.rayIndex];
 
-        const len = maxRayLen * (ray.lengthScale + boost * 0.14);
+        const len = maxRayLen * (ray.lengthScale + boost * 0.1);
         const dist = photon.progress * len;
-        const tailLen = 22 + boost * 18 + smoothVelocity * 16;
+        const tailLen = 20 + boost * 15 + smoothVelocity * 10;
         const tailDist = Math.max(0, dist - tailLen);
 
         const px = originX + Math.cos(finalAngle) * dist;
@@ -261,25 +287,25 @@ export function RadialBurst({
         const edgeFade = Math.sin(
           Math.min(1, Math.max(0, photon.progress)) * Math.PI
         );
-        const alpha = Math.min(1, (photon.alpha + boost * 0.35) * edgeFade);
+        const alpha = Math.min(0.98, (photon.alpha + boost * 0.32) * edgeFade);
         if (alpha <= 0.02) continue;
 
         ctx.save();
         ctx.globalAlpha = alpha;
 
         const tailGrad = ctx.createLinearGradient(tx, ty, px, py);
-        tailGrad.addColorStop(0, "rgba(94, 234, 212, 0)");
-        tailGrad.addColorStop(1, boost > 0.45 ? "#FFFFFF" : photon.color);
+        tailGrad.addColorStop(0, "rgba(34, 211, 238, 0)");
+        tailGrad.addColorStop(1, boost > 0.52 ? "#FFFFFF" : photon.color);
         ctx.strokeStyle = tailGrad;
-        ctx.lineWidth = photon.size * (0.9 + boost * 0.35);
+        ctx.lineWidth = photon.size * (0.88 + boost * 0.28);
         ctx.beginPath();
         ctx.moveTo(tx, ty);
         ctx.lineTo(px, py);
         ctx.stroke();
 
-        ctx.fillStyle = boost > 0.5 ? "#FFFFFF" : photon.color;
+        ctx.fillStyle = boost > 0.58 ? "#FFFFFF" : photon.color;
         ctx.beginPath();
-        ctx.arc(px, py, photon.size * (1 + boost * 0.35), 0, Math.PI * 2);
+        ctx.arc(px, py, photon.size * (1 + boost * 0.28), 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
@@ -291,28 +317,26 @@ export function RadialBurst({
         return;
       }
 
-      // Smooth spring-like lerp toward live pointer coordinates
       const pointer = pointerRef?.current;
       const targetX = pointer?.active ? pointer.x : 0.5;
       const targetY = pointer?.active ? pointer.y : 0.5;
       const targetHover = pointer?.active ? 1 : 0;
       const targetVel = pointer?.active ? pointer.velocity : 0;
 
-      smoothX += (targetX - smoothX) * 0.09;
-      smoothY += (targetY - smoothY) * 0.09;
-      smoothHover += (targetHover - smoothHover) * 0.08;
-      smoothVelocity += (targetVel - smoothVelocity) * 0.12;
+      smoothX += (targetX - smoothX) * 0.032;
+      smoothY += (targetY - smoothY) * 0.032;
+      smoothHover += (targetHover - smoothHover) * 0.028;
+      smoothVelocity += (targetVel - smoothVelocity) * 0.05;
 
       if (pointer) {
-        pointer.velocity *= 0.88;
+        pointer.velocity *= 0.92;
       }
 
-      time += 0.016;
+      time += 0.014;
 
-      // Advance photons with subtle speed boost near active cursor rays
-      const originX = width * 0.5 + (smoothX - 0.5) * width * 0.3 * smoothHover;
+      const originX = width * 0.5 + (smoothX - 0.5) * width * 0.24 * smoothHover;
       const originY =
-        height * 1.15 + (smoothY - 0.5) * height * 0.14 * smoothHover;
+        height * 1.16 + (smoothY - 0.5) * height * 0.12 * smoothHover;
       const cursorAngle = Math.atan2(
         smoothY * height - originY,
         smoothX * width - originX
@@ -321,14 +345,13 @@ export function RadialBurst({
       for (const photon of photons) {
         const ray = rays[photon.rayIndex];
         const delta = Math.abs(angleDelta(cursorAngle, ray.angle));
-        const proximity = smoothHover * Math.exp(-(delta * delta) / 0.12);
-        const speedMultiplier = 1 + proximity * 1.45 + smoothVelocity * 0.9;
+        const proximity = smoothHover * Math.exp(-(delta * delta) / 0.16);
+        const speedMultiplier = 1 + proximity * 0.85 + smoothVelocity * 0.45;
 
         photon.progress += photon.speed * speedMultiplier;
         if (photon.progress >= 1) {
           photon.progress = 0.03;
-          // Slightly bias respawned photons toward active cursor quadrant when hovering
-          if (smoothHover > 0.45 && Math.random() < 0.45) {
+          if (smoothHover > 0.45 && Math.random() < 0.38) {
             const norm = (-cursorAngle / Math.PI - 0.04) / 0.92;
             const targetIdx = Math.round(
               Math.min(1, Math.max(0, norm)) * (rayCount - 1)
@@ -398,11 +421,5 @@ export function RadialBurst({
     };
   }, [pointerRef]);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className={className}
-    />
-  );
+  return <canvas ref={canvasRef} aria-hidden="true" className={className} />;
 }

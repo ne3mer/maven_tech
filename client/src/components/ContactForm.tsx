@@ -149,11 +149,11 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-panel border border-tech-teal/30 bg-white p-6 sm:p-8 shadow-ambient space-y-5"
+        className="rounded-panel border border-tech-teal/25 bg-white p-7 sm:p-9 shadow-ambient space-y-5"
       >
         <div className="flex items-start gap-3.5">
           <span
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control border border-tech-teal/20 bg-ice-teal text-tech-teal"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-ice-teal text-tech-teal"
             aria-hidden="true"
           >
             <CheckCircle2 className="h-5 w-5" strokeWidth={1.75} />
@@ -198,7 +198,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-panel border border-border-subtle bg-white p-6 sm:p-8 shadow-ambient space-y-6"
+      className="rounded-panel border border-border-subtle/75 bg-white p-7 sm:p-9 shadow-ambient space-y-6"
     >
       {/* Hidden Honeypot Field for Basic Spam Filtering */}
       <div

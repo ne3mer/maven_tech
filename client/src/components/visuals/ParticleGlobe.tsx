@@ -6,48 +6,56 @@ interface SpherePoint {
   x: number;
   y: number;
   z: number;
-  tone: "navy" | "teal" | "bright";
+  tone: "navy" | "teal" | "cyan" | "cobalt";
 }
 
 interface ArcConnection {
-  from: [number, number]; // [latDeg, lonDeg]
+  from: [number, number];
   to: [number, number];
-  strokeColor: string;
+  gradStart: string;
+  gradEnd: string;
   glowColor: string;
-  dotColor: string;
+  hubColor: string;
+  pulseColor: string;
   speed: number;
   offset: number;
 }
 
 const ARC_CONNECTIONS: readonly ArcConnection[] = [
-  // Central Europe -> Western Europe Hub
+  // Electric Cyan -> Vivid Indigo arc
   {
     from: [47.5, 19.0],
     to: [51.5, -0.1],
-    strokeColor: "rgba(0, 179, 164, 0.92)",
-    glowColor: "rgba(0, 179, 164, 0.22)",
-    dotColor: "#00B3A4",
-    speed: 0.24,
+    gradStart: "#22D3EE",
+    gradEnd: "#4F46E5",
+    glowColor: "rgba(34, 211, 238, 0.24)",
+    hubColor: "#06B6D4",
+    pulseColor: "#22D3EE",
+    speed: 0.11,
     offset: 0.0,
   },
-  // Central Europe -> North America Cloud Node
+  // Tech Teal -> subtle Warm Coral/Amber pulse arc (warm-vs-cool focal contrast)
   {
     from: [47.5, 19.0],
     to: [40.7, -74.0],
-    strokeColor: "rgba(37, 99, 235, 0.82)",
-    glowColor: "rgba(37, 99, 235, 0.18)",
-    dotColor: "#2563EB",
-    speed: 0.19,
+    gradStart: "#00B3A4",
+    gradEnd: "#F59E0B",
+    glowColor: "rgba(0, 179, 164, 0.22)",
+    hubColor: "#FB7185",
+    pulseColor: "#F59E0B",
+    speed: 0.088,
     offset: 0.36,
   },
-  // Central Europe -> Nordics / API Hub
+  // Vivid Cobalt -> Electric Cyan arc
   {
     from: [47.5, 19.0],
     to: [59.3, 18.0],
-    strokeColor: "rgba(0, 109, 119, 0.90)",
-    glowColor: "rgba(0, 109, 119, 0.20)",
-    dotColor: "#2DD4BF",
-    speed: 0.27,
+    gradStart: "#2563EB",
+    gradEnd: "#06B6D4",
+    glowColor: "rgba(37, 99, 235, 0.22)",
+    hubColor: "#2563EB",
+    pulseColor: "#22D3EE",
+    speed: 0.125,
     offset: 0.68,
   },
 ];
@@ -70,9 +78,18 @@ function generateFibonacciSphere(count: number): SpherePoint[] {
     const x = Math.cos(theta) * radiusAtY;
     const z = Math.sin(theta) * radiusAtY;
 
+    // Base Deep Navy & Tech Teal matrix with subtle Electric Cyan & Vivid Cobalt clusters
     const band = Math.sin(x * 3.1 + y * 2.3) * Math.cos(z * 2.7);
-    const tone: SpherePoint["tone"] =
-      band > 0.3 ? "bright" : band > -0.18 ? "teal" : "navy";
+    const routeAccent = Math.sin(x * 5.2 - y * 4.1 + z * 3.6);
+
+    let tone: SpherePoint["tone"] = "navy";
+    if (routeAccent > 0.78) {
+      tone = "cobalt";
+    } else if (band > 0.32) {
+      tone = "cyan";
+    } else if (band > -0.18) {
+      tone = "teal";
+    }
 
     points.push({ x, y, z, tone });
   }
@@ -80,6 +97,10 @@ function generateFibonacciSphere(count: number): SpherePoint[] {
   return points;
 }
 
+/**
+ * Serene, slow-rotating 980-dot particle globe with Luminous Artwork Spectrum accents
+ * (Deep Navy & Tech Teal base, Electric Cyan & Cobalt nodes, gradient integration arcs).
+ */
 export function ParticleGlobe({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const interactionRef = useRef({
@@ -116,10 +137,10 @@ export function ParticleGlobe({ className }: { className?: string }) {
       interactionRef.current.lastClientX = event.clientX;
       interactionRef.current.lastClientY = event.clientY;
 
-      interactionRef.current.dragVelocityY = dx * 0.0085;
+      interactionRef.current.dragVelocityY = dx * 0.0055;
       interactionRef.current.dragTiltOffset = Math.max(
-        -0.45,
-        Math.min(0.45, interactionRef.current.dragTiltOffset + dy * 0.004)
+        -0.4,
+        Math.min(0.4, interactionRef.current.dragTiltOffset + dy * 0.003)
       );
     }
   }
@@ -151,7 +172,7 @@ export function ParticleGlobe({ className }: { className?: string }) {
     let height = 0;
     let dpr = 1;
     let angle = -0.35;
-    let smoothTilt = 0.28;
+    let smoothTilt = 0.26;
     let arcTime = 0.25;
     let rafId: number | null = null;
     let isVisible = true;
@@ -203,26 +224,27 @@ export function ParticleGlobe({ className }: { className?: string }) {
       ctx.clearRect(0, 0, width, height);
 
       const cx = width * 0.5;
-      const cy = height * 0.48;
+      const cy = height * 0.5;
       const radius = Math.min(width, height) * 0.4;
 
+      // Crisp Electric Cyan & Cobalt ambient halo behind the sphere
       const halo = ctx.createRadialGradient(
         cx,
         cy,
-        radius * 0.15,
+        radius * 0.14,
         cx,
         cy,
-        radius * 1.32
+        radius * 1.35
       );
-      halo.addColorStop(0, "rgba(230, 247, 245, 0.85)");
-      halo.addColorStop(0.55, "rgba(239, 246, 255, 0.42)");
+      halo.addColorStop(0, "rgba(34, 211, 238, 0.22)");
+      halo.addColorStop(0.5, "rgba(37, 99, 235, 0.08)");
       halo.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(cx, cy, radius * 1.32, 0, Math.PI * 2);
+      ctx.arc(cx, cy, radius * 1.35, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.strokeStyle = "rgba(11, 31, 51, 0.11)";
+      ctx.strokeStyle = "rgba(11, 31, 51, 0.08)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(cx, cy, radius * 1.03, 0, Math.PI * 2);
@@ -238,18 +260,20 @@ export function ParticleGlobe({ className }: { className?: string }) {
         const depthNorm = (dot.z + 1) * 0.5;
         const isFront = dot.z >= 0;
         const alpha = isFront
-          ? 0.28 + Math.pow(dot.z, 0.82) * 0.7
-          : 0.03 + Math.pow(depthNorm * 2, 2.2) * 0.12;
+          ? 0.26 + Math.pow(dot.z, 0.82) * 0.72
+          : 0.025 + Math.pow(depthNorm * 2, 2.2) * 0.1;
         const dotRadius = isFront
-          ? 1.15 + dot.z * 0.95
-          : 0.65 + depthNorm * 0.65;
+          ? 1.12 + dot.z * 0.92
+          : 0.65 + depthNorm * 0.6;
 
-        if (dot.tone === "bright") {
-          ctx.fillStyle = `rgba(0, 179, 164, ${alpha.toFixed(3)})`;
+        if (dot.tone === "cyan") {
+          ctx.fillStyle = `rgba(6, 182, 212, ${alpha.toFixed(3)})`;
+        } else if (dot.tone === "cobalt") {
+          ctx.fillStyle = `rgba(37, 99, 235, ${alpha.toFixed(3)})`;
         } else if (dot.tone === "teal") {
           ctx.fillStyle = `rgba(0, 109, 119, ${alpha.toFixed(3)})`;
         } else {
-          ctx.fillStyle = `rgba(11, 31, 51, ${Math.min(1, alpha * 1.02).toFixed(3)})`;
+          ctx.fillStyle = `rgba(11, 31, 51, ${Math.min(1, alpha).toFixed(3)})`;
         }
 
         ctx.beginPath();
@@ -257,6 +281,7 @@ export function ParticleGlobe({ className }: { className?: string }) {
         ctx.fill();
       }
 
+      // Vibrant gradient integration arcs
       for (const arc of ARC_CONNECTIONS) {
         const vA = latLonToVec(arc.from[0], arc.from[1]);
         const vB = latLonToVec(arc.to[0], arc.to[1]);
@@ -270,7 +295,7 @@ export function ParticleGlobe({ className }: { className?: string }) {
           const ly = vA[1] * (1 - u) + vB[1] * u;
           const lz = vA[2] * (1 - u) + vB[2] * u;
           const len = Math.hypot(lx, ly, lz) || 1;
-          const altitude = 1 + Math.sin(u * Math.PI) * 0.27;
+          const altitude = 1 + Math.sin(u * Math.PI) * 0.26;
           curvePts.push(
             project(
               (lx / len) * altitude,
@@ -286,13 +311,17 @@ export function ParticleGlobe({ className }: { className?: string }) {
         }
 
         const midZ = curvePts[Math.floor(arcSteps / 2)].z;
-        const arcVis = Math.max(0.16, Math.min(1, (midZ + 0.52) / 1.05));
+        const arcVis = Math.max(0.16, Math.min(1, (midZ + 0.52) / 1.04));
+
+        const startNode = curvePts[0];
+        const endNode = curvePts[curvePts.length - 1];
 
         ctx.save();
         ctx.globalAlpha = arcVis;
 
+        // Soft contrast under-glow
         ctx.beginPath();
-        ctx.moveTo(curvePts[0].sx, curvePts[0].sy);
+        ctx.moveTo(startNode.sx, startNode.sy);
         for (let i = 1; i < curvePts.length; i++) {
           ctx.lineTo(curvePts[i].sx, curvePts[i].sy);
         }
@@ -301,26 +330,35 @@ export function ParticleGlobe({ className }: { className?: string }) {
         ctx.lineCap = "round";
         ctx.stroke();
 
-        ctx.strokeStyle = arc.strokeColor;
-        ctx.lineWidth = 1.8;
+        // Crisp multi-stop gradient stroke
+        const arcGrad = ctx.createLinearGradient(
+          startNode.sx,
+          startNode.sy,
+          endNode.sx,
+          endNode.sy
+        );
+        arcGrad.addColorStop(0, arc.gradStart);
+        arcGrad.addColorStop(1, arc.gradEnd);
+        ctx.strokeStyle = arcGrad;
+        ctx.lineWidth = 1.75;
         ctx.stroke();
 
-        const startNode = curvePts[0];
-        const endNode = curvePts[curvePts.length - 1];
+        // Endpoint hub dots
         for (const node of [startNode, endNode]) {
           if (node.z > -0.25) {
             ctx.fillStyle = "#FFFFFF";
             ctx.beginPath();
-            ctx.arc(node.sx, node.sy, 4.6, 0, Math.PI * 2);
+            ctx.arc(node.sx, node.sy, 4.4, 0, Math.PI * 2);
             ctx.fill();
 
-            ctx.fillStyle = arc.dotColor;
+            ctx.fillStyle = arc.hubColor;
             ctx.beginPath();
-            ctx.arc(node.sx, node.sy, 2.75, 0, Math.PI * 2);
+            ctx.arc(node.sx, node.sy, 2.5, 0, Math.PI * 2);
             ctx.fill();
           }
         }
 
+        // Traveling signal dot with crisp white highlight trail
         const progress = (arcTime * arc.speed + arc.offset) % 1;
         const idx = Math.min(
           curvePts.length - 1,
@@ -336,17 +374,17 @@ export function ParticleGlobe({ className }: { className?: string }) {
             ctx.lineTo(curvePts[i].sx, curvePts[i].sy);
           }
           ctx.strokeStyle = "#FFFFFF";
-          ctx.lineWidth = 2.4;
+          ctx.lineWidth = 2.2;
           ctx.stroke();
 
           ctx.fillStyle = "#FFFFFF";
           ctx.beginPath();
-          ctx.arc(pulsePt.sx, pulsePt.sy, 4.2, 0, Math.PI * 2);
+          ctx.arc(pulsePt.sx, pulsePt.sy, 4.1, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.fillStyle = arc.dotColor;
+          ctx.fillStyle = arc.pulseColor;
           ctx.beginPath();
-          ctx.arc(pulsePt.sx, pulsePt.sy, 2.6, 0, Math.PI * 2);
+          ctx.arc(pulsePt.sx, pulsePt.sy, 2.5, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
@@ -360,22 +398,21 @@ export function ParticleGlobe({ className }: { className?: string }) {
       }
 
       const state = interactionRef.current;
-      const hoverSpinBoost = state.hovering ? state.hoverX * 0.0045 : 0;
+      const hoverSpinBoost = state.hovering ? state.hoverX * 0.0018 : 0;
       const targetTilt =
-        0.28 +
+        0.26 +
         state.dragTiltOffset +
-        (state.hovering ? state.hoverY * 0.14 : 0);
+        (state.hovering ? state.hoverY * 0.1 : 0);
 
-      angle += 0.003 + hoverSpinBoost + state.dragVelocityY;
-      smoothTilt += (targetTilt - smoothTilt) * 0.08;
+      angle += 0.0011 + hoverSpinBoost + state.dragVelocityY;
+      smoothTilt += (targetTilt - smoothTilt) * 0.04;
 
-      // Natural inertia decay after dragging
-      state.dragVelocityY *= 0.92;
+      state.dragVelocityY *= 0.95;
       if (!state.dragging) {
-        state.dragTiltOffset *= 0.96;
+        state.dragTiltOffset *= 0.975;
       }
 
-      arcTime += 0.016;
+      arcTime += 0.014;
       drawFrame();
       rafId = window.requestAnimationFrame(tick);
     }
@@ -438,7 +475,7 @@ export function ParticleGlobe({ className }: { className?: string }) {
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
       onPointerLeave={handlePointerLeave}
-      aria-label="Interactive rotating global API integration network"
+      aria-label="Interactive rotating API integration sphere"
       role="img"
       className={`${className ?? ""} cursor-grab active:cursor-grabbing touch-none`}
     />

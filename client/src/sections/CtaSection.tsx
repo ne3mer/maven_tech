@@ -25,12 +25,18 @@ export function CtaSection() {
     const rect = event.currentTarget.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
 
-    const nextX = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
-    const nextY = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+    const nextX = Math.min(
+      1,
+      Math.max(0, (event.clientX - rect.left) / rect.width)
+    );
+    const nextY = Math.min(
+      1,
+      Math.max(0, (event.clientY - rect.top) / rect.height)
+    );
 
     const dx = nextX - pointerRef.current.x;
     const dy = nextY - pointerRef.current.y;
-    const speed = Math.min(1.5, Math.hypot(dx, dy) * 18);
+    const speed = Math.min(1.2, Math.hypot(dx, dy) * 14);
 
     pointerRef.current.x = nextX;
     pointerRef.current.y = nextY;
@@ -46,41 +52,36 @@ export function CtaSection() {
     <section
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative overflow-hidden bg-deep-navy text-white py-24 lg:py-28"
+      className="relative overflow-hidden bg-deep-navy text-white py-28 lg:py-36"
     >
-      {/* Subtle top hairline Teal highlight + traveling light beam */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-bright-teal/55 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-bright-teal/40 to-transparent"
         aria-hidden="true"
       />
-      <AnimatedBeam edge="top" duration={6} delay={0.4} />
+      <AnimatedBeam edge="top" duration={9.5} delay={0.6} />
 
-      {/* Mouse-Interactive Canvas 2D Radial Luminous Data-Ray Burst */}
+      {/* Liquid, meditative mouse-reactive luminous horizon */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <RadialBurst className="h-full w-full block" pointerRef={pointerRef} />
       </div>
 
-      {/* Soft top-edge readability scrim preserving luminous horizon below */}
+      {/* Soft readability vignette preserving the luminous horizon */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_58%_at_50%_38%,rgba(11,31,51,0.52)_0%,rgba(11,31,51,0.18)_65%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_58%_at_50%_38%,rgba(11,31,51,0.54)_0%,rgba(11,31,51,0.18)_65%,transparent_100%)]"
         aria-hidden="true"
       />
 
       <div className="container-site relative z-10">
         <FadeInUp className="mx-auto max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-control border border-white/15 bg-white/5 backdrop-blur-sm px-3 py-1 text-xs font-medium text-[#7CEBE0] mb-6">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-bright-teal"
-              aria-hidden="true"
-            />
-            <span>Start a Scoped Conversation</span>
-          </div>
+          <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#7CEBE0] mb-6">
+            Start a Scoped Conversation
+          </p>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold leading-[1.14] tracking-[-0.028em] text-white mb-5">
+          <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.12] tracking-[-0.03em] text-white mb-6">
             {CTA_CONTENT.heading}
           </h2>
 
-          <p className="mx-auto max-w-[54ch] text-base sm:text-lg text-on-dark-muted leading-[1.64] mb-9">
+          <p className="mx-auto max-w-[52ch] text-base sm:text-lg text-on-dark-muted leading-[1.68] mb-10">
             {CTA_CONTENT.supportingCopy}
           </p>
 
@@ -89,12 +90,12 @@ export function CtaSection() {
               href={CTA_CONTENT.primaryCta.href}
               variant="light"
               size="lg"
-              className="group hover:-translate-y-0.5 shadow-ambient"
+              className="group transition-colors duration-300"
             >
               <span>{CTA_CONTENT.primaryCta.label}</span>
               <ArrowRight
-                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
-                strokeWidth={1.75}
+                className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1"
+                strokeWidth={1.6}
                 aria-hidden="true"
               />
             </Button>
@@ -102,7 +103,7 @@ export function CtaSection() {
               href={CTA_CONTENT.secondaryCta.href}
               variant="outline-light"
               size="lg"
-              className="hover:-translate-y-0.5 bg-deep-navy/45 backdrop-blur-sm"
+              className="bg-deep-navy/40 backdrop-blur-sm transition-colors duration-300"
             >
               {CTA_CONTENT.secondaryCta.label}
             </Button>

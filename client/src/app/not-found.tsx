@@ -1,45 +1,43 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { ArchitecturalGridRails } from "@/components/visuals/ArchitecturalGridRails";
 
 export default function NotFound() {
   return (
-    <section className="relative overflow-hidden bg-white py-24 sm:py-28 lg:py-36">
-      {/* Subtle architectural dot grid */}
+    <section className="relative overflow-hidden bg-white py-28 sm:py-36 lg:py-44">
+      <ArchitecturalGridRails />
+
+      {/* Restrained Luminous Artwork Spectrum top-right ambient wash */}
       <div
-        className="pointer-events-none absolute inset-0 bg-dot-grid opacity-60 [mask-image:radial-gradient(ellipse_65%_70%_at_50%_40%,black_30%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(48%_60%_at_80%_12%,rgba(34,211,238,0.16)_0%,rgba(6,182,212,0.07)_42%,transparent_76%),radial-gradient(40%_55%_at_20%_88%,rgba(37,99,235,0.08)_0%,transparent_72%)]"
         aria-hidden="true"
       />
 
-      {/* Restrained Teal ambient top accent */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_55%_at_50%_0%,rgba(124,235,224,0.16)_0%,rgba(0,179,164,0.06)_45%,transparent_75%)]"
-        aria-hidden="true"
-      />
+      <div className="container-site relative z-10">
+        <div className="mx-auto max-w-xl text-center">
+          <p className="text-xs font-medium uppercase tabular-nums tracking-[0.14em] text-tech-teal mb-6">
+            Error 404
+          </p>
 
-      <div className="container-site relative">
-        <div className="mx-auto max-w-xl rounded-panel border border-border-subtle bg-white/95 p-8 sm:p-12 text-center shadow-ambient">
-          <div className="inline-flex items-center gap-2 rounded-control border border-tech-teal/20 bg-ice-teal px-3 py-1 text-xs font-semibold tabular-nums text-tech-teal mb-6">
-            <span
-              className="h-1.5 w-1.5 rounded-full bg-bright-teal"
-              aria-hidden="true"
-            />
-            <span>Error 404</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl font-bold leading-[1.15] tracking-[-0.03em] text-deep-navy mb-4">
+          <h1 className="text-4xl sm:text-5xl font-semibold leading-[1.08] tracking-[-0.032em] text-deep-navy mb-5">
             Page Not Found
           </h1>
 
-          <p className="mx-auto max-w-[46ch] text-base text-slate leading-[1.65] mb-8">
+          <p className="mx-auto max-w-[46ch] text-base sm:text-lg text-[#475569] leading-[1.68] mb-10">
             The page you requested does not exist or may have moved. Return to
-            the homepage or review our core engineering services below.
+            the homepage or explore our core engineering services below.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3.5">
-            <Button href="/" variant="primary" size="md" className="group">
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Button
+              href="/"
+              variant="primary"
+              size="md"
+              className="group transition-colors duration-300"
+            >
               <ArrowLeft
-                className="h-4 w-4 transition-transform duration-150 group-hover:-translate-x-0.5"
-                strokeWidth={1.75}
+                className="h-4 w-4 transition-transform duration-300 ease-out group-hover:-translate-x-1"
+                strokeWidth={1.6}
                 aria-hidden="true"
               />
               <span>Back to Home</span>
@@ -48,12 +46,12 @@ export default function NotFound() {
               href="/services"
               variant="secondary"
               size="md"
-              className="group"
+              className="group bg-white/95 transition-colors duration-300"
             >
               <span>Explore Services</span>
               <ArrowRight
-                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
-                strokeWidth={1.75}
+                className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1"
+                strokeWidth={1.6}
                 aria-hidden="true"
               />
             </Button>

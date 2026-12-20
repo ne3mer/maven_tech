@@ -1,9 +1,9 @@
-import { Building2, Clock, Globe } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/ContactForm";
 import { FadeInUp } from "@/components/motion/MotionPrimitives";
 import { PageHeader } from "@/components/PageHeader";
+import { ArchitecturalGridRails } from "@/components/visuals/ArchitecturalGridRails";
 import {
   COMPANY_CONTACT_FACTS,
   CONTACT_HEADER,
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 function ContactFormFallback() {
   return (
-    <div className="rounded-panel border border-border-subtle bg-white p-6 sm:p-8 shadow-ambient space-y-6">
+    <div className="rounded-panel border border-border-subtle/75 bg-white p-7 sm:p-9 shadow-ambient space-y-6">
       <div className="h-5 w-40 rounded bg-light-surface" />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div className="h-11 rounded-control bg-light-surface" />
@@ -35,32 +35,32 @@ export default function ContactPage() {
     <>
       <PageHeader {...CONTACT_HEADER} />
 
-      <section className="relative bg-light-surface py-16 lg:py-24 overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0 bg-dot-grid opacity-45"
-          aria-hidden="true"
-        />
+      <section className="relative bg-light-surface py-20 lg:py-28 overflow-hidden">
+        <ArchitecturalGridRails />
 
-        <div className="container-site relative">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Expectations & Company Facts */}
-            <FadeInUp className="lg:col-span-5 space-y-8">
-              <div className="rounded-panel border border-border-subtle bg-white p-6 sm:p-7 shadow-card-subtle">
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-tech-teal mb-4">
+        <div className="container-site relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            {/* Left Expectations & Factual Company Details — Clean Editorial Typography */}
+            <FadeInUp className="lg:col-span-5 space-y-12">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-tech-teal mb-6">
                   What Happens Next
                 </p>
 
-                <ol className="space-y-5">
+                <ol className="divide-y divide-border-subtle border-t border-b border-border-subtle">
                   {NEXT_STEPS.map((step) => (
-                    <li key={step.number} className="flex items-start gap-3.5">
-                      <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-control border border-tech-teal/20 bg-ice-teal text-xs font-semibold tabular-nums text-tech-teal mt-0.5">
+                    <li
+                      key={step.number}
+                      className="py-5 grid grid-cols-12 gap-3 items-baseline"
+                    >
+                      <span className="col-span-2 text-xs font-medium tabular-nums text-tech-teal">
                         {step.number}
                       </span>
-                      <div>
+                      <div className="col-span-10">
                         <h2 className="text-sm font-semibold text-deep-navy">
                           {step.title}
                         </h2>
-                        <p className="mt-1 text-sm text-slate leading-[1.55]">
+                        <p className="mt-1.5 text-sm text-[#475569] leading-[1.6]">
                           {step.description}
                         </p>
                       </div>
@@ -69,63 +69,45 @@ export default function ContactPage() {
                 </ol>
               </div>
 
-              <div className="rounded-panel border border-border-subtle bg-white p-6 sm:p-7 shadow-card-subtle space-y-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-slate">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-slate mb-5">
                   Company Details
                 </p>
 
-                <dl className="space-y-3.5 text-sm">
-                  <div className="flex items-start gap-3">
-                    <Building2
-                      className="h-4 w-4 text-tech-teal shrink-0 mt-0.5"
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <dt className="font-medium text-deep-navy">
-                        {COMPANY_CONTACT_FACTS.entity}
-                      </dt>
-                      <dd className="text-slate">
-                        {COMPANY_CONTACT_FACTS.location}
-                      </dd>
-                    </div>
+                <dl className="divide-y divide-border-subtle border-t border-b border-border-subtle text-sm">
+                  <div className="py-3.5 flex items-baseline justify-between gap-4">
+                    <dt className="text-slate">Entity</dt>
+                    <dd className="font-medium text-deep-navy text-right">
+                      {COMPANY_CONTACT_FACTS.entity}
+                    </dd>
                   </div>
 
-                  <div className="flex items-start gap-3 pt-3 border-t border-border-subtle">
-                    <Globe
-                      className="h-4 w-4 text-[#2563EB] shrink-0 mt-0.5"
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <dt className="font-medium text-deep-navy">Timezone</dt>
-                      <dd className="text-slate">
-                        {COMPANY_CONTACT_FACTS.timezone}
-                      </dd>
-                    </div>
+                  <div className="py-3.5 flex items-baseline justify-between gap-4">
+                    <dt className="text-slate">Location</dt>
+                    <dd className="font-medium text-deep-navy text-right">
+                      {COMPANY_CONTACT_FACTS.location}
+                    </dd>
                   </div>
 
-                  <div className="flex items-start gap-3 pt-3 border-t border-border-subtle">
-                    <Clock
-                      className="h-4 w-4 text-tech-teal shrink-0 mt-0.5"
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <dt className="font-medium text-deep-navy">
-                        Typical Response
-                      </dt>
-                      <dd className="text-slate">
-                        {COMPANY_CONTACT_FACTS.responseWindow}
-                      </dd>
-                    </div>
+                  <div className="py-3.5 flex items-baseline justify-between gap-4">
+                    <dt className="text-slate">Timezone</dt>
+                    <dd className="font-medium text-deep-navy text-right">
+                      {COMPANY_CONTACT_FACTS.timezone}
+                    </dd>
+                  </div>
+
+                  <div className="py-3.5 flex items-baseline justify-between gap-4">
+                    <dt className="text-slate">Typical Response</dt>
+                    <dd className="font-medium tabular-nums text-deep-navy text-right">
+                      {COMPANY_CONTACT_FACTS.responseWindow}
+                    </dd>
                   </div>
                 </dl>
               </div>
             </FadeInUp>
 
             {/* Right Contact Form */}
-            <FadeInUp delay={0.08} className="lg:col-span-7">
+            <FadeInUp delay={0.1} className="lg:col-span-7">
               <Suspense fallback={<ContactFormFallback />}>
                 <ContactForm />
               </Suspense>

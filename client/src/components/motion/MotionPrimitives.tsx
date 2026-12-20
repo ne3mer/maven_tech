@@ -4,7 +4,10 @@ import { motion, useReducedMotion, type Variants } from "motion/react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-export const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const;
+/**
+ * Long, silky exponential deceleration — settles calmly without mechanical snap.
+ */
+export const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
 export interface FadeInUpProps {
   children: ReactNode;
@@ -15,20 +18,20 @@ export interface FadeInUpProps {
 }
 
 /**
- * Restrained scroll-triggered vertical reveal respecting reduced-motion settings.
+ * Unhurried scroll-triggered entrance with subtle vertical lift.
  */
 export function FadeInUp({
   children,
   delay = 0,
-  duration = 0.45,
-  y = 16,
+  duration = 0.9,
+  y = 14,
   className,
 }: FadeInUpProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.18 }}
       transition={{ duration, delay, ease: EASE_OUT_EXPO }}
       className={className}
     >
@@ -58,12 +61,12 @@ const createStaggerVariants = (
 });
 
 const staggerItemVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
+  hidden: { opacity: 0, y: 14 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.45,
+      duration: 0.9,
       ease: EASE_OUT_EXPO,
     },
   },
@@ -71,15 +74,15 @@ const staggerItemVariants: Variants = {
 
 export function StaggerGroup({
   children,
-  staggerDelay = 0.07,
-  delayChildren = 0.04,
+  staggerDelay = 0.12,
+  delayChildren = 0.06,
   className,
 }: StaggerGroupProps) {
   return (
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.15 }}
+      viewport={{ once: true, amount: 0.14 }}
       variants={createStaggerVariants(staggerDelay, delayChildren)}
       className={className}
     >
@@ -103,22 +106,19 @@ export function StaggerItem({
 }
 
 export interface AnimatedBeamProps {
-  /** Position of the subtle hairline light beam along a container edge */
   edge?: "top" | "bottom";
-  /** Duration in seconds for one calm pass */
   duration?: number;
   delay?: number;
   className?: string;
 }
 
 /**
- * Restrained Stripe-inspired traveling light accent along a 1px hairline border.
- * Uses low-opacity Tech Teal / Bright Teal only; pauses automatically under reduced motion.
+ * Whisper-quiet light drift along a 1px hairline border; disabled under reduced motion.
  */
 export function AnimatedBeam({
   edge = "top",
-  duration = 4.8,
-  delay = 0.6,
+  duration = 9.5,
+  delay = 1.2,
   className,
 }: AnimatedBeamProps) {
   const prefersReducedMotion = useReducedMotion();
@@ -137,14 +137,14 @@ export function AnimatedBeam({
       )}
     >
       <motion.span
-        className="block h-full w-1/3 bg-gradient-to-r from-transparent via-bright-teal/75 to-transparent"
-        initial={{ x: "-110%" }}
-        animate={{ x: "320%" }}
+        className="block h-full w-1/3 bg-gradient-to-r from-transparent via-bright-teal/45 to-transparent"
+        initial={{ x: "-120%" }}
+        animate={{ x: "340%" }}
         transition={{
           duration,
           delay,
           repeat: Infinity,
-          repeatDelay: 2.2,
+          repeatDelay: 4.5,
           ease: "easeInOut",
         }}
       />

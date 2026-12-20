@@ -1,9 +1,3 @@
-import {
-  FileCheck2,
-  Scale,
-  ShieldCheck,
-  SlidersHorizontal,
-} from "lucide-react";
 import type { Metadata } from "next";
 import {
   FadeInUp,
@@ -11,6 +5,7 @@ import {
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
 import { PageHeader } from "@/components/PageHeader";
+import { ArchitecturalGridRails } from "@/components/visuals/ArchitecturalGridRails";
 import {
   ABOUT_HEADER,
   ABOUT_PAGE_METADATA,
@@ -18,7 +13,6 @@ import {
   TEAM_MEMBERS,
   TECHNICAL_LEAD_NOTE,
   TRANSPARENCY_PRINCIPLES,
-  type TeamMember,
 } from "@/data/about";
 import { CtaSection } from "@/sections/CtaSection";
 
@@ -28,67 +22,44 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
 };
 
-const PRINCIPLE_STYLES = [
-  {
-    Icon: Scale,
-    badgeClass: "bg-ice-teal text-tech-teal",
-    barClass: "bg-tech-teal/30 group-hover:bg-tech-teal",
-  },
-  {
-    Icon: FileCheck2,
-    badgeClass: "bg-sky-slate text-crisp-indigo",
-    barClass: "bg-[#2563EB]/25 group-hover:bg-[#2563EB]",
-  },
-  {
-    Icon: SlidersHorizontal,
-    badgeClass: "bg-ice-teal text-tech-teal",
-    barClass: "bg-bright-teal/35 group-hover:bg-bright-teal",
-  },
-] as const;
-
-const INITIALS_ACCENT: Record<TeamMember["accent"], string> = {
-  teal: "bg-ice-teal text-tech-teal",
-  indigo: "bg-sky-slate text-crisp-indigo",
-  bright: "bg-ice-teal text-tech-teal",
-  navy: "bg-tonal-pill text-deep-navy",
-};
-
 export default function AboutPage() {
   return (
     <>
       <PageHeader {...ABOUT_HEADER} />
 
       {/* Company Overview */}
-      <section className="bg-white py-16 lg:py-24">
-        <div className="container-site">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <section className="relative bg-white py-20 lg:py-28 overflow-hidden">
+        <ArchitecturalGridRails />
+
+        <div className="container-site relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <FadeInUp className="lg:col-span-7 space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-tech-teal">
+              <p className="text-xs font-medium uppercase tracking-[0.12em] text-tech-teal">
                 Company Overview
               </p>
-              <h2 className="text-2xl sm:text-3xl font-semibold leading-[1.2] tracking-[-0.02em] text-deep-navy">
+              <h2 className="text-2xl sm:text-3xl font-semibold leading-[1.18] tracking-[-0.025em] text-deep-navy">
                 {COMPANY_OVERVIEW.heading}
               </h2>
               {COMPANY_OVERVIEW.paragraphs.map((paragraph) => (
                 <p
                   key={paragraph}
-                  className="prose-measure text-base text-slate leading-[1.68]"
+                  className="prose-measure text-base text-[#475569] leading-[1.72]"
                 >
                   {paragraph}
                 </p>
               ))}
             </FadeInUp>
 
-            <FadeInUp delay={0.08} className="lg:col-span-5">
-              <div className="rounded-panel bg-light-surface p-6 sm:p-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.08em] text-slate mb-4">
+            <FadeInUp delay={0.1} className="lg:col-span-5">
+              <div className="rounded-panel bg-light-surface p-7 sm:p-8">
+                <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate mb-5">
                   Corporate Fundamentals
                 </p>
-                <dl className="divide-y divide-border-subtle text-sm">
+                <dl className="divide-y divide-border-subtle/80 text-sm">
                   {COMPANY_OVERVIEW.facts.map((fact) => (
                     <div
                       key={fact.label}
-                      className="py-3.5 first:pt-0 last:pb-0 flex items-center justify-between gap-4"
+                      className="py-4 first:pt-0 last:pb-0 flex items-center justify-between gap-4"
                     >
                       <dt className="text-slate">{fact.label}</dt>
                       <dd className="font-medium text-deep-navy text-right">
@@ -103,70 +74,61 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Working Approach & Transparency Principles */}
-      <section className="relative bg-light-surface border-y border-border-subtle py-16 lg:py-24 overflow-hidden">
-        <div
-          className="pointer-events-none absolute inset-0 bg-dot-grid opacity-45"
-          aria-hidden="true"
-        />
-        <div className="container-site relative">
-          <FadeInUp className="max-w-2xl mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-tech-teal mb-2">
+      {/* Transparency Principles — Borderless 3-Column Hairline Band */}
+      <section className="relative bg-light-surface border-y border-border-subtle/80 py-20 lg:py-28 overflow-hidden">
+        <ArchitecturalGridRails />
+
+        <div className="container-site relative z-10">
+          <FadeInUp className="max-w-2xl mb-14">
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-tech-teal mb-3">
               Working Approach
             </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold leading-[1.2] tracking-[-0.02em] text-deep-navy">
+            <h2 className="text-2xl sm:text-3xl font-semibold leading-[1.18] tracking-[-0.025em] text-deep-navy">
               Transparency Principles We Operate By
             </h2>
           </FadeInUp>
 
-          <StaggerGroup className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {TRANSPARENCY_PRINCIPLES.map((principle, index) => {
-              const { Icon, badgeClass, barClass } =
-                PRINCIPLE_STYLES[index] ?? PRINCIPLE_STYLES[0];
-
-              return (
-                <StaggerItem key={principle.number} className="flex">
-                  <article className="group relative overflow-hidden rounded-surface border border-border-subtle/75 bg-white p-6 sm:p-7 shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/40 hover:shadow-card-hover w-full">
-                    <span
-                      className={`absolute inset-x-0 top-0 h-[3px] transition-colors duration-150 ${barClass}`}
-                      aria-hidden="true"
-                    />
-                    <div className="flex items-center justify-between gap-3 mb-5">
-                      <span
-                        className={`inline-flex h-9 w-9 items-center justify-center rounded-control transition-transform duration-200 group-hover:scale-[1.04] ${badgeClass}`}
-                        aria-hidden="true"
-                      >
-                        <Icon className="h-4 w-4" strokeWidth={1.75} />
-                      </span>
-                      <span className="text-xs font-medium tabular-nums text-slate">
-                        {principle.number}
-                      </span>
-                    </div>
-                    <h3 className="text-lg font-semibold text-deep-navy mb-2">
-                      {principle.title}
-                    </h3>
-                    <p className="text-sm text-slate leading-[1.65]">
-                      {principle.description}
-                    </p>
-                  </article>
-                </StaggerItem>
-              );
-            })}
+          <StaggerGroup className="grid grid-cols-1 lg:grid-cols-3 border-t border-b border-border-subtle divide-y lg:divide-y-0 lg:divide-x divide-border-subtle/80">
+            {TRANSPARENCY_PRINCIPLES.map((principle, index) => (
+              <StaggerItem key={principle.number} className="flex">
+                <article
+                  className={`py-9 sm:py-10 w-full ${
+                    index === 0
+                      ? "lg:pr-9"
+                      : index === TRANSPARENCY_PRINCIPLES.length - 1
+                        ? "lg:pl-9"
+                        : "lg:px-9"
+                  }`}
+                >
+                  <span className="block text-xs font-medium tabular-nums text-tech-teal mb-3.5">
+                    {principle.number}
+                  </span>
+                  <h3 className="text-lg font-semibold text-deep-navy mb-3">
+                    {principle.title}
+                  </h3>
+                  <p className="text-sm sm:text-[15px] text-[#475569] leading-[1.7]">
+                    {principle.description}
+                  </p>
+                </article>
+              </StaggerItem>
+            ))}
           </StaggerGroup>
         </div>
       </section>
 
       {/* Team & Roles Structure */}
-      <section className="bg-white py-16 lg:py-24">
-        <div className="container-site">
-          <FadeInUp className="max-w-2xl mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-tech-teal mb-2">
+      <section className="relative bg-white py-20 lg:py-28 overflow-hidden">
+        <ArchitecturalGridRails />
+
+        <div className="container-site relative z-10">
+          <FadeInUp className="max-w-2xl mb-14">
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-tech-teal mb-3">
               Team &amp; Roles
             </p>
-            <h2 className="text-2xl sm:text-3xl font-semibold leading-[1.2] tracking-[-0.02em] text-deep-navy mb-3">
+            <h2 className="text-2xl sm:text-3xl font-semibold leading-[1.18] tracking-[-0.025em] text-deep-navy mb-3.5">
               Clear Ownership Across Operations and Delivery
             </h2>
-            <p className="prose-measure text-base text-slate">
+            <p className="prose-measure text-base text-[#475569] leading-[1.68]">
               You know who handles commercial communication, day-to-day
               coordination, corporate governance, and technical oversight.
             </p>
@@ -175,9 +137,9 @@ export default function AboutPage() {
           <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {TEAM_MEMBERS.map((member) => (
               <StaggerItem key={member.name} className="flex">
-                <article className="group rounded-surface border border-border-subtle/75 bg-white p-6 sm:p-7 shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/40 hover:shadow-card-hover flex items-start gap-4 w-full">
+                <article className="rounded-surface border border-border-subtle/75 bg-white p-7 sm:p-8 flex items-start gap-5 w-full transition-colors duration-500 hover:border-tech-teal/35">
                   <span
-                    className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-sm font-semibold tracking-tight ${INITIALS_ACCENT[member.accent]}`}
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control bg-tonal-pill text-xs font-semibold tracking-[0.06em] text-deep-navy"
                     aria-hidden="true"
                   >
                     {member.initials}
@@ -187,10 +149,10 @@ export default function AboutPage() {
                     <h3 className="text-base font-semibold text-deep-navy">
                       {member.name}
                     </h3>
-                    <p className="text-sm font-medium text-tech-teal mt-0.5 mb-2">
+                    <p className="text-sm font-medium text-tech-teal mt-0.5 mb-2.5">
                       {member.role}
                     </p>
-                    <p className="text-sm text-slate leading-[1.6]">
+                    <p className="text-sm text-[#475569] leading-[1.66]">
                       {member.focus}
                     </p>
                   </div>
@@ -199,23 +161,15 @@ export default function AboutPage() {
             ))}
           </StaggerGroup>
 
-          {/* Technical Leadership & QA Oversight Note */}
-          <FadeInUp delay={0.1}>
-            <div className="mt-8 rounded-surface bg-light-surface p-6 sm:px-8 flex items-start gap-4">
-              <span
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-white text-tech-teal shadow-card-subtle mt-0.5"
-                aria-hidden="true"
-              >
-                <ShieldCheck className="h-4.5 w-4.5" strokeWidth={1.75} />
-              </span>
-              <div>
-                <h3 className="text-sm font-semibold text-deep-navy mb-1">
-                  {TECHNICAL_LEAD_NOTE.title}
-                </h3>
-                <p className="prose-measure text-sm text-slate leading-[1.6]">
-                  {TECHNICAL_LEAD_NOTE.body}
-                </p>
-              </div>
+          {/* Quiet Left-Ruled Technical Leadership & QA Oversight Note */}
+          <FadeInUp delay={0.12}>
+            <div className="mt-12 max-w-3xl border-l-2 border-tech-teal/45 pl-5">
+              <h3 className="text-xs font-medium uppercase tracking-[0.1em] text-tech-teal mb-1.5">
+                {TECHNICAL_LEAD_NOTE.title}
+              </h3>
+              <p className="text-sm sm:text-[15px] text-[#475569] leading-[1.68]">
+                {TECHNICAL_LEAD_NOTE.body}
+              </p>
             </div>
           </FadeInUp>
         </div>

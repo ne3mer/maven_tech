@@ -4,6 +4,7 @@ import { ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import { EASE_OUT_EXPO } from "@/components/motion/MotionPrimitives";
+import { ArchitecturalGridRails } from "@/components/visuals/ArchitecturalGridRails";
 
 export interface PageHeaderProps {
   breadcrumbLabel: string;
@@ -19,33 +20,28 @@ export function PageHeader({
   description,
 }: PageHeaderProps) {
   return (
-    <section className="relative overflow-hidden bg-white border-b border-border-subtle py-14 sm:py-16 lg:py-20">
-      {/* Subtle masked architectural dot-grid backdrop */}
+    <section className="relative overflow-hidden bg-white border-b border-border-subtle/80 py-18 sm:py-22 lg:py-26">
+      <ArchitecturalGridRails />
+
+      {/* Restrained Luminous Artwork Spectrum corner wash — crisp cyan/cobalt/whisper warm */}
       <div
-        className="pointer-events-none absolute inset-0 bg-dot-grid opacity-60 [mask-image:radial-gradient(ellipse_75%_80%_at_50%_20%,black_35%,transparent_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(46%_74%_at_92%_10%,rgba(34,211,238,0.18)_0%,rgba(6,182,212,0.08)_38%,transparent_74%),radial-gradient(38%_62%_at_76%_88%,rgba(37,99,235,0.07)_0%,rgba(79,70,229,0.04)_45%,transparent_75%),radial-gradient(24%_38%_at_96%_85%,rgba(245,158,11,0.07)_0%,transparent_70%)]"
         aria-hidden="true"
       />
 
-      {/* Faint Teal / Luminous Cyan ambient corner accent */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(42%_68%_at_90%_8%,rgba(124,235,224,0.18)_0%,rgba(0,179,164,0.08)_38%,transparent_74%),radial-gradient(30%_50%_at_74%_90%,rgba(0,109,119,0.05)_0%,transparent_70%)]"
-        aria-hidden="true"
-      />
-
-      <div className="container-site relative">
-        {/* Breadcrumb */}
+      <div className="container-site relative z-10">
         <motion.nav
           aria-label="Breadcrumb"
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, delay: 0, ease: EASE_OUT_EXPO }}
-          className="mb-6"
+          transition={{ duration: 0.75, delay: 0, ease: EASE_OUT_EXPO }}
+          className="mb-7"
         >
           <ol className="flex items-center gap-1.5 text-xs font-medium text-slate">
             <li>
               <Link
                 href="/"
-                className="transition-colors duration-150 hover:text-tech-teal"
+                className="transition-colors duration-300 hover:text-tech-teal"
               >
                 Home
               </Link>
@@ -59,36 +55,29 @@ export function PageHeader({
           </ol>
         </motion.nav>
 
-        {/* Tinted Eyebrow Badge */}
-        <motion.div
+        <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.38, delay: 0.06, ease: EASE_OUT_EXPO }}
-          className="inline-flex items-center gap-2 rounded-control bg-ice-teal px-3 py-1 text-xs font-medium text-tech-teal mb-5"
+          transition={{ duration: 0.8, delay: 0.08, ease: EASE_OUT_EXPO }}
+          className="text-xs font-medium uppercase tracking-[0.12em] text-tech-teal mb-4"
         >
-          <span
-            className="h-1.5 w-1.5 rounded-full bg-bright-teal shrink-0"
-            aria-hidden="true"
-          />
-          <span>{eyebrow}</span>
-        </motion.div>
+          {eyebrow}
+        </motion.p>
 
-        {/* H1 */}
         <motion.h1
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, delay: 0.12, ease: EASE_OUT_EXPO }}
-          className="max-w-3xl text-3xl sm:text-4xl lg:text-[44px] font-bold leading-[1.12] tracking-[-0.03em] text-deep-navy mb-5"
+          transition={{ duration: 0.9, delay: 0.16, ease: EASE_OUT_EXPO }}
+          className="max-w-3xl text-3xl sm:text-4xl lg:text-[48px] font-semibold leading-[1.08] tracking-[-0.032em] text-deep-navy mb-6"
         >
           {title}
         </motion.h1>
 
-        {/* Constrained Supporting Copy */}
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, delay: 0.18, ease: EASE_OUT_EXPO }}
-          className="prose-measure text-base sm:text-lg text-[#475569] leading-[1.64]"
+          transition={{ duration: 0.9, delay: 0.24, ease: EASE_OUT_EXPO }}
+          className="prose-measure text-base sm:text-lg text-[#475569] leading-[1.68]"
         >
           {description}
         </motion.p>
