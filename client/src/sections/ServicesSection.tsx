@@ -1,187 +1,262 @@
 "use client";
 
-import { ArrowRight, Database, GitBranch, LayoutGrid } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { ArrowRight, Check } from "lucide-react";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import Link from "next/link";
+import type { MouseEvent } from "react";
 import {
   FadeInUp,
   StaggerGroup,
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
+import { ParticleGlobe } from "@/components/visuals/ParticleGlobe";
 import { SERVICES_CONTENT } from "@/data/home";
 
-const SERVICE_META = {
-  "web-development": {
-    Icon: LayoutGrid,
-    badgeClass: "bg-ice-teal border-tech-teal/20 text-tech-teal",
-  },
-  "backend-engineering": {
-    Icon: Database,
-    badgeClass: "bg-sky-slate border-crisp-indigo/20 text-crisp-indigo",
-  },
-  "api-integration": {
-    Icon: GitBranch,
-    badgeClass: "bg-ice-teal border-bright-teal/30 text-tech-teal",
-  },
-} as const;
+/** Card 1 Visual: Floating Miniature Web App over Soft Teal-to-Cobalt Ambient Glow */
+function WebMicroUiCanvas() {
+  return (
+    <div
+      className="relative h-[276px] w-full overflow-hidden border-t border-border-subtle bg-light-surface/65 bg-hairline-grid p-5 flex items-center justify-center"
+      aria-hidden="true"
+    >
+      {/* Localized soft Aqua / Bright Teal / Electric Cobalt corner mesh */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_70%_at_85%_15%,rgba(124,235,224,0.45)_0%,rgba(0,179,164,0.18)_42%,transparent_75%),radial-gradient(60%_65%_at_15%_90%,rgba(37,99,235,0.16)_0%,rgba(0,109,119,0.12)_48%,transparent_75%)]" />
 
-function ServiceMiniDiagram({ slug }: { slug: string }) {
-  const prefersReducedMotion = useReducedMotion();
-
-  if (slug === "web-development") {
-    return (
-      <div
-        className="mt-5 max-w-[270px] rounded-control border border-border-subtle bg-light-surface/70 p-2.5 transition-colors duration-200 group-hover:border-tech-teal/30 group-hover:bg-light-surface"
-        aria-hidden="true"
-      >
-        <div className="flex items-center justify-between pb-2 mb-2 border-b border-border-subtle">
-          <div className="flex items-center gap-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-deep-navy/40" />
-            <span className="h-1.5 w-1.5 rounded-full bg-tech-teal/60" />
-            <span className="h-1.5 w-1.5 rounded-full bg-bright-teal" />
+      {/* Floating Crisp White Miniature Application Window */}
+      <div className="relative z-10 w-full max-w-[292px] rounded-[11px] border border-white/90 bg-white shadow-ambient overflow-hidden transition-transform duration-300 ease-out group-hover:-translate-y-1">
+        {/* Mini Window Top Bar */}
+        <div className="flex items-center justify-between border-b border-border-subtle bg-light-surface/70 px-3.5 py-2">
+          <div className="flex items-center gap-1.5">
+            <span className="h-2 w-2 rounded-full bg-deep-navy/25" />
+            <span className="h-2 w-2 rounded-full bg-tech-teal/45" />
+            <span className="h-2 w-2 rounded-full bg-bright-teal/80" />
           </div>
-          <span className="text-[10px] font-medium text-slate">
-            UI · Components
+          <span className="text-[10px] font-medium tabular-nums text-slate">
+            portal.maven.app
           </span>
         </div>
-        <div className="grid grid-cols-12 gap-1.5">
-          <div className="col-span-4 rounded-[4px] border border-tech-teal/20 bg-ice-teal/70 p-1.5 space-y-1 transition-colors duration-200 group-hover:border-tech-teal/40">
-            <div className="h-1.5 w-3/4 rounded-full bg-tech-teal/65 transition-all duration-200 group-hover:w-full" />
-            <div className="h-1 w-full rounded-full bg-tech-teal/25" />
-            <div className="h-1 w-2/3 rounded-full bg-tech-teal/25" />
+
+        {/* Mini App Body: Typed Table / Form Preview */}
+        <div className="p-3.5 space-y-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-semibold text-deep-navy">
+              Client Release Queue
+            </span>
+            <span className="rounded-[5px] bg-ice-teal px-1.5 py-0.5 text-[10px] font-medium text-tech-teal">
+              Next.js · TS
+            </span>
           </div>
-          <div className="col-span-8 rounded-[4px] border border-border-subtle bg-white p-1.5 space-y-1.5 transition-colors duration-200 group-hover:border-tech-teal/25">
-            <div className="h-1.5 w-1/2 rounded-full bg-deep-navy/70 transition-all duration-200 group-hover:w-2/3" />
-            <div className="grid grid-cols-2 gap-1">
-              <div className="h-4 rounded-[3px] bg-light-surface border border-border-subtle transition-colors duration-200 group-hover:bg-ice-teal/55 group-hover:border-tech-teal/25" />
-              <div className="h-4 rounded-[3px] bg-sky-slate border border-crisp-indigo/15 transition-colors duration-200 group-hover:border-crisp-indigo/35" />
+
+          <div className="rounded-[7px] border border-border-subtle bg-light-surface/55 divide-y divide-border-subtle text-[10.5px]">
+            <div className="flex items-center justify-between px-2.5 py-1.5">
+              <span className="inline-flex items-center gap-1.5 font-medium text-deep-navy">
+                <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full bg-ice-teal text-tech-teal">
+                  <Check className="h-2.5 w-2.5" strokeWidth={2.5} />
+                </span>
+                Auth &amp; Roles UI
+              </span>
+              <span className="font-medium tabular-nums text-tech-teal">
+                Ready
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between px-2.5 py-1.5">
+              <span className="inline-flex items-center gap-1.5 font-medium text-deep-navy">
+                <span className="h-2 w-2 rounded-full bg-[#2563EB]" />
+                Reporting Table
+              </span>
+              <span className="font-medium tabular-nums text-[#2563EB]">
+                Typed
+              </span>
+            </div>
+          </div>
+
+          {/* Live Build Status Bar animating smoothly on card hover */}
+          <div className="pt-1 space-y-1.5">
+            <div className="flex items-center justify-between text-[10px]">
+              <span className="font-medium text-slate">Production Build</span>
+              <span className="font-medium tabular-nums text-deep-navy">
+                Passed
+              </span>
+            </div>
+            <div className="h-1.5 w-full rounded-full bg-light-surface overflow-hidden border border-border-subtle/80">
+              <div className="h-full w-[76%] rounded-full bg-gradient-to-r from-deep-navy via-tech-teal to-[#2DD4BF] transition-all duration-500 ease-out group-hover:w-full" />
             </div>
           </div>
         </div>
       </div>
-    );
+    </div>
+  );
+}
+
+/** Card 2 Visual: Holographic Frosted Architecture Card with Cursor Tilt & Specular Shimmer */
+function BackendFrostedCanvas() {
+  const prefersReducedMotion = useReducedMotion();
+
+  const mouseX = useMotionValue(0.5);
+  const mouseY = useMotionValue(0.5);
+
+  const smoothX = useSpring(mouseX, { stiffness: 220, damping: 24 });
+  const smoothY = useSpring(mouseY, { stiffness: 220, damping: 24 });
+
+  const rotateX = useTransform(smoothY, [0, 1], [7, -7]);
+  const rotateY = useTransform(smoothX, [0, 1], [-8, 8]);
+  const sheenX = useTransform(smoothX, [0, 1], ["0%", "100%"]);
+  const sheenY = useTransform(smoothY, [0, 1], ["0%", "100%"]);
+  const specularBg = useMotionTemplate`radial-gradient(circle at ${sheenX} ${sheenY}, rgba(255, 255, 255, 0.72) 0%, rgba(124, 235, 224, 0.24) 36%, transparent 72%)`;
+
+  function handleMouseMove(event: MouseEvent<HTMLDivElement>) {
+    if (prefersReducedMotion) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    mouseX.set((event.clientX - rect.left) / rect.width);
+    mouseY.set((event.clientY - rect.top) / rect.height);
   }
 
-  if (slug === "backend-engineering") {
-    return (
-      <div
-        className="mt-5 max-w-[270px] rounded-control border border-border-subtle bg-light-surface/70 p-2.5 space-y-2 transition-colors duration-200 group-hover:border-crisp-indigo/30 group-hover:bg-light-surface"
-        aria-hidden="true"
-      >
-        <div className="flex items-center justify-between rounded-[5px] border border-border-subtle bg-white px-2.5 py-1.5 transition-colors duration-200 group-hover:border-crisp-indigo/25">
-          <div className="flex items-center gap-1.5">
-            <span className="h-1.5 w-1.5 rounded-full bg-crisp-indigo transition-transform duration-200 group-hover:scale-125" />
-            <span className="text-[11px] font-semibold text-deep-navy">
-              Service Core
-            </span>
-          </div>
-          <span className="rounded-[4px] bg-ice-teal px-1.5 py-0.5 text-[10px] font-medium text-tech-teal">
-            Typed · RBAC
-          </span>
-        </div>
-        <div className="flex items-center gap-1.5 text-[10px] font-medium text-slate">
-          <span className="flex-1 rounded-[4px] border border-border-subtle bg-white px-2 py-1 text-center text-deep-navy transition-colors duration-200 group-hover:border-deep-navy/25">
-            Auth Layer
-          </span>
-          <span className="flex-1 rounded-[4px] border border-crisp-indigo/20 bg-sky-slate px-2 py-1 text-center text-crisp-indigo transition-colors duration-200 group-hover:border-crisp-indigo/40">
-            Schema
-          </span>
-          <span className="flex-1 rounded-[4px] border border-tech-teal/20 bg-ice-teal px-2 py-1 text-center text-tech-teal transition-colors duration-200 group-hover:border-tech-teal/40">
-            Workers
-          </span>
-        </div>
-      </div>
-    );
+  function handleMouseLeave() {
+    mouseX.set(0.5);
+    mouseY.set(0.5);
   }
 
   return (
     <div
-      className="mt-5 max-w-[270px] rounded-control border border-border-subtle bg-light-surface/70 px-3 py-2.5 transition-colors duration-200 group-hover:border-tech-teal/35 group-hover:bg-light-surface"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative h-[276px] w-full overflow-hidden border-t border-border-subtle bg-[#EFF8F7] bg-hairline-grid p-5 flex items-center justify-center [perspective:900px]"
       aria-hidden="true"
     >
-      <div className="flex items-center justify-between gap-1.5">
-        <span className="inline-flex items-center gap-1.5 rounded-[5px] border border-crisp-indigo/20 bg-sky-slate px-2 py-1 text-[11px] font-semibold text-crisp-indigo">
-          <span className="h-1.5 w-1.5 rounded-full bg-crisp-indigo" />
+      {/* Soft Icy-Teal & Oceanic Radial Surface */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(75%_75%_at_50%_45%,rgba(124,235,224,0.36)_0%,rgba(0,179,164,0.12)_45%,rgba(14,59,92,0.06)_100%)]" />
+
+      {/* Translucent Frosted Vertical Architecture Module */}
+      <motion.div
+        style={
+          prefersReducedMotion
+            ? undefined
+            : { rotateX, rotateY, transformStyle: "preserve-3d" }
+        }
+        className="relative z-10 w-[238px] rounded-[14px] border border-white/85 bg-white/76 backdrop-blur-md p-4 shadow-ambient overflow-hidden"
+      >
+        {/* Dynamic Cursor Specular Shimmer */}
+        {!prefersReducedMotion && (
+          <motion.div
+            style={{ background: specularBg }}
+            className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+          />
+        )}
+
+        <div className="relative space-y-3.5">
+          {/* Top Row: Minimalist Geometric M Mark + Live Status */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-border-subtle/80 bg-white/90 shadow-card-subtle">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="22 24 56 52"
+                className="h-4 w-auto"
+              >
+                <polygon
+                  points="22.64,24.80 33.44,24.80 50.00,41.36 43.52,47.84 32.72,37.04 32.72,62.96 44.24,51.44 44.24,62.96 32.00,75.20 22.64,75.20"
+                  fill="#0B1F33"
+                />
+                <polygon
+                  points="77.36,24.80 66.56,24.80 50.00,41.36 56.48,47.84 67.28,37.04 67.28,62.96 55.76,51.44 55.76,62.96 68.00,75.20 77.36,75.20"
+                  fill="#0B1F33"
+                />
+                <polygon
+                  points="67.28,37.04 67.28,58.64 61.88,53.24"
+                  fill="#00B3A4"
+                />
+                <polygon
+                  points="67.28,37.04 56.48,47.84 61.88,53.24 67.28,47.84"
+                  fill="#006D77"
+                />
+              </svg>
+            </div>
+
+            <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-tech-teal/20 bg-ice-teal/90 px-2 py-0.5 text-[10.5px] font-medium tabular-nums text-tech-teal">
+              <span className="relative flex h-1.5 w-1.5">
+                {!prefersReducedMotion && (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-bright-teal opacity-60" />
+                )}
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-bright-teal" />
+              </span>
+              200 OK · 38ms
+            </span>
+          </div>
+
+          {/* Core Service Title */}
+          <div>
+            <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-slate">
+              Core API Engine
+            </p>
+            <p className="text-xs font-semibold text-deep-navy mt-0.5">
+              Typed Service &amp; Data Layer
+            </p>
+          </div>
+
+          {/* Compact Architectural Specification Rows */}
+          <div className="space-y-1.5 text-[10.5px]">
+            <div className="flex items-center justify-between rounded-[6px] border border-border-subtle/80 bg-white/85 px-2.5 py-1.5">
+              <span className="text-slate">Auth Guard</span>
+              <span className="font-medium text-deep-navy">RBAC · JWT</span>
+            </div>
+            <div className="flex items-center justify-between rounded-[6px] border border-border-subtle/80 bg-white/85 px-2.5 py-1.5">
+              <span className="text-slate">Database</span>
+              <span className="inline-flex items-center gap-1.5 font-medium text-deep-navy">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
+                Schema Validated
+              </span>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+/** Card 3 Visual: Interactive Particle Dot-Matrix Globe */
+function IntegrationGlobeCanvas() {
+  return (
+    <div
+      className="relative h-[276px] w-full overflow-hidden border-t border-border-subtle bg-white"
+      aria-hidden="true"
+    >
+      <ParticleGlobe className="h-full w-full block" />
+
+      {/* Understated Floating Hub Legend Chips */}
+      <div className="pointer-events-none absolute inset-x-4 bottom-3.5 flex items-center justify-center gap-2">
+        <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-border-subtle bg-white/92 backdrop-blur-sm px-2 py-0.5 text-[10px] font-medium text-deep-navy shadow-card-subtle">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
           CRM
         </span>
-
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 36 12"
-          className="h-3 w-7 shrink-0"
-        >
-          <line
-            x1="2"
-            y1="6"
-            x2="34"
-            y2="6"
-            stroke="#006D77"
-            strokeOpacity="0.45"
-            strokeWidth="1.25"
-          />
-          <circle cx="4" cy="6" r="1.75" fill="#3B5BDB" />
-          <circle cx="32" cy="6" r="1.75" fill="#006D77" />
-          {!prefersReducedMotion && (
-            <motion.circle
-              cy="6"
-              r="2"
-              fill="#00B3A4"
-              animate={{ cx: [5, 31], opacity: [0.2, 1, 0.2] }}
-              transition={{
-                duration: 1.8,
-                repeat: Infinity,
-                repeatDelay: 1.2,
-                ease: "easeInOut",
-              }}
-            />
-          )}
-        </svg>
-
-        <span className="inline-flex items-center gap-1.5 rounded-[5px] border border-tech-teal/25 bg-ice-teal px-2 py-1 text-[11px] font-semibold text-tech-teal">
-          <span className="h-1.5 w-1.5 rounded-full bg-bright-teal" />
-          API
+        <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-tech-teal/20 bg-white/92 backdrop-blur-sm px-2 py-0.5 text-[10px] font-medium text-tech-teal shadow-card-subtle">
+          <span className="h-1.5 w-1.5 rounded-full bg-tech-teal" />
+          REST API
         </span>
-
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 36 12"
-          className="h-3 w-7 shrink-0"
-        >
-          <line
-            x1="2"
-            y1="6"
-            x2="34"
-            y2="6"
-            stroke="#006D77"
-            strokeOpacity="0.45"
-            strokeWidth="1.25"
-          />
-          <circle cx="4" cy="6" r="1.75" fill="#00B3A4" />
-          <circle cx="32" cy="6" r="1.75" fill="#0B1F33" />
-          {!prefersReducedMotion && (
-            <motion.circle
-              cy="6"
-              r="2"
-              fill="#006D77"
-              animate={{ cx: [5, 31], opacity: [0.2, 1, 0.2] }}
-              transition={{
-                duration: 1.8,
-                delay: 0.9,
-                repeat: Infinity,
-                repeatDelay: 1.2,
-                ease: "easeInOut",
-              }}
-            />
-          )}
-        </svg>
-
-        <span className="inline-flex items-center gap-1.5 rounded-[5px] border border-border-strong bg-white px-2 py-1 text-[11px] font-semibold text-deep-navy">
-          <span className="h-1.5 w-1.5 rounded-full bg-deep-navy" />
-          DB
+        <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-border-subtle bg-white/92 backdrop-blur-sm px-2 py-0.5 text-[10px] font-medium text-deep-navy shadow-card-subtle">
+          <span className="h-1.5 w-1.5 rounded-full bg-bright-teal" />
+          Cloud
         </span>
       </div>
     </div>
   );
+}
+
+function BentoVisual({ slug }: { slug: string }) {
+  if (slug === "web-development") {
+    return <WebMicroUiCanvas />;
+  }
+  if (slug === "backend-engineering") {
+    return <BackendFrostedCanvas />;
+  }
+  return <IntegrationGlobeCanvas />;
 }
 
 export function ServicesSection() {
@@ -209,7 +284,7 @@ export function ServicesSection() {
             >
               <span>{SERVICES_CONTENT.allServicesLink.label}</span>
               <ArrowRight
-                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -217,78 +292,57 @@ export function ServicesSection() {
           </div>
         </FadeInUp>
 
-        {/* Structured Horizontal Editorial Rows with Scroll Stagger & Hover Lift */}
-        <StaggerGroup className="space-y-4">
-          {SERVICES_CONTENT.coreServices.map((service) => {
-            const meta =
-              SERVICE_META[service.slug as keyof typeof SERVICE_META];
-            const Icon = meta.Icon;
-
-            return (
-              <StaggerItem key={service.slug}>
-                <article className="group rounded-panel border border-border-subtle bg-white p-6 sm:p-8 lg:px-9 lg:py-9 shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/55 hover:shadow-card-hover">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-                    {/* Left: Tinted Icon Badge + Number + Title + Compact Preview */}
-                    <div className="lg:col-span-5">
-                      <div className="flex items-start gap-3.5">
-                        <span
-                          className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control border transition-transform duration-200 group-hover:scale-[1.04] ${meta.badgeClass}`}
+        {/* 3-Column Living Bento Showcase */}
+        <StaggerGroup className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {SERVICES_CONTENT.coreServices.map((service) => (
+            <StaggerItem key={service.slug} className="flex">
+              <article className="group flex flex-col justify-between w-full overflow-hidden rounded-panel border border-border-subtle bg-white shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/45 hover:shadow-card-hover">
+                {/* Top Editorial Specification */}
+                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3">
+                      <span className="text-xs font-semibold tabular-nums text-tech-teal">
+                        {service.number}
+                      </span>
+                      <Link
+                        href={`/services#${service.slug}`}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-tech-teal hover:text-tech-teal-hover transition-colors"
+                      >
+                        <span>Explore</span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                          strokeWidth={1.75}
                           aria-hidden="true"
-                        >
-                          <Icon className="h-4.5 w-4.5" strokeWidth={1.75} />
-                        </span>
-
-                        <div>
-                          <span className="block text-xs font-medium tabular-nums text-tech-teal mb-1">
-                            {service.number}
-                          </span>
-                          <h3 className="text-xl sm:text-2xl font-semibold leading-[1.25] tracking-[-0.015em] text-deep-navy">
-                            {service.title}
-                          </h3>
-                        </div>
-                      </div>
-
-                      <div className="sm:pl-[54px]">
-                        <ServiceMiniDiagram slug={service.slug} />
-                      </div>
+                        />
+                      </Link>
                     </div>
 
-                    {/* Right: Description + Concrete Deliverables + Link */}
-                    <div className="lg:col-span-7 space-y-5 lg:pt-1">
-                      <p className="prose-measure text-base text-slate leading-[1.65]">
-                        {service.description}
-                      </p>
+                    <h3 className="text-xl font-semibold leading-[1.28] tracking-[-0.015em] text-deep-navy mb-2.5">
+                      {service.title}
+                    </h3>
 
-                      <ul className="flex flex-wrap gap-2">
-                        {service.deliverables.map((item) => (
-                          <li
-                            key={item}
-                            className="rounded-control border border-border-subtle bg-light-surface px-3 py-1.5 text-xs font-medium text-deep-navy transition-colors duration-150 group-hover:border-tech-teal/25 group-hover:bg-ice-teal/45"
-                          >
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-
-                      <div>
-                        <Link
-                          href={`/services#${service.slug}`}
-                          className="inline-flex items-center gap-1.5 text-sm font-medium text-tech-teal hover:text-tech-teal-hover transition-colors duration-150"
-                        >
-                          <span>View service details</span>
-                          <ArrowRight
-                            className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                          />
-                        </Link>
-                      </div>
-                    </div>
+                    <p className="text-sm text-slate leading-[1.62] mb-5">
+                      {service.description}
+                    </p>
                   </div>
-                </article>
-              </StaggerItem>
-            );
-          })}
+
+                  <ul className="flex flex-wrap gap-1.5">
+                    {service.deliverables.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-[6px] border border-border-subtle bg-light-surface px-2.5 py-1 text-[11px] font-medium text-deep-navy"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Bottom Living Interactive Art Canvas */}
+                <BentoVisual slug={service.slug} />
+              </article>
+            </StaggerItem>
+          ))}
         </StaggerGroup>
 
         {/* Compact Understated Additional Capabilities Bar */}
