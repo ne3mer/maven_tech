@@ -30,7 +30,7 @@ export function WhyMavenSection() {
           <StaggerGroup className="lg:col-span-7 border-t border-border-subtle divide-y divide-border-subtle">
             {WHY_MAVEN_CONTENT.principles.map((principle) => (
               <StaggerItem key={principle.number}>
-                <article className="group py-9 sm:py-10 transition-colors duration-500">
+                <article className="group px-1 sm:px-2 py-9 sm:py-10 transition-colors duration-500">
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-baseline">
                     <span className="sm:col-span-2 text-xs font-medium tabular-nums text-tech-teal transition-colors duration-500 group-hover:text-bright-teal">
                       {principle.number}

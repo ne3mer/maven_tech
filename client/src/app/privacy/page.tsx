@@ -31,7 +31,7 @@ export default function PrivacyPolicyPage() {
             <FadeInUp>
               <div
                 role="note"
-                className="mb-12 border-l-2 border-warm-amber bg-amber-soft/65 px-5 py-4"
+                className="mb-12 border-l-2 border-warm-amber bg-amber-soft/65 px-6 py-5"
               >
                 <p className="text-xs font-medium uppercase tracking-[0.1em] text-warm-amber mb-1">
                   Legal Review Pending

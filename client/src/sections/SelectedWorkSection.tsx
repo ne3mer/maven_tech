@@ -302,7 +302,7 @@ export function SelectedWorkSection() {
                 <ArchitecturalSchematicPlate id={item.id} />
 
                 <div className="relative p-7 sm:p-9 flex-1 flex flex-col">
-                  <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-border-subtle/80 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b border-border-subtle/80 text-xs">
                     <span className="font-medium text-tech-teal">
                       {item.attribution}
                     </span>
@@ -314,7 +314,7 @@ export function SelectedWorkSection() {
                   </h3>
 
                   <dl className="divide-y divide-border-subtle/75 text-sm">
-                    <div className="py-4 first:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
+                    <div className="py-5 first:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4">
                       <dt className="sm:col-span-3 font-medium text-deep-navy">
                         Problem
                       </dt>
@@ -323,7 +323,7 @@ export function SelectedWorkSection() {
                       </dd>
                     </div>
 
-                    <div className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
+                    <div className="py-5 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4">
                       <dt className="sm:col-span-3 font-medium text-deep-navy">
                         Stack
                       </dt>
@@ -332,7 +332,7 @@ export function SelectedWorkSection() {
                       </dd>
                     </div>
 
-                    <div className="py-4 last:pb-0 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
+                    <div className="py-5 last:pb-0 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4">
                       <dt className="sm:col-span-3 font-medium text-deep-navy">
                         Role
                       </dt>

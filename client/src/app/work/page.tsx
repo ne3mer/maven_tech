@@ -207,7 +207,7 @@ export default function WorkPage() {
                     </h2>
 
                     <dl className="divide-y divide-border-subtle/80 text-sm">
-                      <div className="py-4.5 first:pt-0 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8">
+                      <div className="py-5 first:pt-0 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8">
                         <dt className="md:col-span-3 font-medium text-deep-navy">
                           Problem
                         </dt>
@@ -216,7 +216,7 @@ export default function WorkPage() {
                         </dd>
                       </div>
 
-                      <div className="py-4.5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8">
+                      <div className="py-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8">
                         <dt className="md:col-span-3 font-medium text-deep-navy">
                           Role / Attribution
                         </dt>
@@ -225,7 +225,7 @@ export default function WorkPage() {
                         </dd>
                       </div>
 
-                      <div className="py-4.5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8">
+                      <div className="py-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8">
                         <dt className="md:col-span-3 font-medium text-deep-navy">
                           Approach
                         </dt>
@@ -234,7 +234,7 @@ export default function WorkPage() {
                         </dd>
                       </div>
 
-                      <div className="py-4.5 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 items-center">
+                      <div className="py-5 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 items-center">
                         <dt className="md:col-span-3 font-medium text-deep-navy">
                           Stack
                         </dt>

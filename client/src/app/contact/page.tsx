@@ -51,16 +51,16 @@ export default function ContactPage() {
                   {NEXT_STEPS.map((step) => (
                     <li
                       key={step.number}
-                      className="py-5 grid grid-cols-12 gap-3 items-baseline"
+                      className="px-3 py-6 sm:px-4 grid grid-cols-12 gap-4 items-baseline"
                     >
                       <span className="col-span-2 text-xs font-medium tabular-nums text-tech-teal">
                         {step.number}
                       </span>
                       <div className="col-span-10">
-                        <h2 className="text-sm font-semibold text-deep-navy">
+                        <h2 className="text-sm font-semibold text-deep-navy leading-[1.4]">
                           {step.title}
                         </h2>
-                        <p className="mt-1.5 text-sm text-[#475569] leading-[1.6]">
+                        <p className="mt-2 text-sm text-[#475569] leading-[1.65]">
                           {step.description}
                         </p>
                       </div>
@@ -75,28 +75,28 @@ export default function ContactPage() {
                 </p>
 
                 <dl className="divide-y divide-border-subtle border-t border-b border-border-subtle text-sm">
-                  <div className="py-3.5 flex items-baseline justify-between gap-4">
+                  <div className="px-3 py-4 sm:px-4 flex items-center justify-between gap-4">
                     <dt className="text-slate">Entity</dt>
                     <dd className="font-medium text-deep-navy text-right">
                       {COMPANY_CONTACT_FACTS.entity}
                     </dd>
                   </div>
 
-                  <div className="py-3.5 flex items-baseline justify-between gap-4">
+                  <div className="px-3 py-4 sm:px-4 flex items-center justify-between gap-4">
                     <dt className="text-slate">Location</dt>
                     <dd className="font-medium text-deep-navy text-right">
                       {COMPANY_CONTACT_FACTS.location}
                     </dd>
                   </div>
 
-                  <div className="py-3.5 flex items-baseline justify-between gap-4">
+                  <div className="px-3 py-4 sm:px-4 flex items-center justify-between gap-4">
                     <dt className="text-slate">Timezone</dt>
                     <dd className="font-medium text-deep-navy text-right">
                       {COMPANY_CONTACT_FACTS.timezone}
                     </dd>
                   </div>
 
-                  <div className="py-3.5 flex items-baseline justify-between gap-4">
+                  <div className="px-3 py-4 sm:px-4 flex items-center justify-between gap-4">
                     <dt className="text-slate">Typical Response</dt>
                     <dd className="font-medium tabular-nums text-deep-navy text-right">
                       {COMPANY_CONTACT_FACTS.responseWindow}

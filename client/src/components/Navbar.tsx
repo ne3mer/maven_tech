@@ -189,13 +189,13 @@ export function Navbar() {
         >
           <nav
             aria-label="Mobile navigation"
-            className="container-site py-4 space-y-4"
+            className="container-site py-5 space-y-5"
           >
             <Suspense fallback={null}>
               <MobileNavLinks onNavigate={() => setMobileMenuOpen(false)} />
             </Suspense>
 
-            <div className="pt-3 border-t border-border-subtle">
+            <div className="pt-5 border-t border-border-subtle">
               <Button
                 href="/contact"
                 variant="primary"

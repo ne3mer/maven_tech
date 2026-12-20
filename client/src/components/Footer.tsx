@@ -5,7 +5,7 @@ import { FOOTER_NAV_LINKS, LEGAL_LINKS } from "@/data/navigation";
 export function Footer() {
   return (
     <footer className="bg-deep-navy text-white border-t border-border-dark">
-      <div className="container-site py-16">
+      <div className="container-site py-18 lg:py-20">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-4">

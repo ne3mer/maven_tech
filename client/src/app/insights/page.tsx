@@ -94,7 +94,7 @@ export default function InsightsPage() {
               <StaggerItem key={track.number} className="flex">
                 <article className="flex flex-col justify-between w-full rounded-panel border border-border-subtle/75 bg-white p-7 sm:p-8 transition-colors duration-500 hover:border-tech-teal/35">
                   <div>
-                    <div className="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-border-subtle/80 text-xs">
+                    <div className="flex items-center justify-between gap-2 pb-5 mb-6 border-b border-border-subtle/80 text-xs">
                       <span className="font-medium text-tech-teal">
                         {track.category}
                       </span>
@@ -112,7 +112,7 @@ export default function InsightsPage() {
                     </p>
                   </div>
 
-                  <div className="pt-5 border-t border-border-subtle/80">
+                  <div className="pt-6 border-t border-border-subtle/80">
                     <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-slate mb-3">
                       Topics Covered
                     </p>

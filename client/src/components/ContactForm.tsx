@@ -174,7 +174,7 @@ export function ContactForm() {
           {confirmation.message}
         </p>
 
-        <div className="pt-4 border-t border-border-subtle">
+        <div className="pt-6 border-t border-border-subtle">
           <Button
             variant="secondary"
             size="sm"
@@ -438,7 +438,7 @@ export function ContactForm() {
         )}
       </div>
 
-      <div className="pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle">
+      <div className="pt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle">
         <p className="text-xs text-slate">
           Reviewed directly by the Maven Tech team.
         </p>

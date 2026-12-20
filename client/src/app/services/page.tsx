@@ -265,7 +265,7 @@ export default function ServicesPage() {
               {ADDITIONAL_CAPABILITIES.map((cap) => (
                 <div
                   key={cap.title}
-                  className="py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline"
+                  className="px-2 py-6 sm:px-3 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline"
                 >
                   <h3 className="md:col-span-4 text-base font-semibold text-deep-navy">
                     {cap.title}
@@ -303,15 +303,15 @@ export default function ServicesPage() {
             </p>
           </FadeInUp>
 
-          <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-b border-border-subtle divide-y sm:divide-y-0 lg:divide-x divide-border-subtle/80">
+          <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 sm:gap-x-8 lg:gap-x-0 border-t border-b border-border-subtle divide-y sm:divide-y-0 lg:divide-x divide-border-subtle/80">
             {ENGAGEMENT_MODELS.map((model, index) => (
               <StaggerItem key={model.id} className="flex">
                 <article
-                  className={`group flex flex-col justify-between gap-7 py-8 sm:py-9 w-full ${
+                  className={`group flex flex-col justify-between gap-7 py-8 sm:py-9 px-1 sm:px-2 w-full ${
                     index === 0
-                      ? "lg:pr-7"
+                      ? "lg:pl-0 lg:pr-7"
                       : index === ENGAGEMENT_MODELS.length - 1
-                        ? "lg:pl-7"
+                        ? "lg:pl-7 lg:pr-0"
                         : "lg:px-7"
                   }`}
                 >

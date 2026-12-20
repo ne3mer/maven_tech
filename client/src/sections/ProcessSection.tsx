@@ -99,9 +99,9 @@ export function ProcessSection() {
 
               <Tabs.List
                 aria-label="Delivery process stages"
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 divide-y sm:divide-y-0 lg:divide-x divide-border-subtle/70 border-b border-border-subtle/80"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 divide-y sm:divide-y-0 lg:divide-x divide-border-subtle/80 border-b border-border-subtle/80 sm:gap-y-2 lg:gap-y-0"
               >
-                {PROCESS_CONTENT.steps.map((step, index) => {
+                {PROCESS_CONTENT.steps.map((step) => {
                   const isActive = step.number === activeNumber;
 
                   return (
@@ -109,15 +109,10 @@ export function ProcessSection() {
                       key={step.number}
                       value={step.number}
                       className={cn(
-                        "group relative flex flex-col items-start text-left py-6 lg:pt-7 lg:pb-8 transition-colors duration-500 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tech-teal",
-                        index === 0
-                          ? "lg:pr-5"
-                          : index === PROCESS_CONTENT.steps.length - 1
-                            ? "lg:pl-5"
-                            : "lg:px-5",
+                        "group relative flex flex-col items-start text-left px-4 py-6 sm:px-5 sm:py-6 lg:px-5 lg:py-7 transition-colors duration-500 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tech-teal",
                         isActive
-                          ? "bg-light-surface/65 lg:bg-transparent"
-                          : "hover:bg-light-surface/35 lg:hover:bg-transparent"
+                          ? "bg-light-surface/75 lg:bg-light-surface/55"
+                          : "hover:bg-light-surface/40"
                       )}
                     >
                       {/* Slow Gliding Active Indicator Bar */}
@@ -136,7 +131,7 @@ export function ProcessSection() {
 
                       <span
                         className={cn(
-                          "text-xs font-medium tabular-nums mb-3 transition-colors duration-500",
+                          "text-xs font-medium tabular-nums mb-3.5 transition-colors duration-500",
                           isActive
                             ? "text-tech-teal"
                             : "text-slate group-hover:text-deep-navy"
@@ -147,7 +142,7 @@ export function ProcessSection() {
 
                       <span
                         className={cn(
-                          "text-[15px] font-semibold leading-[1.35] mb-2 transition-colors duration-500",
+                          "text-[15px] font-semibold leading-[1.35] mb-2.5 transition-colors duration-500",
                           isActive
                             ? "text-deep-navy"
                             : "text-deep-navy/75 group-hover:text-deep-navy"
@@ -156,7 +151,7 @@ export function ProcessSection() {
                         {step.title}
                       </span>
 
-                      <span className="text-xs text-[#475569] leading-[1.58]">
+                      <span className="text-xs text-[#475569] leading-[1.6]">
                         {step.outcome}
                       </span>
                     </Tabs.Trigger>
