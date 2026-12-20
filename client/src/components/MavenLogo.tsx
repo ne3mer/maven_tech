@@ -1,9 +1,10 @@
+import Image from "next/image";
 import { cn } from "@/lib/cn";
 
 export interface MavenLogoProps {
   /**
-   * "dark" renders Deep Navy mark & wordmark for White / Light surfaces.
-   * "light" renders White mark & wordmark for Deep Navy backgrounds.
+   * "dark" renders the Deep Navy + Bright Teal mark for White / Light surfaces.
+   * "light" renders the White + Bright Teal mark for Deep Navy backgrounds.
    */
   variant?: "dark" | "light";
   size?: "sm" | "md" | "lg";
@@ -13,26 +14,25 @@ export interface MavenLogoProps {
 
 const SIZE_CLASSES = {
   sm: {
-    mark: "h-8 w-8",
+    mark: "h-6 w-6",
     wordmark: "text-[15px]",
     gap: "gap-2",
   },
   md: {
-    mark: "h-9 w-9",
+    mark: "h-7 w-7",
     wordmark: "text-[17px]",
-    gap: "gap-2",
+    gap: "gap-2.5",
   },
   lg: {
-    mark: "h-11 w-11",
+    mark: "h-9 w-9",
     wordmark: "text-[19px]",
-    gap: "gap-2.5",
+    gap: "gap-3",
   },
 } as const;
 
 /**
- * Refined symmetrical 45° geometric negative-space M mark sourced from the
- * Maven Tech brand kit (`public/negative-space-arrow-refined/negative-space-arrow/`),
- * paired with the Inter wordmark.
+ * Maven Tech interlocking ribbon M mark from `public/maven-tech-master-pack/`
+ * paired with the self-hosted Inter wordmark.
  */
 export function MavenLogo({
   variant = "dark",
@@ -43,8 +43,9 @@ export function MavenLogo({
   const isLight = variant === "light";
   const styles = SIZE_CLASSES[size];
 
-  const primaryFill = isLight ? "#FFFFFF" : "#0B1F33";
-  const innerFacetFill = isLight ? "#DCE4EA" : "#CBD5E1";
+  const src = isLight
+    ? "/maven-tech-master-pack/maven-tech-logo-transparent-dark.png"
+    : "/maven-tech-master-pack/maven-tech-logo-transparent-light.png";
 
   return (
     <span
@@ -54,31 +55,15 @@ export function MavenLogo({
         className
       )}
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 100 100"
-        className={cn(styles.mark, "shrink-0")}
+      <Image
+        src={src}
+        alt={markOnly ? "Maven Tech" : ""}
         aria-hidden={markOnly ? undefined : true}
-        role={markOnly ? "img" : undefined}
-        aria-label={markOnly ? "Maven Tech" : undefined}
-      >
-        <polygon
-          points="18.00,22.00 29.00,22.00 50.00,43.00 71.00,22.00 82.00,22.00 82.00,78.00 69.50,78.00 56.50,65.00 56.50,50.50 71.50,65.50 71.50,32.50 50.00,54.00 28.50,32.50 28.50,65.50 43.50,50.50 43.50,65.00 30.50,78.00 18.00,78.00"
-          fill={primaryFill}
-        />
-        <polygon
-          points="28.50,32.50 43.00,47.00 28.50,61.50"
-          fill={innerFacetFill}
-        />
-        <polygon
-          points="71.50,32.50 57.00,47.00 64.25,54.25 71.50,47.00"
-          fill="#006D77"
-        />
-        <polygon
-          points="71.50,47.00 64.25,54.25 71.50,61.50"
-          fill="#00B3A4"
-        />
-      </svg>
+        width={64}
+        height={64}
+        priority={!markOnly}
+        className={cn(styles.mark, "shrink-0 object-contain")}
+      />
 
       {!markOnly && (
         <span

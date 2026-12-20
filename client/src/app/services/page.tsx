@@ -64,11 +64,7 @@ function ServiceArchitecturalPlate({ slug }: { slug: ServiceSlug }) {
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(68%_70%_at_30%_26%,rgba(34,211,238,0.40)_0%,rgba(6,182,212,0.16)_44%,transparent_76%),radial-gradient(70%_72%_at_78%_80%,rgba(37,99,235,0.26)_0%,rgba(79,70,229,0.16)_45%,transparent_78%)]" />
         <div className="relative h-[136px] w-[156px] rounded-[12px] border border-white/90 bg-white/76 backdrop-blur-md p-5 shadow-ambient flex flex-col justify-between">
           <div className="flex items-center justify-between">
-            <MavenLogo
-              variant="dark"
-              markOnly
-              className="[&>svg]:h-6 [&>svg]:w-6"
-            />
+            <MavenLogo variant="dark" markOnly size="sm" />
             <span className="text-[9.5px] font-medium uppercase tracking-[0.08em] text-tech-teal/80">
               Core
             </span>

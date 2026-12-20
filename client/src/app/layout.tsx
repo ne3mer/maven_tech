@@ -29,20 +29,19 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/negative-space-arrow-refined/negative-space-arrow/favicon.ico" },
+      { url: "/maven-tech-master-pack/favicon.ico" },
       {
-        url: "/negative-space-arrow-refined/negative-space-arrow/favicon-32x32.png",
+        url: "/maven-tech-master-pack/favicon-32x32.png",
         sizes: "32x32",
         type: "image/png",
       },
       {
-        url: "/negative-space-arrow-refined/negative-space-arrow/favicon-16x16.png",
+        url: "/maven-tech-master-pack/favicon-16x16.png",
         sizes: "16x16",
         type: "image/png",
       },
     ],
-    apple:
-      "/negative-space-arrow-refined/negative-space-arrow/apple-touch-icon.png",
+    apple: "/maven-tech-master-pack/apple-touch-icon.png",
   },
 };
 

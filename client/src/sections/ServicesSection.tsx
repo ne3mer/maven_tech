@@ -217,11 +217,7 @@ function BackendMonolithStudy() {
         )}
 
         <div className="relative flex items-center justify-between">
-          <MavenLogo
-            variant="dark"
-            markOnly
-            className="[&>svg]:h-7 [&>svg]:w-7"
-          />
+          <MavenLogo variant="dark" markOnly size="md" />
           <span className="text-[10px] font-medium tabular-nums tracking-[0.08em] text-tech-teal/80 uppercase">
             Core
           </span>
