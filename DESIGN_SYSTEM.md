@@ -28,6 +28,13 @@ All colors are configured as CSS custom properties and Tailwind v4 theme tokens 
 | **White** | `#FFFFFF` | `bg-white`, `text-white` | Primary page canvas, cards, form containers, elevated content surfaces |
 | **Slate** | `#64748B` | `text-slate`, `border-slate` | Secondary body copy, muted captions, form labels/helper text, subtle iconography |
 
+### Supporting Micro-Accent Tints (Controlled Visual Depth Only)
+To keep interfaces crisp and tactile without introducing loud gradients or off-brand color washes, the following restrained supporting tints are permitted **strictly for small icon badges, diagram nodes, progress connectors, and tiny status indicators**:
+- **Ice Teal (`#E6F7F5` / `bg-ice-teal`):** Soft tinted badge fills paired with Tech Teal (`#006D77`) icons or pills.
+- **Sky Slate (`#EFF6FF` / `bg-sky-slate`):** Soft cool tint for secondary icon badges and architectural nodes.
+- **Crisp Indigo (`#3B5BDB` / `text-crisp-indigo`, soft `#EEF2FF`):** Tiny accent dots, secondary diagram icons, and technical node markers only (never primary buttons or section fills).
+- **Warm Amber (`#D97706` / `text-warm-amber`, soft `#FFFBEB`):** Tiny status indicators only (e.g., staging/review state dots).
+
 ### Derived Utility Tints (For Borders & Interactive States Only)
 - **Tech Teal Hover (`--color-tech-teal-hover`):** `#005860` — darkened Tech Teal for primary CTA `:hover` / `:active` states.
 - **Hairline Border Light (`--color-border-subtle`):** `#DCE4EC` — default 1px structural divider on White and Light Surface backgrounds.
@@ -93,9 +100,11 @@ All colors are configured as CSS custom properties and Tailwind v4 theme tokens 
   - `12px` (`rounded-surface` / `rounded-[12px]`): Content cards, callout panels, feature surfaces.
   - `14px` (`rounded-panel` / `rounded-[14px]`): Major structural frames, form containers, embedded diagrams.
   - Never use pill-shaped (`9999px`) primary buttons or oversized `24px+` bubbly radii.
-- **Hairline Borders Over Shadows:**
-  - Define surface hierarchy with crisp `1px solid` hairline borders (`border-border-subtle` on light, `border-border-dark` on Deep Navy) and background contrast (`#FFFFFF` on `#F4F7F9`).
-  - Avoid heavy drop shadows (`shadow-lg`, `shadow-xl`, colored glows). At most, a barely perceptible `0 1px 2px rgba(11, 31, 51, 0.04)` may be used on interactive surfaces.
+- **Hairline Borders, Architectural Grids & Soft Ambient Depth:**
+  - Define surface hierarchy primarily with crisp `1px solid` hairline borders (`border-border-subtle` on light, `border-border-dark` on Deep Navy) and background contrast (`#FFFFFF` on `#F4F7F9`).
+  - Use subtle architectural textures (`.bg-dot-grid`, `.bg-hairline-grid`, `.bg-dark-grid`) at low opacity to give technical sections and diagram frames structured depth.
+  - Avoid heavy muddy drop shadows (`shadow-lg`, `shadow-xl`, neon glows). Soft, multi-layered ambient elevation (`.shadow-ambient` on focal architectural modules, `.shadow-card-subtle` / `.shadow-card-hover` on interactive panels) is encouraged for refined tactile depth.
+  - Localized low-opacity Teal/Navy ambient glows (6–12%, e.g., `.hero-module-glow` or faint dark-band corner radial accents) may frame focal modules only—never wash over an entire page.
 
 ---
 

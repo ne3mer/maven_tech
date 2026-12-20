@@ -1,4 +1,24 @@
+import { Building2, Compass, FileCheck2, Users } from "lucide-react";
 import { TRUST_SIGNALS } from "@/data/home";
+
+const SIGNAL_STYLES = [
+  {
+    Icon: Building2,
+    badgeClass: "bg-ice-teal border-tech-teal/20 text-tech-teal",
+  },
+  {
+    Icon: Users,
+    badgeClass: "bg-sky-slate border-crisp-indigo/20 text-crisp-indigo",
+  },
+  {
+    Icon: Compass,
+    badgeClass: "bg-ice-teal border-bright-teal/30 text-tech-teal",
+  },
+  {
+    Icon: FileCheck2,
+    badgeClass: "bg-white border-border-strong text-deep-navy",
+  },
+] as const;
 
 export function TrustStrip() {
   return (
@@ -8,25 +28,39 @@ export function TrustStrip() {
     >
       <div className="container-site">
         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-border-subtle">
-          {TRUST_SIGNALS.map((signal, index) => (
-            <div
-              key={signal.title}
-              className={`py-6 sm:py-7 ${
-                index === 0 ? "lg:pr-6" : index === TRUST_SIGNALS.length - 1 ? "lg:pl-6" : "lg:px-6"
-              }`}
-            >
-              <dt className="flex items-center gap-2 text-sm font-semibold text-deep-navy">
+          {TRUST_SIGNALS.map((signal, index) => {
+            const { Icon, badgeClass } =
+              SIGNAL_STYLES[index] ?? SIGNAL_STYLES[0];
+
+            return (
+              <div
+                key={signal.title}
+                className={`py-6 sm:py-7 flex items-start gap-3.5 ${
+                  index === 0
+                    ? "lg:pr-6"
+                    : index === TRUST_SIGNALS.length - 1
+                      ? "lg:pl-6"
+                      : "lg:px-6"
+                }`}
+              >
                 <span
-                  className="h-1.5 w-1.5 rounded-[1px] bg-tech-teal shrink-0"
+                  className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-control border shadow-card-subtle ${badgeClass}`}
                   aria-hidden="true"
-                />
-                {signal.title}
-              </dt>
-              <dd className="mt-1.5 pl-3.5 text-sm text-slate leading-[1.5]">
-                {signal.detail}
-              </dd>
-            </div>
-          ))}
+                >
+                  <Icon className="h-4 w-4" strokeWidth={1.75} />
+                </span>
+
+                <div>
+                  <dt className="text-sm font-semibold text-deep-navy leading-[1.35]">
+                    {signal.title}
+                  </dt>
+                  <dd className="mt-1 text-sm text-slate leading-[1.5]">
+                    {signal.detail}
+                  </dd>
+                </div>
+              </div>
+            );
+          })}
         </dl>
       </div>
     </section>

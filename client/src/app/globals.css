@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  /* Core Brand & Surface Palette */
   --color-deep-navy: #0b1f33;
   --color-tech-teal: #006d77;
   --color-tech-teal-hover: #005860;
@@ -9,6 +10,15 @@
   --color-white: #ffffff;
   --color-slate: #64748b;
 
+  /* Supporting Micro-Accent Tints (Badges, Icons, Tiny Status Indicators Only) */
+  --color-ice-teal: #e6f7f5;
+  --color-sky-slate: #eff6ff;
+  --color-crisp-indigo: #3b5bdb;
+  --color-indigo-soft: #eef2ff;
+  --color-warm-amber: #d97706;
+  --color-amber-soft: #fffbeb;
+
+  /* Structural Borders & On-Dark Contrast */
   --color-border-subtle: #dce4ec;
   --color-border-strong: #cbd5e1;
   --color-border-dark: rgba(255, 255, 255, 0.14);
@@ -27,6 +37,14 @@
   --color-light-surface: var(--color-light-surface);
   --color-white: var(--color-white);
   --color-slate: var(--color-slate);
+
+  /* Supporting Micro-Accent Tints */
+  --color-ice-teal: var(--color-ice-teal);
+  --color-sky-slate: var(--color-sky-slate);
+  --color-crisp-indigo: var(--color-crisp-indigo);
+  --color-indigo-soft: var(--color-indigo-soft);
+  --color-warm-amber: var(--color-warm-amber);
+  --color-amber-soft: var(--color-amber-soft);
 
   /* Structural Borders & On-Dark Contrast */
   --color-border-subtle: var(--color-border-subtle);
@@ -104,6 +122,70 @@
 /* Readable prose constraint (~65ch) */
 @utility prose-measure {
   max-width: 65ch;
+}
+
+/* Subtle architectural dot grid for Hero and light technical surfaces */
+@utility bg-dot-grid {
+  background-image: radial-gradient(
+    rgba(11, 31, 51, 0.085) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+/* Subtle architectural hairline grid for diagram canvases and preview headers */
+@utility bg-hairline-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 31, 51, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 31, 51, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Faint architectural grid for Deep Navy dark bands */
+@utility bg-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Soft multi-layered ambient elevation for focal architectural modules */
+@utility shadow-ambient {
+  box-shadow:
+    0 1px 2px rgba(11, 31, 51, 0.04),
+    0 8px 24px -6px rgba(11, 31, 51, 0.07),
+    0 20px 44px -16px rgba(0, 109, 119, 0.1);
+}
+
+/* Subtle surface elevation for interactive cards */
+@utility shadow-card-subtle {
+  box-shadow:
+    0 1px 2px rgba(11, 31, 51, 0.03),
+    0 4px 12px -4px rgba(11, 31, 51, 0.045);
+}
+
+/* Refined hover lift for interactive surfaces */
+@utility shadow-card-hover {
+  box-shadow:
+    0 2px 4px rgba(11, 31, 51, 0.04),
+    0 12px 24px -10px rgba(0, 109, 119, 0.12);
+}
+
+/* Localized low-opacity Teal/Cyan/Navy glow strictly behind focal Hero module */
+@utility hero-module-glow {
+  background-image:
+    radial-gradient(
+      62% 58% at 72% 28%,
+      rgba(0, 179, 164, 0.11) 0%,
+      rgba(0, 109, 119, 0.06) 48%,
+      transparent 76%
+    ),
+    radial-gradient(
+      52% 48% at 24% 80%,
+      rgba(11, 31, 51, 0.07) 0%,
+      rgba(59, 91, 219, 0.04) 45%,
+      transparent 75%
+    );
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -40,7 +40,7 @@ export const HOME_METADATA = {
 } as const;
 
 export const HERO_CONTENT = {
-  eyebrow: "Hungary-Based B2B Software Partner",
+  eyebrow: "Hungary-based Engineering Partner · Web & Backend",
   headline: "We Build Software That Moves Businesses Forward.",
   supportingCopy:
     "Maven Tech helps digital agencies and growing businesses deliver reliable web and backend solutions through practical engineering, clear communication and a structured delivery process.",

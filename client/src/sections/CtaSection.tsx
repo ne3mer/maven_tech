@@ -4,10 +4,35 @@ import { CTA_CONTENT } from "@/data/home";
 
 export function CtaSection() {
   return (
-    <section className="bg-deep-navy text-white py-20 lg:py-24">
-      <div className="container-site">
+    <section className="relative overflow-hidden bg-deep-navy text-white py-20 lg:py-24">
+      {/* Crisp subtle top Teal hairline highlight */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-bright-teal/55 to-transparent"
+        aria-hidden="true"
+      />
+
+      {/* Faint architectural dark grid */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-dark-grid opacity-80"
+        aria-hidden="true"
+      />
+
+      {/* Low-opacity Teal/Cyan corner radial depth accents */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_70%_at_92%_15%,rgba(0,179,164,0.16)_0%,rgba(0,109,119,0.08)_45%,transparent_75%),radial-gradient(45%_65%_at_8%_95%,rgba(0,109,119,0.18)_0%,transparent_70%)]"
+        aria-hidden="true"
+      />
+
+      <div className="container-site relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-bright-teal mb-4">
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-bright-teal"
+                aria-hidden="true"
+              />
+              <span>Start a Scoped Conversation</span>
+            </div>
             <h2 className="text-3xl sm:text-4xl font-semibold leading-[1.18] tracking-[-0.025em] text-white mb-4">
               {CTA_CONTENT.heading}
             </h2>
