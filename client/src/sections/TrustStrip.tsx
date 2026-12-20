@@ -3,6 +3,7 @@ import {
   StaggerGroup,
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
+import { ArchitecturalGridRails } from "@/components/visuals/ArchitecturalGridRails";
 import { TRUST_SIGNALS } from "@/data/home";
 
 const SIGNAL_STYLES = [
@@ -28,9 +29,10 @@ export function TrustStrip() {
   return (
     <section
       aria-label="Company fundamentals"
-      className="bg-light-surface border-y border-border-subtle"
+      className="relative bg-light-surface border-y border-border-subtle overflow-hidden"
     >
-      <div className="container-site">
+      <ArchitecturalGridRails />
+      <div className="container-site relative z-10">
         <StaggerGroup staggerDelay={0.06}>
           <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-border-subtle">
             {TRUST_SIGNALS.map((signal, index) => {

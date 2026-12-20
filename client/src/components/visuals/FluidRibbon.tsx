@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { type RefObject, useEffect, useRef } from "react";
+
+export interface FluidRibbonPointer {
+  x: number; // Normalized 0..1
+  y: number; // Normalized 0..1
+  active: boolean;
+}
 
 interface RibbonSpec {
   baseYRatio: number;
@@ -11,90 +17,90 @@ interface RibbonSpec {
   freq2: number;
   phase: number;
   speed: number;
+  depth: number; // 0.3 (far back) -> 1.0 (foreground z-space parallax)
   stops: readonly [number, string][];
   highlightColor: string;
-  highlightOpacity: number;
 }
 
 const RIBBONS: readonly RibbonSpec[] = [
-  // Deep foundational oceanic sweep
+  // Far back deep oceanic sweep
   {
     baseYRatio: 0.44,
-    thicknessRatio: 0.25,
+    thicknessRatio: 0.27,
     amp1: 42,
     amp2: 20,
-    freq1: 1.55,
-    freq2: 2.9,
+    freq1: 1.5,
+    freq2: 2.8,
     phase: 0.2,
-    speed: 0.55,
+    speed: 0.52,
+    depth: 0.35,
     stops: [
-      [0, "rgba(11, 31, 51, 0.92)"],
-      [0.45, "rgba(14, 59, 92, 0.90)"],
-      [0.82, "rgba(0, 109, 119, 0.85)"],
+      [0, "rgba(11, 31, 51, 0.90)"],
+      [0.45, "rgba(14, 59, 92, 0.88)"],
+      [0.82, "rgba(0, 109, 119, 0.84)"],
       [1, "rgba(0, 179, 164, 0.72)"],
     ],
-    highlightColor: "rgba(124, 235, 224, 0.45)",
-    highlightOpacity: 0.45,
+    highlightColor: "rgba(124, 235, 224, 0.42)",
   },
-  // Rich Oceanic Blue to Electric Cobalt fold accent
+  // Mid-back Oceanic Blue -> Electric Cobalt silk fold
   {
-    baseYRatio: 0.34,
-    thicknessRatio: 0.21,
+    baseYRatio: 0.33,
+    thicknessRatio: 0.22,
     amp1: 38,
     amp2: 18,
     freq1: 1.85,
     freq2: 3.3,
     phase: 1.15,
-    speed: 0.68,
+    speed: 0.65,
+    depth: 0.55,
     stops: [
-      [0, "rgba(14, 59, 92, 0.88)"],
-      [0.4, "rgba(37, 99, 235, 0.52)"],
-      [0.75, "rgba(0, 109, 119, 0.82)"],
+      [0, "rgba(14, 59, 92, 0.86)"],
+      [0.42, "rgba(37, 99, 235, 0.48)"],
+      [0.74, "rgba(0, 109, 119, 0.82)"],
       [1, "rgba(45, 212, 191, 0.78)"],
     ],
     highlightColor: "rgba(124, 235, 224, 0.58)",
-    highlightOpacity: 0.55,
   },
-  // Primary Tech Teal -> Bright Teal silk ribbon
+  // Midground primary Tech Teal -> Bright Teal silk ribbon
   {
     baseYRatio: 0.56,
-    thicknessRatio: 0.19,
+    thicknessRatio: 0.2,
     amp1: 46,
     amp2: 22,
     freq1: 1.4,
     freq2: 2.6,
     phase: 2.25,
     speed: 0.62,
+    depth: 0.72,
     stops: [
       [0, "rgba(0, 109, 119, 0.86)"],
-      [0.5, "rgba(0, 179, 164, 0.86)"],
-      [0.85, "rgba(45, 212, 191, 0.82)"],
-      [1, "rgba(124, 235, 224, 0.75)"],
+      [0.48, "rgba(0, 179, 164, 0.86)"],
+      [0.84, "rgba(45, 212, 191, 0.84)"],
+      [1, "rgba(124, 235, 224, 0.78)"],
     ],
-    highlightColor: "rgba(255, 255, 255, 0.65)",
-    highlightOpacity: 0.65,
+    highlightColor: "rgba(255, 255, 255, 0.68)",
   },
-  // Upper sweeping Bright Teal -> Luminous Aqua highlight wave
+  // Upper sweeping Bright Teal -> Luminous Aqua optical ridge
   {
-    baseYRatio: 0.24,
-    thicknessRatio: 0.15,
+    baseYRatio: 0.22,
+    thicknessRatio: 0.16,
     amp1: 32,
     amp2: 16,
     freq1: 2.05,
     freq2: 3.7,
     phase: 3.4,
     speed: 0.74,
+    depth: 0.84,
     stops: [
-      [0, "rgba(0, 109, 119, 0.72)"],
-      [0.52, "rgba(0, 179, 164, 0.80)"],
-      [1, "rgba(124, 235, 224, 0.82)"],
+      [0, "rgba(0, 109, 119, 0.74)"],
+      [0.52, "rgba(0, 179, 164, 0.82)"],
+      [1, "rgba(124, 235, 224, 0.85)"],
     ],
-    highlightColor: "rgba(255, 255, 255, 0.78)",
-    highlightOpacity: 0.75,
+    highlightColor: "rgba(255, 255, 255, 0.80)",
   },
   // Lower crisp Navy -> Teal architectural under-ribbon
   {
-    baseYRatio: 0.71,
+    baseYRatio: 0.73,
     thicknessRatio: 0.16,
     amp1: 34,
     amp2: 14,
@@ -102,35 +108,41 @@ const RIBBONS: readonly RibbonSpec[] = [
     freq2: 3.1,
     phase: 4.5,
     speed: 0.5,
+    depth: 0.62,
     stops: [
       [0, "rgba(11, 31, 51, 0.85)"],
       [0.55, "rgba(14, 59, 92, 0.78)"],
       [1, "rgba(0, 179, 164, 0.68)"],
     ],
     highlightColor: "rgba(45, 212, 191, 0.55)",
-    highlightOpacity: 0.55,
   },
-  // Delicate luminous specular silk veil
+  // Foreground luminous specular silk veil with strongest z-space parallax
   {
-    baseYRatio: 0.48,
-    thicknessRatio: 0.09,
+    baseYRatio: 0.47,
+    thicknessRatio: 0.1,
     amp1: 50,
     amp2: 18,
     freq1: 1.65,
     freq2: 3.45,
     phase: 5.3,
     speed: 0.82,
+    depth: 1.0,
     stops: [
       [0, "rgba(45, 212, 191, 0.42)"],
-      [0.5, "rgba(124, 235, 224, 0.68)"],
-      [1, "rgba(255, 255, 255, 0.52)"],
+      [0.5, "rgba(124, 235, 224, 0.72)"],
+      [1, "rgba(255, 255, 255, 0.55)"],
     ],
-    highlightColor: "rgba(255, 255, 255, 0.85)",
-    highlightOpacity: 0.8,
+    highlightColor: "rgba(255, 255, 255, 0.88)",
   },
 ];
 
-export function FluidRibbon({ className }: { className?: string }) {
+export function FluidRibbon({
+  className,
+  pointerRef,
+}: {
+  className?: string;
+  pointerRef?: RefObject<FluidRibbonPointer>;
+}) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -148,7 +160,12 @@ export function FluidRibbon({ className }: { className?: string }) {
     let dpr = 1;
     let rafId: number | null = null;
     let isVisible = true;
-    let time = 1.6; // Composed initial phase for static / first frame
+    let time = 1.6;
+
+    // Smoothly lerped pointer for serene z-space silk parallax
+    let smoothX = 0.65;
+    let smoothY = 0.45;
+    let smoothHover = 0;
 
     function resize() {
       if (!canvas || !ctx) return;
@@ -167,58 +184,77 @@ export function FluidRibbon({ className }: { className?: string }) {
 
       ctx.clearRect(0, 0, width, height);
 
-      // Subtle atmospheric aqua/teal glow tucked into upper-right corner
+      // Luminous atmospheric aqua glow that gently drifts with pointer
+      const glowX = width * (0.76 + (smoothX - 0.5) * 0.16 * smoothHover);
+      const glowY = height * (0.24 + (smoothY - 0.5) * 0.16 * smoothHover);
+
       const glow = ctx.createRadialGradient(
-        width * 0.78,
-        height * 0.22,
+        glowX,
+        glowY,
         10,
-        width * 0.76,
-        height * 0.34,
-        Math.max(width, height) * 0.72
+        glowX,
+        glowY,
+        Math.max(width, height) * 0.74
       );
-      glow.addColorStop(0, "rgba(124, 235, 224, 0.22)");
-      glow.addColorStop(0.45, "rgba(0, 179, 164, 0.08)");
+      glow.addColorStop(
+        0,
+        `rgba(124, 235, 224, ${(0.24 + smoothHover * 0.08).toFixed(3)})`
+      );
+      glow.addColorStop(0.45, "rgba(0, 179, 164, 0.09)");
       glow.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
 
-      const steps = 48;
-      // Diagonal sweep angle: starts higher on the left edge of the ribbon canvas and sweeps across to right
+      const steps = 52;
       const startX = -width * 0.08;
       const endX = width * 1.08;
       const spanX = endX - startX;
+
+      const offsetNormX = (smoothX - 0.5) * smoothHover;
+      const offsetNormY = (smoothY - 0.5) * smoothHover;
 
       for (const ribbon of RIBBONS) {
         const topPoints: Array<[number, number]> = [];
         const bottomPoints: Array<[number, number]> = [];
 
-        const baseCenterY = height * ribbon.baseYRatio;
+        // Z-space vertical & phase parallax driven smoothly by pointer
+        const parallaxY = offsetNormY * 44 * ribbon.depth;
+        const parallaxPhase = offsetNormX * 0.65 * ribbon.depth;
+
+        const baseCenterY = height * ribbon.baseYRatio + parallaxY;
         const baseThickness = height * ribbon.thicknessRatio;
-        const tPhase = t * ribbon.speed + ribbon.phase;
+        const tPhase = t * ribbon.speed + ribbon.phase + parallaxPhase;
 
         for (let i = 0; i <= steps; i++) {
           const u = i / steps;
           const x = startX + u * spanX;
 
-          // Gentle upward-right diagonal sweep with organic dual-harmonic silk waves
           const slopeOffset = (0.5 - u) * height * 0.36;
           const wavePrimary =
             Math.sin(u * Math.PI * ribbon.freq1 + tPhase) * ribbon.amp1;
           const waveSecondary =
             Math.cos(u * Math.PI * ribbon.freq2 - tPhase * 0.7) * ribbon.amp2;
 
-          // Ribbon twists softly in apparent width to evoke 3D curved silk planes
+          // Subtle local ripple attraction near cursor X
+          const dxCursor = u - smoothX;
+          const ripple =
+            smoothHover *
+            Math.exp(-(dxCursor * dxCursor) / 0.08) *
+            offsetNormY *
+            22 *
+            ribbon.depth;
+
           const twist =
             0.55 +
             0.45 * Math.sin(u * Math.PI * 1.45 + tPhase * 0.85 + ribbon.phase);
           const halfThick = baseThickness * 0.5 * twist;
 
-          const centerY = baseCenterY + slopeOffset + wavePrimary + waveSecondary;
+          const centerY =
+            baseCenterY + slopeOffset + wavePrimary + waveSecondary + ripple;
           topPoints.push([x, centerY - halfThick]);
           bottomPoints.push([x, centerY + halfThick]);
         }
 
-        // Fill smooth closed silk ribbon
         ctx.beginPath();
         ctx.moveTo(topPoints[0][0], topPoints[0][1]);
         for (let i = 1; i < topPoints.length - 1; i++) {
@@ -252,7 +288,7 @@ export function FluidRibbon({ className }: { className?: string }) {
         ctx.fillStyle = grad;
         ctx.fill();
 
-        // Crisp silk specular ridge line along upper crest
+        // Crisp silk specular ridge highlight along upper edge
         ctx.beginPath();
         ctx.moveTo(topPoints[0][0], topPoints[0][1]);
         for (let i = 1; i < topPoints.length - 1; i++) {
@@ -271,6 +307,16 @@ export function FluidRibbon({ className }: { className?: string }) {
         rafId = null;
         return;
       }
+
+      const pointer = pointerRef?.current;
+      const targetX = pointer?.active ? pointer.x : 0.65;
+      const targetY = pointer?.active ? pointer.y : 0.45;
+      const targetHover = pointer?.active ? 1 : 0;
+
+      smoothX += (targetX - smoothX) * 0.06;
+      smoothY += (targetY - smoothY) * 0.06;
+      smoothHover += (targetHover - smoothHover) * 0.05;
+
       time += 0.0055;
       drawFrame(time);
       rafId = window.requestAnimationFrame(tick);
@@ -324,13 +370,7 @@ export function FluidRibbon({ className }: { className?: string }) {
       intersectionObserver.disconnect();
       motionQuery.removeEventListener("change", handleMotionChange);
     };
-  }, []);
+  }, [pointerRef]);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden="true"
-      className={className}
-    />
-  );
+  return <canvas ref={canvasRef} aria-hidden="true" className={className} />;
 }

@@ -1,17 +1,58 @@
+"use client";
+
 import { ArrowRight, Check, Info } from "lucide-react";
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+} from "motion/react";
 import Link from "next/link";
+import type { MouseEvent, ReactNode } from "react";
 import {
   FadeInUp,
   StaggerGroup,
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
+import { ArchitecturalGridRails } from "@/components/visuals/ArchitecturalGridRails";
 import { SELECTED_WORK_CONTENT } from "@/data/home";
+
+function SpotlightCard({ children }: { children: ReactNode }) {
+  const prefersReducedMotion = useReducedMotion();
+  const mouseX = useMotionValue(-200);
+  const mouseY = useMotionValue(-200);
+
+  const spotlight = useMotionTemplate`radial-gradient(320px circle at ${mouseX}px ${mouseY}px, rgba(0, 179, 164, 0.08), transparent 72%)`;
+
+  function handleMouseMove(event: MouseEvent<HTMLElement>) {
+    if (prefersReducedMotion) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    mouseX.set(event.clientX - rect.left);
+    mouseY.set(event.clientY - rect.top);
+  }
+
+  return (
+    <article
+      onMouseMove={handleMouseMove}
+      className="group relative overflow-hidden rounded-panel border border-border-subtle/75 bg-white shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/40 hover:shadow-card-hover flex flex-col w-full"
+    >
+      {!prefersReducedMotion && (
+        <motion.div
+          style={{ background: spotlight }}
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          aria-hidden="true"
+        />
+      )}
+      {children}
+    </article>
+  );
+}
 
 function WorkCardPreview({ id }: { id: string }) {
   if (id === "reference-b2b-api-foundation") {
     return (
       <div
-        className="border-b border-border-subtle bg-light-surface/75 bg-hairline-grid px-6 py-5 sm:px-8 transition-colors duration-200 group-hover:bg-light-surface"
+        className="relative border-b border-border-subtle/80 bg-light-surface/75 bg-hairline-grid px-6 py-5 sm:px-8 transition-colors duration-200 group-hover:bg-light-surface"
         aria-hidden="true"
       >
         <div className="flex items-center justify-between gap-2 mb-3.5">
@@ -25,9 +66,9 @@ function WorkCardPreview({ id }: { id: string }) {
         </div>
 
         <div className="grid grid-cols-3 gap-2 items-center">
-          <div className="rounded-[6px] border border-border-subtle bg-white px-2.5 py-2 shadow-card-subtle transition-all duration-200 group-hover:border-crisp-indigo/30 group-hover:-translate-y-0.5">
+          <div className="rounded-[6px] bg-white px-2.5 py-2 shadow-card-subtle transition-transform duration-200 group-hover:-translate-y-0.5">
             <div className="flex items-center gap-1.5 mb-1">
-              <span className="h-1.5 w-1.5 rounded-full bg-crisp-indigo" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
               <span className="text-[11px] font-semibold text-deep-navy">
                 Intake
               </span>
@@ -35,7 +76,7 @@ function WorkCardPreview({ id }: { id: string }) {
             <p className="text-[10px] text-slate">Validated JSON</p>
           </div>
 
-          <div className="rounded-[6px] border border-tech-teal/30 bg-white px-2.5 py-2 shadow-card-subtle transition-all duration-200 group-hover:border-tech-teal/55 group-hover:-translate-y-0.5">
+          <div className="rounded-[6px] bg-white px-2.5 py-2 shadow-card-subtle transition-transform duration-200 group-hover:-translate-y-0.5">
             <div className="flex items-center gap-1.5 mb-1">
               <span className="h-1.5 w-1.5 rounded-full bg-tech-teal" />
               <span className="text-[11px] font-semibold text-deep-navy">
@@ -45,7 +86,7 @@ function WorkCardPreview({ id }: { id: string }) {
             <p className="text-[10px] text-slate">Retry Safe</p>
           </div>
 
-          <div className="rounded-[6px] border border-border-subtle bg-white px-2.5 py-2 shadow-card-subtle transition-all duration-200 group-hover:border-bright-teal/45 group-hover:-translate-y-0.5">
+          <div className="rounded-[6px] bg-white px-2.5 py-2 shadow-card-subtle transition-transform duration-200 group-hover:-translate-y-0.5">
             <div className="flex items-center gap-1.5 mb-1">
               <span className="h-1.5 w-1.5 rounded-full bg-bright-teal" />
               <span className="text-[11px] font-semibold text-deep-navy">
@@ -61,7 +102,7 @@ function WorkCardPreview({ id }: { id: string }) {
 
   return (
     <div
-      className="border-b border-border-subtle bg-light-surface/75 bg-hairline-grid px-6 py-5 sm:px-8 transition-colors duration-200 group-hover:bg-light-surface"
+      className="relative border-b border-border-subtle/80 bg-light-surface/75 bg-hairline-grid px-6 py-5 sm:px-8 transition-colors duration-200 group-hover:bg-light-surface"
       aria-hidden="true"
     >
       <div className="flex items-center justify-between gap-2 mb-3.5">
@@ -73,7 +114,7 @@ function WorkCardPreview({ id }: { id: string }) {
         </span>
       </div>
 
-      <div className="rounded-[8px] border border-border-subtle bg-white p-3 shadow-card-subtle space-y-2 transition-all duration-200 group-hover:border-tech-teal/35 group-hover:-translate-y-0.5">
+      <div className="rounded-[8px] bg-white p-3 shadow-card-subtle space-y-2 transition-transform duration-200 group-hover:-translate-y-0.5">
         <div className="flex items-center justify-between gap-2 text-[11px]">
           <span className="inline-flex items-center gap-2 font-medium text-deep-navy">
             <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-ice-teal text-tech-teal">
@@ -86,10 +127,10 @@ function WorkCardPreview({ id }: { id: string }) {
           </span>
         </div>
 
-        <div className="border-t border-border-subtle pt-2 flex items-center justify-between gap-2 text-[11px]">
+        <div className="border-t border-border-subtle/75 pt-2 flex items-center justify-between gap-2 text-[11px]">
           <span className="inline-flex items-center gap-2 font-medium text-deep-navy">
             <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-amber-soft">
-              <span className="h-1.5 w-1.5 rounded-full bg-warm-amber" />
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B]" />
             </span>
             Milestone 02 · Client Acceptance
           </span>
@@ -104,8 +145,10 @@ function WorkCardPreview({ id }: { id: string }) {
 
 export function SelectedWorkSection() {
   return (
-    <section className="bg-light-surface border-t border-border-subtle py-20 lg:py-24">
-      <div className="container-site">
+    <section className="relative bg-light-surface border-t border-border-subtle py-20 lg:py-24 overflow-hidden">
+      <ArchitecturalGridRails />
+
+      <div className="container-site relative z-10">
         {/* Header Row */}
         <FadeInUp className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-8">
           <div className="lg:col-span-8">
@@ -146,17 +189,17 @@ export function SelectedWorkSection() {
           </div>
         </FadeInUp>
 
-        {/* 2 Understated Editorial Specification Slots with Architectural Preview Headers */}
+        {/* 2 Understated Editorial Specification Slots with Cursor Spotlight */}
         <StaggerGroup className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {SELECTED_WORK_CONTENT.items.map((item) => {
             const isDemo = item.attribution === "Reference Demo";
 
             return (
               <StaggerItem key={item.id} className="flex">
-                <article className="group overflow-hidden rounded-panel border border-border-subtle/75 bg-white shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/40 hover:shadow-card-hover flex flex-col w-full">
+                <SpotlightCard>
                   <WorkCardPreview id={item.id} />
 
-                  <div className="p-6 sm:p-8 flex-1 flex flex-col">
+                  <div className="relative p-6 sm:p-8 flex-1 flex flex-col">
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-border-subtle/80">
                       <span
                         className={`inline-flex items-center gap-2 rounded-control px-2.5 py-1 text-xs font-medium ${
@@ -167,7 +210,7 @@ export function SelectedWorkSection() {
                       >
                         <span
                           className={`h-1.5 w-1.5 rounded-full ${
-                            isDemo ? "bg-bright-teal" : "bg-crisp-indigo"
+                            isDemo ? "bg-bright-teal" : "bg-[#2563EB]"
                           }`}
                           aria-hidden="true"
                         />
@@ -182,12 +225,12 @@ export function SelectedWorkSection() {
                       {item.title}
                     </h3>
 
-                    <dl className="divide-y divide-border-subtle text-sm">
+                    <dl className="divide-y divide-border-subtle/80 text-sm">
                       <div className="py-3.5 first:pt-0 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4">
                         <dt className="sm:col-span-3 font-medium text-deep-navy">
                           Problem
                         </dt>
-                        <dd className="sm:col-span-9 text-slate leading-[1.6]">
+                        <dd className="sm:col-span-9 text-[#475569] leading-[1.6]">
                           {item.problem}
                         </dd>
                       </div>
@@ -205,13 +248,13 @@ export function SelectedWorkSection() {
                         <dt className="sm:col-span-3 font-medium text-deep-navy">
                           Role
                         </dt>
-                        <dd className="sm:col-span-9 text-slate leading-[1.6]">
+                        <dd className="sm:col-span-9 text-[#475569] leading-[1.6]">
                           {item.role}
                         </dd>
                       </div>
                     </dl>
                   </div>
-                </article>
+                </SpotlightCard>
               </StaggerItem>
             );
           })}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { type PointerEvent, useEffect, useRef } from "react";
 
 interface SpherePoint {
   x: number;
@@ -70,7 +70,6 @@ function generateFibonacciSphere(count: number): SpherePoint[] {
     const x = Math.cos(theta) * radiusAtY;
     const z = Math.sin(theta) * radiusAtY;
 
-    // Balanced organic clustering across Deep Navy, Tech Teal, and Bright Teal
     const band = Math.sin(x * 3.1 + y * 2.3) * Math.cos(z * 2.7);
     const tone: SpherePoint["tone"] =
       band > 0.3 ? "bright" : band > -0.18 ? "teal" : "navy";
@@ -83,6 +82,59 @@ function generateFibonacciSphere(count: number): SpherePoint[] {
 
 export function ParticleGlobe({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const interactionRef = useRef({
+    hoverX: 0,
+    hoverY: 0,
+    hovering: false,
+    dragging: false,
+    lastClientX: 0,
+    lastClientY: 0,
+    dragVelocityY: 0,
+    dragTiltOffset: 0,
+  });
+
+  function handlePointerDown(event: PointerEvent<HTMLCanvasElement>) {
+    interactionRef.current.dragging = true;
+    interactionRef.current.lastClientX = event.clientX;
+    interactionRef.current.lastClientY = event.clientY;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function handlePointerMove(event: PointerEvent<HTMLCanvasElement>) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      interactionRef.current.hoverX =
+        ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      interactionRef.current.hoverY =
+        ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      interactionRef.current.hovering = true;
+    }
+
+    if (interactionRef.current.dragging) {
+      const dx = event.clientX - interactionRef.current.lastClientX;
+      const dy = event.clientY - interactionRef.current.lastClientY;
+      interactionRef.current.lastClientX = event.clientX;
+      interactionRef.current.lastClientY = event.clientY;
+
+      interactionRef.current.dragVelocityY = dx * 0.0085;
+      interactionRef.current.dragTiltOffset = Math.max(
+        -0.45,
+        Math.min(0.45, interactionRef.current.dragTiltOffset + dy * 0.004)
+      );
+    }
+  }
+
+  function handlePointerUp(event: PointerEvent<HTMLCanvasElement>) {
+    interactionRef.current.dragging = false;
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  }
+
+  function handlePointerLeave() {
+    interactionRef.current.hovering = false;
+    interactionRef.current.dragging = false;
+  }
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -93,16 +145,13 @@ export function ParticleGlobe({ className }: { className?: string }) {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let prefersReducedMotion = motionQuery.matches;
 
-    // High-density 980-dot Fibonacci sphere (~1.9x density for strong visual presence)
     const points = generateFibonacciSphere(980);
-    const tiltX = 0.28; // ~16 deg axial tilt
-    const cosTilt = Math.cos(tiltX);
-    const sinTilt = Math.sin(tiltX);
 
     let width = 0;
     let height = 0;
     let dpr = 1;
     let angle = -0.35;
+    let smoothTilt = 0.28;
     let arcTime = 0.25;
     let rafId: number | null = null;
     let isVisible = true;
@@ -112,12 +161,15 @@ export function ParticleGlobe({ className }: { className?: string }) {
       y: number,
       z: number,
       rotY: number,
+      tiltX: number,
       cx: number,
       cy: number,
       radius: number
     ) {
       const cosY = Math.cos(rotY);
       const sinY = Math.sin(rotY);
+      const cosTilt = Math.cos(tiltX);
+      const sinTilt = Math.sin(tiltX);
 
       const x1 = x * cosY - z * sinY;
       const z1 = x * sinY + z * cosY;
@@ -154,7 +206,6 @@ export function ParticleGlobe({ className }: { className?: string }) {
       const cy = height * 0.48;
       const radius = Math.min(width, height) * 0.4;
 
-      // Crisp soft icy-teal halo grounding the sphere
       const halo = ctx.createRadialGradient(
         cx,
         cy,
@@ -171,24 +222,20 @@ export function ParticleGlobe({ className }: { className?: string }) {
       ctx.arc(cx, cy, radius * 1.32, 0, Math.PI * 2);
       ctx.fill();
 
-      // Subtle structural rim & orbital hairline ring
       ctx.strokeStyle = "rgba(11, 31, 51, 0.11)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(cx, cy, radius * 1.03, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Project and depth-sort micro-dots
       const projected = points.map((pt) => {
-        const p = project(pt.x, pt.y, pt.z, angle, cx, cy, radius);
+        const p = project(pt.x, pt.y, pt.z, angle, smoothTilt, cx, cy, radius);
         return { ...p, tone: pt.tone };
       });
       projected.sort((a, b) => a.z - b.z);
 
       for (const dot of projected) {
-        const depthNorm = (dot.z + 1) * 0.5; // 0 (back) -> 1 (front)
-
-        // Strong front-to-back shading: faint back shell, crisp saturated front hemisphere
+        const depthNorm = (dot.z + 1) * 0.5;
         const isFront = dot.z >= 0;
         const alpha = isFront
           ? 0.28 + Math.pow(dot.z, 0.82) * 0.7
@@ -210,7 +257,6 @@ export function ParticleGlobe({ className }: { className?: string }) {
         ctx.fill();
       }
 
-      // Crisp elevated 3D integration arcs with soft under-glow & traveling signal pulses
       for (const arc of ARC_CONNECTIONS) {
         const vA = latLonToVec(arc.from[0], arc.from[1]);
         const vB = latLonToVec(arc.to[0], arc.to[1]);
@@ -231,6 +277,7 @@ export function ParticleGlobe({ className }: { className?: string }) {
               (ly / len) * altitude,
               (lz / len) * altitude,
               angle,
+              smoothTilt,
               cx,
               cy,
               radius
@@ -244,7 +291,6 @@ export function ParticleGlobe({ className }: { className?: string }) {
         ctx.save();
         ctx.globalAlpha = arcVis;
 
-        // Soft contrast halo stroke behind arc for crisp readability over dense dots
         ctx.beginPath();
         ctx.moveTo(curvePts[0].sx, curvePts[0].sy);
         for (let i = 1; i < curvePts.length; i++) {
@@ -255,12 +301,10 @@ export function ParticleGlobe({ className }: { className?: string }) {
         ctx.lineCap = "round";
         ctx.stroke();
 
-        // Razor-sharp main arc line
         ctx.strokeStyle = arc.strokeColor;
         ctx.lineWidth = 1.8;
         ctx.stroke();
 
-        // Crisp endpoint hub markers
         const startNode = curvePts[0];
         const endNode = curvePts[curvePts.length - 1];
         for (const node of [startNode, endNode]) {
@@ -277,7 +321,6 @@ export function ParticleGlobe({ className }: { className?: string }) {
           }
         }
 
-        // Traveling luminous signal dot with crisp short trail
         const progress = (arcTime * arc.speed + arc.offset) % 1;
         const idx = Math.min(
           curvePts.length - 1,
@@ -315,7 +358,23 @@ export function ParticleGlobe({ className }: { className?: string }) {
         rafId = null;
         return;
       }
-      angle += 0.0032;
+
+      const state = interactionRef.current;
+      const hoverSpinBoost = state.hovering ? state.hoverX * 0.0045 : 0;
+      const targetTilt =
+        0.28 +
+        state.dragTiltOffset +
+        (state.hovering ? state.hoverY * 0.14 : 0);
+
+      angle += 0.003 + hoverSpinBoost + state.dragVelocityY;
+      smoothTilt += (targetTilt - smoothTilt) * 0.08;
+
+      // Natural inertia decay after dragging
+      state.dragVelocityY *= 0.92;
+      if (!state.dragging) {
+        state.dragTiltOffset *= 0.96;
+      }
+
       arcTime += 0.016;
       drawFrame();
       rafId = window.requestAnimationFrame(tick);
@@ -374,8 +433,14 @@ export function ParticleGlobe({ className }: { className?: string }) {
   return (
     <canvas
       ref={canvasRef}
-      aria-hidden="true"
-      className={className}
+      onPointerDown={handlePointerDown}
+      onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerUp}
+      onPointerLeave={handlePointerLeave}
+      aria-label="Interactive rotating global API integration network"
+      role="img"
+      className={`${className ?? ""} cursor-grab active:cursor-grabbing touch-none`}
     />
   );
 }

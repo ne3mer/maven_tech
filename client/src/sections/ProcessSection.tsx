@@ -2,13 +2,20 @@
 
 import * as Tabs from "@radix-ui/react-tabs";
 import { ArrowRight } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   EASE_OUT_EXPO,
   FadeInUp,
 } from "@/components/motion/MotionPrimitives";
+import { ArchitecturalGridRails } from "@/components/visuals/ArchitecturalGridRails";
 import { PROCESS_CONTENT } from "@/data/home";
 import { cn } from "@/lib/cn";
 
@@ -22,6 +29,19 @@ const STEP_BADGE_STYLES = [
 ] as const;
 
 export function ProcessSection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 82%", "center 45%"],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
+
   const [activeNumber, setActiveNumber] = useState<string>(
     PROCESS_CONTENT.steps[0].number
   );
@@ -31,8 +51,13 @@ export function ProcessSection() {
     PROCESS_CONTENT.steps[0];
 
   return (
-    <section className="bg-white py-20 lg:py-24">
-      <div className="container-site">
+    <section
+      ref={sectionRef}
+      className="relative bg-white py-20 lg:py-24 overflow-hidden"
+    >
+      <ArchitecturalGridRails />
+
+      <div className="container-site relative z-10">
         {/* Section Header */}
         <FadeInUp className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-12 lg:mb-14">
           <div className="lg:col-span-8">
@@ -42,7 +67,7 @@ export function ProcessSection() {
             <h2 className="text-3xl sm:text-4xl font-semibold leading-[1.18] tracking-[-0.025em] text-deep-navy mb-4">
               {PROCESS_CONTENT.heading}
             </h2>
-            <p className="prose-measure text-base text-slate leading-[1.65]">
+            <p className="prose-measure text-base text-[#475569] leading-[1.65]">
               {PROCESS_CONTENT.intro}
             </p>
           </div>
@@ -54,7 +79,7 @@ export function ProcessSection() {
             >
               <span>Review full 8-stage workflow</span>
               <ArrowRight
-                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1"
                 strokeWidth={1.75}
                 aria-hidden="true"
               />
@@ -62,13 +87,22 @@ export function ProcessSection() {
           </div>
         </FadeInUp>
 
-        {/* Interactive Progressive Step Selector (Radix Tabs + Motion layoutId) */}
+        {/* Interactive Progressive Step Selector (Radix Tabs + Scroll-Linked Rail + layoutId) */}
         <FadeInUp delay={0.08}>
           <Tabs.Root value={activeNumber} onValueChange={setActiveNumber}>
             <div className="relative">
-              {/* Desktop Horizontal Progressive Connector Track */}
+              {/* Desktop Base Track + Scroll-Linked Illuminated Connector Beam */}
               <div
-                className="pointer-events-none hidden lg:block absolute left-4 right-4 top-[30px] h-[2px] bg-gradient-to-r from-deep-navy via-tech-teal to-bright-teal opacity-85"
+                className="pointer-events-none hidden lg:block absolute left-4 right-4 top-[30px] h-[2px] bg-border-subtle/80"
+                aria-hidden="true"
+              />
+              <motion.div
+                style={
+                  prefersReducedMotion
+                    ? undefined
+                    : { scaleX: smoothProgress, originX: 0 }
+                }
+                className="pointer-events-none hidden lg:block absolute left-4 right-4 top-[30px] h-[2px] bg-gradient-to-r from-deep-navy via-tech-teal to-bright-teal"
                 aria-hidden="true"
               />
 
@@ -111,7 +145,7 @@ export function ProcessSection() {
                           className={cn(
                             "relative z-10 inline-flex h-8 w-8 items-center justify-center rounded-control text-xs font-semibold tabular-nums transition-transform duration-150",
                             isActive
-                              ? "bg-tech-teal text-white scale-[1.03]"
+                              ? "bg-tech-teal text-white scale-[1.04]"
                               : badgeStyle
                           )}
                         >
@@ -153,9 +187,9 @@ export function ProcessSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
-                      className="rounded-panel border border-border-subtle/75 bg-light-surface/75 p-6 sm:p-8"
+                      className="rounded-panel border border-border-subtle/75 bg-light-surface/80 p-6 sm:p-8"
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-border-subtle">
+                      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-border-subtle/80">
                         <div className="flex items-center gap-3">
                           <span className="inline-flex h-7 items-center rounded-control bg-deep-navy px-2.5 text-xs font-medium tabular-nums text-white">
                             Stage {activeStep.number}
@@ -179,16 +213,16 @@ export function ProcessSection() {
                           </p>
                         </div>
 
-                        <div className="md:border-l md:border-border-subtle md:pl-6 lg:pl-8">
+                        <div className="md:border-l md:border-border-subtle/80 md:pl-6 lg:pl-8">
                           <p className="text-xs font-semibold uppercase tracking-[0.08em] text-tech-teal mb-2">
                             Tangible Output
                           </p>
-                          <p className="text-sm text-slate leading-[1.62]">
+                          <p className="text-sm text-[#475569] leading-[1.62]">
                             {activeStep.outcome}
                           </p>
                         </div>
 
-                        <div className="md:border-l md:border-border-subtle md:pl-6 lg:pl-8">
+                        <div className="md:border-l md:border-border-subtle/80 md:pl-6 lg:pl-8">
                           <p className="text-xs font-semibold uppercase tracking-[0.08em] text-slate mb-2">
                             Typical Milestone Focus
                           </p>
