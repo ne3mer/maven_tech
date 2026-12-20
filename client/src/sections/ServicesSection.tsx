@@ -3,7 +3,7 @@ import Link from "next/link";
 import { SERVICES_CONTENT } from "@/data/home";
 
 const SERVICE_META = {
-  "web-software-development": {
+  "web-development": {
     Icon: LayoutGrid,
     badgeClass: "bg-ice-teal border-tech-teal/20 text-tech-teal",
   },
@@ -11,14 +11,14 @@ const SERVICE_META = {
     Icon: Database,
     badgeClass: "bg-sky-slate border-crisp-indigo/20 text-crisp-indigo",
   },
-  "api-system-integration": {
+  "api-integration": {
     Icon: GitBranch,
     badgeClass: "bg-ice-teal border-bright-teal/30 text-tech-teal",
   },
 } as const;
 
 function ServiceMiniDiagram({ slug }: { slug: string }) {
-  if (slug === "web-software-development") {
+  if (slug === "web-development") {
     return (
       <div
         className="mt-5 max-w-[270px] rounded-control border border-border-subtle bg-light-surface/70 p-2.5"

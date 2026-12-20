@@ -92,7 +92,7 @@ export const SERVICES_CONTENT = {
   coreServices: [
     {
       number: "01",
-      slug: "web-software-development",
+      slug: "web-development",
       title: "Web & Software Development",
       description:
         "Custom websites, web applications, and internal portals built for reliability and maintainability.",
@@ -116,7 +116,7 @@ export const SERVICES_CONTENT = {
     },
     {
       number: "03",
-      slug: "api-system-integration",
+      slug: "api-integration",
       title: "API & System Integration",
       description:
         "Designing clean REST APIs and connecting third-party tools, CRMs, and business workflows.",
