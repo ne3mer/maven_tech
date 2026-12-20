@@ -29,7 +29,7 @@ type ButtonAsLinkProps = ButtonBaseProps &
 export type ButtonProps = ButtonAsButtonProps | ButtonAsLinkProps;
 
 const BASE_CLASSES =
-  "inline-flex items-center justify-center gap-2 rounded-control font-medium whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tech-teal";
+  "inline-flex items-center justify-center gap-2 rounded-control font-medium whitespace-nowrap transition-all duration-150 active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tech-teal";
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:

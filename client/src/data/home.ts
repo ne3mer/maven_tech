@@ -21,6 +21,8 @@ export interface ProcessStep {
   number: string;
   title: string;
   outcome: string;
+  whatHappens: string;
+  milestoneFocus: string;
 }
 
 export interface SelectedWorkItem {
@@ -176,36 +178,54 @@ export const PROCESS_CONTENT = {
       title: "Discovery",
       outcome:
         "Aligned goals, constraints, user flows, and non-negotiable business requirements.",
+      whatHappens:
+        "We run a focused working session with your stakeholders to map core workflows, integration dependencies, and deadline constraints.",
+      milestoneFocus: "Written requirements brief & priority scope boundaries",
     },
     {
       number: "02",
       title: "Technical Assessment",
       outcome:
         "Architecture review, integration risks identified, and realistic effort boundaries.",
+      whatHappens:
+        "A Technical Lead evaluates existing repositories, third-party APIs, security expectations, and data schemas before estimates are locked.",
+      milestoneFocus: "Architecture outline & surfaced technical risks",
     },
     {
       number: "03",
       title: "Proposal",
       outcome:
         "Written scope, milestone schedule, pricing structure, and clear assumptions.",
+      whatHappens:
+        "Findings are translated into a plain-language commercial scope with explicit inclusions, exclusions, and pilot or milestone options.",
+      milestoneFocus: "Signed scope, fixed or monthly terms & delivery calendar",
     },
     {
       number: "04",
       title: "Development",
       outcome:
         "Iterative, reviewable builds delivered in agreed milestones with regular check-ins.",
+      whatHappens:
+        "Engineers ship typed frontend, backend, and integration increments to staging with clear status notes and direct feedback loops.",
+      milestoneFocus: "Working staging builds & documented PR milestones",
     },
     {
       number: "05",
       title: "QA & Acceptance",
       outcome:
         "Structured verification against agreed acceptance criteria before release.",
+      whatHappens:
+        "Every workflow, edge case, and API contract is verified against the agreed acceptance checklist alongside your review team.",
+      milestoneFocus: "Resolved defect log & signed release readiness check",
     },
     {
       number: "06",
       title: "Handover",
       outcome:
         "Clean repository transfer, deployment runbooks, and optional ongoing support.",
+      whatHappens:
+        "We transfer full repository control, environment variables documentation, and deployment guides so your team owns the system cleanly.",
+      milestoneFocus: "Production release, runbooks & optional retainer terms",
     },
   ] satisfies readonly ProcessStep[],
 } as const;

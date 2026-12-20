@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -95,6 +95,17 @@ function MobileNavLinks({ onNavigate }: { onNavigate: () => void }) {
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    function handleScroll() {
+      setIsScrolled(window.scrollY > 12);
+    }
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -110,7 +121,14 @@ export function Navbar() {
   }, [mobileMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle bg-white">
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200",
+        isScrolled
+          ? "border-border-strong/75 bg-white/88 backdrop-blur-md shadow-card-subtle"
+          : "border-border-subtle bg-white"
+      )}
+    >
       <div className="container-site">
         <div className="flex h-[72px] items-center justify-between gap-6">
           <Link
@@ -122,13 +140,26 @@ export function Navbar() {
             <MavenLogo variant="dark" size="md" />
           </Link>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 lg:gap-8">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-6 lg:gap-8"
+          >
             <Suspense fallback={<NavLinksDesktopFallback />}>
               <NavLinksDesktop />
             </Suspense>
 
-            <Button href="/contact" variant="primary" size="sm">
-              Discuss Your Project
+            <Button
+              href="/contact"
+              variant="primary"
+              size="sm"
+              className="group"
+            >
+              <span>Discuss Your Project</span>
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
             </Button>
           </nav>
 
@@ -170,9 +201,15 @@ export function Navbar() {
                 variant="primary"
                 size="md"
                 fullWidth
+                className="group"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Discuss Your Project
+                <span>Discuss Your Project</span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               </Button>
             </div>
           </nav>
