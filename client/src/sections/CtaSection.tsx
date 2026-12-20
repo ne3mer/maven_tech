@@ -1,15 +1,53 @@
+"use client";
+
 import { ArrowRight } from "lucide-react";
+import { type PointerEvent, useRef } from "react";
 import {
   AnimatedBeam,
   FadeInUp,
 } from "@/components/motion/MotionPrimitives";
 import { Button } from "@/components/ui/Button";
-import { RadialBurst } from "@/components/visuals/RadialBurst";
+import {
+  RadialBurst,
+  type RadialBurstPointer,
+} from "@/components/visuals/RadialBurst";
 import { CTA_CONTENT } from "@/data/home";
 
 export function CtaSection() {
+  const pointerRef = useRef<RadialBurstPointer>({
+    x: 0.5,
+    y: 0.5,
+    active: false,
+    velocity: 0,
+  });
+
+  function handlePointerMove(event: PointerEvent<HTMLElement>) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
+    const nextX = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    const nextY = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+
+    const dx = nextX - pointerRef.current.x;
+    const dy = nextY - pointerRef.current.y;
+    const speed = Math.min(1.5, Math.hypot(dx, dy) * 18);
+
+    pointerRef.current.x = nextX;
+    pointerRef.current.y = nextY;
+    pointerRef.current.active = true;
+    pointerRef.current.velocity = Math.max(pointerRef.current.velocity, speed);
+  }
+
+  function handlePointerLeave() {
+    pointerRef.current.active = false;
+  }
+
   return (
-    <section className="relative overflow-hidden bg-deep-navy text-white py-24 lg:py-28">
+    <section
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className="relative overflow-hidden bg-deep-navy text-white py-24 lg:py-28"
+    >
       {/* Subtle top hairline Teal highlight + traveling light beam */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-bright-teal/55 to-transparent"
@@ -17,9 +55,9 @@ export function CtaSection() {
       />
       <AnimatedBeam edge="top" duration={6} delay={0.4} />
 
-      {/* Custom Canvas 2D Radial Luminous Data-Ray Burst rising from bottom center */}
+      {/* Mouse-Interactive Canvas 2D Radial Luminous Data-Ray Burst */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <RadialBurst className="h-full w-full block" />
+        <RadialBurst className="h-full w-full block" pointerRef={pointerRef} />
       </div>
 
       {/* Soft top-edge readability scrim preserving luminous horizon below */}

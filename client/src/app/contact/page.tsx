@@ -2,6 +2,7 @@ import { Building2, Clock, Globe } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/ContactForm";
+import { FadeInUp } from "@/components/motion/MotionPrimitives";
 import { PageHeader } from "@/components/PageHeader";
 import {
   COMPANY_CONTACT_FACTS,
@@ -42,7 +43,7 @@ export default function ContactPage() {
         <div className="container-site relative">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Left Expectations & Company Facts */}
-            <div className="lg:col-span-5 space-y-8">
+            <FadeInUp className="lg:col-span-5 space-y-8">
               <div className="rounded-panel border border-border-subtle bg-white p-6 sm:p-7 shadow-card-subtle">
                 <p className="text-xs font-semibold uppercase tracking-[0.08em] text-tech-teal mb-4">
                   What Happens Next
@@ -91,7 +92,7 @@ export default function ContactPage() {
 
                   <div className="flex items-start gap-3 pt-3 border-t border-border-subtle">
                     <Globe
-                      className="h-4 w-4 text-crisp-indigo shrink-0 mt-0.5"
+                      className="h-4 w-4 text-[#2563EB] shrink-0 mt-0.5"
                       strokeWidth={1.75}
                       aria-hidden="true"
                     />
@@ -120,14 +121,14 @@ export default function ContactPage() {
                   </div>
                 </dl>
               </div>
-            </div>
+            </FadeInUp>
 
             {/* Right Contact Form */}
-            <div className="lg:col-span-7">
+            <FadeInUp delay={0.08} className="lg:col-span-7">
               <Suspense fallback={<ContactFormFallback />}>
                 <ContactForm />
               </Suspense>
-            </div>
+            </FadeInUp>
           </div>
         </div>
       </section>

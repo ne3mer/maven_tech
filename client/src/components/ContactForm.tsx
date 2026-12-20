@@ -43,6 +43,7 @@ export function ContactForm() {
     selectedProjectType ??
     (typeParam && VALID_TYPES.has(typeParam) ? typeParam : "web-development");
   const [overview, setOverview] = useState("");
+  const [website, setWebsite] = useState(""); // Honeypot field
 
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [formError, setFormError] = useState<string | null>(null);
@@ -108,6 +109,7 @@ export function ContactForm() {
           company: company.trim(),
           projectType,
           overview: overview.trim(),
+          website,
         }),
       });
 
@@ -133,6 +135,7 @@ export function ContactForm() {
       setWorkEmail("");
       setCompany("");
       setOverview("");
+      setWebsite("");
     } catch {
       setFormError(
         "A network error occurred while sending your inquiry. Please try again."
@@ -197,6 +200,22 @@ export function ContactForm() {
       noValidate
       className="rounded-panel border border-border-subtle bg-white p-6 sm:p-8 shadow-ambient space-y-6"
     >
+      {/* Hidden Honeypot Field for Basic Spam Filtering */}
+      <div
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-0 w-0 overflow-hidden opacity-0 pointer-events-none"
+      >
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
       {formError && (
         <div
           role="alert"

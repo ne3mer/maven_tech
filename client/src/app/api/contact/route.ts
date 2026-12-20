@@ -6,6 +6,7 @@ interface ContactPayload {
   company?: unknown;
   projectType?: unknown;
   overview?: unknown;
+  website?: unknown; // Honeypot field — must stay empty
 }
 
 type ContactField =
@@ -33,6 +34,20 @@ export async function POST(request: Request) {
         message: "Invalid request payload. Please submit the form again.",
       },
       { status: 400 }
+    );
+  }
+
+  // Silent honeypot check: reject automated spam without leaking filter signal
+  const honeypot =
+    typeof body.website === "string" ? body.website.trim() : "";
+  if (honeypot.length > 0) {
+    return Response.json(
+      {
+        ok: true,
+        message:
+          "Thank you. Your inquiry has been received and logged for review.",
+      },
+      { status: 200 }
     );
   }
 
