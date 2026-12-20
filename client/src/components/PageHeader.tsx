@@ -64,7 +64,7 @@ export function PageHeader({
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.38, delay: 0.06, ease: EASE_OUT_EXPO }}
-          className="inline-flex items-center gap-2 rounded-control border border-tech-teal/20 bg-ice-teal px-3 py-1 text-xs font-medium text-tech-teal mb-5"
+          className="inline-flex items-center gap-2 rounded-control bg-ice-teal px-3 py-1 text-xs font-medium text-tech-teal mb-5"
         >
           <span
             className="h-1.5 w-1.5 rounded-full bg-bright-teal shrink-0"

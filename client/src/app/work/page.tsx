@@ -155,9 +155,9 @@ export default function WorkPage() {
         <div className="container-site">
           {/* Dignified Attribution Banner */}
           <FadeInUp>
-            <div className="mb-12 rounded-panel border border-border-subtle bg-white p-6 sm:p-7 shadow-card-subtle flex items-start gap-4">
+            <div className="mb-12 rounded-panel bg-white p-6 sm:p-7 shadow-card-subtle flex items-start gap-4">
               <span
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-control border border-tech-teal/20 bg-ice-teal text-tech-teal mt-0.5"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-ice-teal text-tech-teal mt-0.5"
                 aria-hidden="true"
               >
                 <Info className="h-4 w-4" strokeWidth={1.75} />
@@ -180,16 +180,16 @@ export default function WorkPage() {
 
               return (
                 <StaggerItem key={entry.id}>
-                  <article className="group overflow-hidden rounded-panel border border-border-subtle bg-white shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/45 hover:shadow-card-hover">
+                  <article className="group overflow-hidden rounded-panel border border-border-subtle/75 bg-white shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/40 hover:shadow-card-hover">
                     <WorkPreviewHeader variant={entry.previewVariant} />
 
                     <div className="p-6 sm:p-8 lg:p-9">
-                      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-border-subtle">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-border-subtle/80">
                         <span
-                          className={`inline-flex items-center gap-2 rounded-control border px-2.5 py-1 text-xs font-medium ${
+                          className={`inline-flex items-center gap-2 rounded-control px-2.5 py-1 text-xs font-medium ${
                             isDemo
-                              ? "border-tech-teal/20 bg-ice-teal text-tech-teal"
-                              : "border-crisp-indigo/20 bg-sky-slate text-crisp-indigo"
+                              ? "bg-ice-teal text-tech-teal"
+                              : "bg-sky-slate text-crisp-indigo"
                           }`}
                         >
                           <span
@@ -245,7 +245,7 @@ export default function WorkPage() {
                             {entry.stack.map((tech) => (
                               <span
                                 key={tech}
-                                className="rounded-control border border-border-subtle bg-light-surface px-2.5 py-1 text-xs font-medium text-deep-navy"
+                                className="rounded-control bg-tonal-pill px-2.5 py-1 text-xs font-medium text-deep-navy"
                               >
                                 {tech}
                               </span>

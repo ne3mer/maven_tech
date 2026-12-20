@@ -24,9 +24,9 @@ export const metadata: Metadata = {
 };
 
 const CATEGORY_BADGE_CLASS: Record<InsightCategory, string> = {
-  Engineering: "border-tech-teal/20 bg-ice-teal text-tech-teal",
-  "Backend & APIs": "border-crisp-indigo/20 bg-sky-slate text-crisp-indigo",
-  "Delivery & Process": "border-bright-teal/35 bg-ice-teal text-tech-teal",
+  Engineering: "bg-ice-teal text-tech-teal",
+  "Backend & APIs": "bg-sky-slate text-crisp-indigo",
+  "Delivery & Process": "bg-ice-teal text-tech-teal",
 };
 
 export default function InsightsPage() {
@@ -50,7 +50,7 @@ export default function InsightsPage() {
               {INSIGHT_CATEGORIES.map((category) => (
                 <span
                   key={category}
-                  className="inline-flex items-center gap-1.5 rounded-control border border-border-subtle bg-white px-3 py-1 text-xs font-medium text-deep-navy shadow-card-subtle"
+                  className="inline-flex items-center gap-1.5 rounded-control bg-white px-3 py-1 text-xs font-medium text-deep-navy shadow-card-subtle"
                 >
                   <span
                     className="h-1.5 w-1.5 rounded-full bg-bright-teal"
@@ -73,7 +73,7 @@ export default function InsightsPage() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                 <div className="lg:col-span-8 flex items-start gap-4">
                   <span
-                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control border border-tech-teal/20 bg-ice-teal text-tech-teal mt-0.5"
+                    className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-ice-teal text-tech-teal mt-0.5"
                     aria-hidden="true"
                   >
                     <BookOpen className="h-4.5 w-4.5" strokeWidth={1.75} />
@@ -120,11 +120,11 @@ export default function InsightsPage() {
           <StaggerGroup className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {PLANNED_TOPIC_TRACKS.map((track) => (
               <StaggerItem key={track.number} className="flex">
-                <article className="group flex flex-col justify-between w-full rounded-panel border border-border-subtle bg-white p-6 sm:p-7 shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/40 hover:shadow-card-hover">
+                <article className="group flex flex-col justify-between w-full rounded-panel border border-border-subtle/75 bg-white p-6 sm:p-7 shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/40 hover:shadow-card-hover">
                   <div>
-                    <div className="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-border-subtle">
+                    <div className="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-border-subtle/80">
                       <span
-                        className={`inline-flex items-center rounded-control border px-2.5 py-0.5 text-[11px] font-medium ${CATEGORY_BADGE_CLASS[track.category]}`}
+                        className={`inline-flex items-center rounded-control px-2.5 py-0.5 text-[11px] font-medium ${CATEGORY_BADGE_CLASS[track.category]}`}
                       >
                         {track.category}
                       </span>

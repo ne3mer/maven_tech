@@ -156,15 +156,15 @@ function BackendFrostedCanvas() {
         <div className="relative space-y-3.5">
           {/* Top Row: Minimalist Geometric M Mark + Live Status */}
           <div className="flex items-center justify-between gap-2">
-            <div className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-border-subtle/80 bg-white/90 shadow-card-subtle">
+            <div className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] bg-white/95 shadow-card-subtle">
               <MavenLogo
                 variant="dark"
                 markOnly
-                className="[&>svg]:h-4 [&>svg]:w-auto"
+                className="[&>svg]:h-6 [&>svg]:w-6"
               />
             </div>
 
-            <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-tech-teal/20 bg-ice-teal/90 px-2 py-0.5 text-[10.5px] font-medium tabular-nums text-tech-teal">
+            <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-ice-teal px-2 py-0.5 text-[10.5px] font-medium tabular-nums text-tech-teal">
               <span className="relative flex h-1.5 w-1.5">
                 {!prefersReducedMotion && (
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-bright-teal opacity-60" />
@@ -216,15 +216,15 @@ function IntegrationGlobeCanvas() {
 
       {/* Understated Floating Hub Legend Chips */}
       <div className="pointer-events-none absolute inset-x-4 bottom-3.5 flex items-center justify-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-border-subtle bg-white/92 backdrop-blur-sm px-2 py-0.5 text-[10px] font-medium text-deep-navy shadow-card-subtle">
+        <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-white/92 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-medium text-deep-navy shadow-card-subtle">
           <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" />
           CRM
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-tech-teal/20 bg-white/92 backdrop-blur-sm px-2 py-0.5 text-[10px] font-medium text-tech-teal shadow-card-subtle">
+        <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-ice-teal/95 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-medium text-tech-teal shadow-card-subtle">
           <span className="h-1.5 w-1.5 rounded-full bg-tech-teal" />
           REST API
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-border-subtle bg-white/92 backdrop-blur-sm px-2 py-0.5 text-[10px] font-medium text-deep-navy shadow-card-subtle">
+        <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-white/92 backdrop-blur-sm px-2.5 py-0.5 text-[10px] font-medium text-deep-navy shadow-card-subtle">
           <span className="h-1.5 w-1.5 rounded-full bg-bright-teal" />
           Cloud
         </span>
@@ -280,7 +280,7 @@ export function ServicesSection() {
         <StaggerGroup className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
           {SERVICES_CONTENT.coreServices.map((service) => (
             <StaggerItem key={service.slug} className="flex">
-              <article className="group flex flex-col w-full overflow-hidden rounded-panel border border-border-subtle bg-white shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/45 hover:shadow-card-hover">
+              <article className="group flex flex-col w-full overflow-hidden rounded-panel border border-border-subtle/75 bg-white shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/40 hover:shadow-card-hover">
                 {/* Top Editorial Specification — consistent horizontal baselines across all 3 cards */}
                 <div className="p-6 sm:p-7 flex-1 flex flex-col">
                   <div className="flex items-center justify-between gap-2 mb-3.5">
@@ -304,7 +304,7 @@ export function ServicesSection() {
                     {service.title}
                   </h3>
 
-                  <p className="text-sm text-slate leading-[1.62] lg:min-h-[4.6rem] mb-5">
+                  <p className="text-sm text-[#475569] leading-[1.62] lg:min-h-[4.6rem] mb-5">
                     {service.description}
                   </p>
 
@@ -312,7 +312,7 @@ export function ServicesSection() {
                     {service.deliverables.map((item) => (
                       <li
                         key={item}
-                        className="rounded-[6px] border border-border-subtle bg-light-surface px-2.5 py-1 text-[11px] font-medium text-deep-navy"
+                        className="rounded-[6px] bg-tonal-pill px-2.5 py-1 text-[11px] font-medium text-deep-navy"
                       >
                         {item}
                       </li>
@@ -329,7 +329,7 @@ export function ServicesSection() {
 
         {/* Compact Understated Additional Capabilities Bar */}
         <FadeInUp delay={0.1}>
-          <div className="mt-8 rounded-surface border border-border-subtle bg-light-surface p-6 lg:px-8">
+          <div className="mt-8 rounded-surface bg-light-surface p-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center">
               <div className="lg:col-span-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.08em] text-deep-navy">
@@ -340,11 +340,11 @@ export function ServicesSection() {
                 </p>
               </div>
 
-              <ul className="lg:col-span-7 flex flex-wrap gap-2.5 text-sm font-medium text-deep-navy">
+              <ul className="lg:col-span-7 flex flex-wrap gap-2 text-sm font-medium text-deep-navy">
                 {SERVICES_CONTENT.additionalCapabilities.map((capability) => (
                   <li
                     key={capability}
-                    className="inline-flex items-center gap-2 rounded-control border border-border-subtle bg-white px-3 py-1.5 text-xs font-medium text-deep-navy"
+                    className="inline-flex items-center gap-2 rounded-control bg-white px-3 py-1.5 text-xs font-medium text-deep-navy shadow-card-subtle"
                   >
                     <span
                       className="h-1.5 w-1.5 rounded-full bg-bright-teal shrink-0"

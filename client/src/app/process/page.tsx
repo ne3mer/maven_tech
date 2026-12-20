@@ -63,12 +63,12 @@ export default function ProcessPage() {
                           {stage.number}
                         </span>
 
-                        <div className="rounded-panel border border-border-subtle bg-white p-6 sm:p-7 shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/45 hover:shadow-card-hover">
-                          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-border-subtle">
+                        <div className="rounded-panel border border-border-subtle/75 bg-white p-6 sm:p-7 shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/40 hover:shadow-card-hover">
+                          <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-border-subtle/80">
                             <h2 className="text-lg sm:text-xl font-semibold leading-[1.3] tracking-[-0.015em] text-deep-navy">
                               {stage.title}
                             </h2>
-                            <span className="rounded-control border border-border-subtle bg-light-surface px-2.5 py-1 text-[11px] font-medium text-slate">
+                            <span className="rounded-control bg-tonal-pill px-2.5 py-1 text-[11px] font-medium text-slate">
                               {stage.phase}
                             </span>
                           </div>
@@ -114,7 +114,7 @@ export default function ProcessPage() {
             <div className="rounded-panel border border-tech-teal/25 bg-white p-6 sm:p-8 lg:p-10 shadow-ambient">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                 <div className="lg:col-span-8">
-                  <div className="inline-flex items-center gap-2 rounded-control border border-tech-teal/20 bg-ice-teal px-3 py-1 text-xs font-medium text-tech-teal mb-4">
+                  <div className="inline-flex items-center gap-2 rounded-control bg-ice-teal px-3 py-1 text-xs font-medium text-tech-teal mb-4">
                     <Compass
                       className="h-3.5 w-3.5"
                       strokeWidth={1.75}

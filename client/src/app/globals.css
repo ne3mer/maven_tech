@@ -13,6 +13,7 @@
   /* Supporting Micro-Accent Tints (Badges, Icons, Tiny Status Indicators Only) */
   --color-ice-teal: #e6f7f5;
   --color-sky-slate: #eff6ff;
+  --color-tonal-pill: #eef4f7;
   --color-crisp-indigo: #3b5bdb;
   --color-indigo-soft: #eef2ff;
   --color-warm-amber: #d97706;
@@ -41,6 +42,7 @@
   /* Supporting Micro-Accent Tints */
   --color-ice-teal: var(--color-ice-teal);
   --color-sky-slate: var(--color-sky-slate);
+  --color-tonal-pill: var(--color-tonal-pill);
   --color-crisp-indigo: var(--color-crisp-indigo);
   --color-indigo-soft: var(--color-indigo-soft);
   --color-warm-amber: var(--color-warm-amber);
@@ -89,7 +91,27 @@
   h3,
   h4 {
     color: var(--color-deep-navy);
-    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    letter-spacing: -0.025em;
+  }
+
+  h3 {
+    letter-spacing: -0.015em;
+  }
+
+  h4 {
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {

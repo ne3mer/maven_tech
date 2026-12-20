@@ -13,25 +13,26 @@ export interface MavenLogoProps {
 
 const SIZE_CLASSES = {
   sm: {
-    mark: "h-6 w-auto",
+    mark: "h-8 w-8",
     wordmark: "text-[15px]",
-    gap: "gap-2.5",
+    gap: "gap-2",
   },
   md: {
-    mark: "h-7 w-auto",
+    mark: "h-9 w-9",
     wordmark: "text-[17px]",
-    gap: "gap-2.5",
+    gap: "gap-2",
   },
   lg: {
-    mark: "h-8 w-auto",
+    mark: "h-11 w-11",
     wordmark: "text-[19px]",
-    gap: "gap-3",
+    gap: "gap-2.5",
   },
 } as const;
 
 /**
- * Refined geometric negative-space M mark sourced from the Maven Tech brand kit
- * (`public/negative-space-arrow-refined/negative-space-arrow/`), paired with Inter.
+ * Refined symmetrical 45° geometric negative-space M mark sourced from the
+ * Maven Tech brand kit (`public/negative-space-arrow-refined/negative-space-arrow/`),
+ * paired with the Inter wordmark.
  */
 export function MavenLogo({
   variant = "dark",
@@ -55,7 +56,7 @@ export function MavenLogo({
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        viewBox="18 22 64 56"
+        viewBox="0 0 100 100"
         className={cn(styles.mark, "shrink-0")}
         aria-hidden={markOnly ? undefined : true}
         role={markOnly ? "img" : undefined}
@@ -88,7 +89,7 @@ export function MavenLogo({
         >
           <span
             className={cn(
-              "font-bold tracking-[0.035em]",
+              "font-bold tracking-[0.025em]",
               isLight ? "text-white" : "text-deep-navy"
             )}
           >
@@ -96,7 +97,7 @@ export function MavenLogo({
           </span>
           <span
             className={cn(
-              "font-medium tracking-[0.07em]",
+              "font-medium tracking-[0.065em]",
               isLight ? "text-bright-teal" : "text-tech-teal"
             )}
           >

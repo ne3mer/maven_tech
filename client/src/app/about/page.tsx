@@ -31,26 +31,26 @@ export const metadata: Metadata = {
 const PRINCIPLE_STYLES = [
   {
     Icon: Scale,
-    badgeClass: "bg-ice-teal border-tech-teal/20 text-tech-teal",
+    badgeClass: "bg-ice-teal text-tech-teal",
     barClass: "bg-tech-teal/30 group-hover:bg-tech-teal",
   },
   {
     Icon: FileCheck2,
-    badgeClass: "bg-sky-slate border-crisp-indigo/20 text-crisp-indigo",
+    badgeClass: "bg-sky-slate text-crisp-indigo",
     barClass: "bg-[#2563EB]/25 group-hover:bg-[#2563EB]",
   },
   {
     Icon: SlidersHorizontal,
-    badgeClass: "bg-ice-teal border-bright-teal/35 text-tech-teal",
+    badgeClass: "bg-ice-teal text-tech-teal",
     barClass: "bg-bright-teal/35 group-hover:bg-bright-teal",
   },
 ] as const;
 
 const INITIALS_ACCENT: Record<TeamMember["accent"], string> = {
-  teal: "bg-ice-teal border-tech-teal/25 text-tech-teal",
-  indigo: "bg-sky-slate border-crisp-indigo/25 text-crisp-indigo",
-  bright: "bg-ice-teal border-bright-teal/40 text-tech-teal",
-  navy: "bg-light-surface border-border-strong text-deep-navy",
+  teal: "bg-ice-teal text-tech-teal",
+  indigo: "bg-sky-slate text-crisp-indigo",
+  bright: "bg-ice-teal text-tech-teal",
+  navy: "bg-tonal-pill text-deep-navy",
 };
 
 export default function AboutPage() {
@@ -80,7 +80,7 @@ export default function AboutPage() {
             </FadeInUp>
 
             <FadeInUp delay={0.08} className="lg:col-span-5">
-              <div className="rounded-panel border border-border-subtle bg-light-surface p-6 sm:p-7 shadow-card-subtle">
+              <div className="rounded-panel bg-light-surface p-6 sm:p-7">
                 <p className="text-xs font-semibold uppercase tracking-[0.08em] text-slate mb-4">
                   Corporate Fundamentals
                 </p>
@@ -126,14 +126,14 @@ export default function AboutPage() {
 
               return (
                 <StaggerItem key={principle.number} className="flex">
-                  <article className="group relative overflow-hidden rounded-surface border border-border-subtle bg-white p-6 sm:p-7 shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/45 hover:shadow-card-hover w-full">
+                  <article className="group relative overflow-hidden rounded-surface border border-border-subtle/75 bg-white p-6 sm:p-7 shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/40 hover:shadow-card-hover w-full">
                     <span
                       className={`absolute inset-x-0 top-0 h-[3px] transition-colors duration-150 ${barClass}`}
                       aria-hidden="true"
                     />
                     <div className="flex items-center justify-between gap-3 mb-5">
                       <span
-                        className={`inline-flex h-9 w-9 items-center justify-center rounded-control border transition-transform duration-200 group-hover:scale-[1.04] ${badgeClass}`}
+                        className={`inline-flex h-9 w-9 items-center justify-center rounded-control transition-transform duration-200 group-hover:scale-[1.04] ${badgeClass}`}
                         aria-hidden="true"
                       >
                         <Icon className="h-4 w-4" strokeWidth={1.75} />
@@ -175,9 +175,9 @@ export default function AboutPage() {
           <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {TEAM_MEMBERS.map((member) => (
               <StaggerItem key={member.name} className="flex">
-                <article className="group rounded-surface border border-border-subtle bg-white p-6 sm:p-7 shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/40 hover:shadow-card-hover flex items-start gap-4 w-full">
+                <article className="group rounded-surface border border-border-subtle/75 bg-white p-6 sm:p-7 shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/40 hover:shadow-card-hover flex items-start gap-4 w-full">
                   <span
-                    className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control border text-sm font-semibold tracking-tight ${INITIALS_ACCENT[member.accent]}`}
+                    className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-control text-sm font-semibold tracking-tight ${INITIALS_ACCENT[member.accent]}`}
                     aria-hidden="true"
                   >
                     {member.initials}
@@ -201,9 +201,9 @@ export default function AboutPage() {
 
           {/* Technical Leadership & QA Oversight Note */}
           <FadeInUp delay={0.1}>
-            <div className="mt-8 rounded-surface border border-border-subtle bg-light-surface p-6 sm:px-8 flex items-start gap-4">
+            <div className="mt-8 rounded-surface bg-light-surface p-6 sm:px-8 flex items-start gap-4">
               <span
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-control border border-tech-teal/20 bg-white text-tech-teal mt-0.5"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-white text-tech-teal shadow-card-subtle mt-0.5"
                 aria-hidden="true"
               >
                 <ShieldCheck className="h-4.5 w-4.5" strokeWidth={1.75} />

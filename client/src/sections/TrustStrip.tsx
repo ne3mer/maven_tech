@@ -8,19 +8,19 @@ import { TRUST_SIGNALS } from "@/data/home";
 const SIGNAL_STYLES = [
   {
     Icon: Building2,
-    badgeClass: "bg-ice-teal border-tech-teal/20 text-tech-teal",
+    badgeClass: "bg-ice-teal text-tech-teal",
   },
   {
     Icon: Users,
-    badgeClass: "bg-sky-slate border-crisp-indigo/20 text-crisp-indigo",
+    badgeClass: "bg-sky-slate text-crisp-indigo",
   },
   {
     Icon: Compass,
-    badgeClass: "bg-ice-teal border-bright-teal/30 text-tech-teal",
+    badgeClass: "bg-ice-teal text-tech-teal",
   },
   {
     Icon: FileCheck2,
-    badgeClass: "bg-white border-border-strong text-deep-navy",
+    badgeClass: "bg-white text-deep-navy shadow-card-subtle",
   },
 ] as const;
 
@@ -49,7 +49,7 @@ export function TrustStrip() {
                   }`}
                 >
                   <span
-                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-control border shadow-card-subtle ${badgeClass}`}
+                    className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-control ${badgeClass}`}
                     aria-hidden="true"
                   >
                     <Icon className="h-4 w-4" strokeWidth={1.75} />

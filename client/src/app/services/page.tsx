@@ -44,17 +44,17 @@ const SERVICE_VISUALS: Record<
 > = {
   "web-development": {
     Icon: LayoutGrid,
-    badgeClass: "bg-ice-teal border-tech-teal/20 text-tech-teal",
+    badgeClass: "bg-ice-teal text-tech-teal",
     accentBarClass: "bg-tech-teal",
   },
   "backend-engineering": {
     Icon: Database,
-    badgeClass: "bg-sky-slate border-crisp-indigo/20 text-crisp-indigo",
+    badgeClass: "bg-sky-slate text-crisp-indigo",
     accentBarClass: "bg-[#2563EB]",
   },
   "api-integration": {
     Icon: GitBranch,
-    badgeClass: "bg-ice-teal border-bright-teal/35 text-tech-teal",
+    badgeClass: "bg-ice-teal text-tech-teal",
     accentBarClass: "bg-bright-teal",
   },
 };
@@ -171,7 +171,7 @@ export default function ServicesPage() {
                 <StaggerItem key={service.slug}>
                   <article
                     id={service.slug}
-                    className="group scroll-mt-24 relative overflow-hidden rounded-panel border border-border-subtle bg-white p-6 sm:p-8 lg:p-10 shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/45 hover:shadow-card-hover"
+                    className="group scroll-mt-24 relative overflow-hidden rounded-panel border border-border-subtle/75 bg-white p-6 sm:p-8 lg:p-10 shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/40 hover:shadow-card-hover"
                   >
                     <span
                       className={`absolute inset-y-0 left-0 w-[3px] ${accentBarClass}`}
@@ -183,7 +183,7 @@ export default function ServicesPage() {
                       <div className="lg:col-span-5 space-y-6">
                         <div className="flex items-start gap-3.5">
                           <span
-                            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control border transition-transform duration-200 group-hover:scale-[1.04] ${badgeClass}`}
+                            className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-control transition-transform duration-200 group-hover:scale-[1.04] ${badgeClass}`}
                             aria-hidden="true"
                           >
                             <Icon className="h-4.5 w-4.5" strokeWidth={1.75} />
@@ -262,7 +262,7 @@ export default function ServicesPage() {
                             {service.engagementFit.map((fit) => (
                               <span
                                 key={fit}
-                                className="rounded-control border border-border-subtle bg-light-surface px-3 py-1 text-xs font-medium text-deep-navy"
+                                className="rounded-control bg-tonal-pill px-3 py-1 text-xs font-medium text-deep-navy"
                               >
                                 {fit}
                               </span>
@@ -320,7 +320,7 @@ export default function ServicesPage() {
                     {cap.description}
                   </p>
                   <div className="md:col-span-2 md:text-right">
-                    <span className="inline-flex rounded-control border border-border-subtle bg-light-surface px-2.5 py-1 text-[11px] font-medium text-slate">
+                    <span className="inline-flex rounded-control bg-tonal-pill px-2.5 py-1 text-[11px] font-medium text-slate">
                       {cap.availability}
                     </span>
                   </div>
@@ -353,10 +353,10 @@ export default function ServicesPage() {
 
               return (
                 <StaggerItem key={model.id} className="flex">
-                  <article className="group rounded-surface border border-border-subtle bg-white p-6 shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/45 hover:shadow-card-hover flex flex-col justify-between gap-6 w-full">
+                  <article className="group rounded-surface border border-border-subtle/75 bg-white p-6 shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/40 hover:shadow-card-hover flex flex-col justify-between gap-6 w-full">
                     <div>
                       <span
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-control border border-tech-teal/20 bg-ice-teal text-tech-teal mb-4 transition-transform duration-200 group-hover:scale-[1.04]"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-control bg-ice-teal text-tech-teal mb-4 transition-transform duration-200 group-hover:scale-[1.04]"
                         aria-hidden="true"
                       >
                         <Icon className="h-4 w-4" strokeWidth={1.75} />

@@ -18,7 +18,7 @@ function WorkCardPreview({ id }: { id: string }) {
           <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate">
             Integration Pipeline Motif
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-tech-teal/20 bg-ice-teal px-2 py-0.5 text-[10px] font-medium text-tech-teal">
+          <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-ice-teal px-2 py-0.5 text-[10px] font-medium text-tech-teal">
             <span className="h-1.5 w-1.5 rounded-full bg-bright-teal" />
             Idempotent Sync
           </span>
@@ -68,7 +68,7 @@ function WorkCardPreview({ id }: { id: string }) {
         <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate">
           Portal Workspace Motif
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-crisp-indigo/20 bg-sky-slate px-2 py-0.5 text-[10px] font-medium text-crisp-indigo">
+        <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-sky-slate px-2 py-0.5 text-[10px] font-medium text-crisp-indigo">
           Role-Scoped Views
         </span>
       </div>
@@ -134,13 +134,13 @@ export function SelectedWorkSection() {
 
         {/* Transparent Attribution Notice */}
         <FadeInUp delay={0.05}>
-          <div className="mb-10 rounded-control border border-border-subtle bg-white px-4 py-3.5 sm:px-5 shadow-card-subtle flex items-start gap-3">
+          <div className="mb-10 rounded-control bg-white px-4 py-3.5 sm:px-5 shadow-card-subtle flex items-start gap-3">
             <Info
               className="h-4 w-4 text-tech-teal shrink-0 mt-0.5"
               strokeWidth={1.75}
               aria-hidden="true"
             />
-            <p className="prose-measure text-sm text-slate leading-[1.55]">
+            <p className="prose-measure text-sm text-[#475569] leading-[1.58]">
               {SELECTED_WORK_CONTENT.attributionNotice}
             </p>
           </div>
@@ -153,16 +153,16 @@ export function SelectedWorkSection() {
 
             return (
               <StaggerItem key={item.id} className="flex">
-                <article className="group overflow-hidden rounded-panel border border-border-subtle bg-white shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/45 hover:shadow-card-hover flex flex-col w-full">
+                <article className="group overflow-hidden rounded-panel border border-border-subtle/75 bg-white shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/40 hover:shadow-card-hover flex flex-col w-full">
                   <WorkCardPreview id={item.id} />
 
                   <div className="p-6 sm:p-8 flex-1 flex flex-col">
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-border-subtle">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-border-subtle/80">
                       <span
-                        className={`inline-flex items-center gap-2 rounded-control border px-2.5 py-1 text-xs font-medium ${
+                        className={`inline-flex items-center gap-2 rounded-control px-2.5 py-1 text-xs font-medium ${
                           isDemo
-                            ? "border-tech-teal/20 bg-ice-teal text-tech-teal"
-                            : "border-crisp-indigo/20 bg-sky-slate text-crisp-indigo"
+                            ? "bg-ice-teal text-tech-teal"
+                            : "bg-sky-slate text-crisp-indigo"
                         }`}
                       >
                         <span

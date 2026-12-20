@@ -13,12 +13,12 @@ import { PROCESS_CONTENT } from "@/data/home";
 import { cn } from "@/lib/cn";
 
 const STEP_BADGE_STYLES = [
-  "border-deep-navy/25 bg-light-surface text-deep-navy",
-  "border-deep-navy/30 bg-sky-slate text-deep-navy",
-  "border-tech-teal/25 bg-ice-teal/70 text-tech-teal",
-  "border-tech-teal/35 bg-ice-teal text-tech-teal",
-  "border-bright-teal/45 bg-ice-teal text-tech-teal",
-  "border-bright-teal bg-deep-navy text-white",
+  "bg-tonal-pill text-deep-navy",
+  "bg-sky-slate text-deep-navy",
+  "bg-ice-teal/75 text-tech-teal",
+  "bg-ice-teal text-tech-teal",
+  "bg-ice-teal text-tech-teal",
+  "bg-deep-navy text-white",
 ] as const;
 
 export function ProcessSection() {
@@ -88,8 +88,8 @@ export function ProcessSection() {
                       className={cn(
                         "group relative flex flex-col items-start text-left rounded-surface border p-4 transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tech-teal",
                         isActive
-                          ? "border-tech-teal/45 bg-white shadow-card-hover"
-                          : "border-border-subtle bg-white/95 hover:border-tech-teal/30 hover:bg-light-surface/50"
+                          ? "border-tech-teal/40 bg-white shadow-card-hover"
+                          : "border-border-subtle/75 bg-white/95 hover:border-tech-teal/30 hover:bg-light-surface/50"
                       )}
                     >
                       {/* Animated Active Indicator Pill gliding along the progressive bar */}
@@ -109,9 +109,9 @@ export function ProcessSection() {
                       <div className="flex items-center justify-between w-full mb-3.5">
                         <span
                           className={cn(
-                            "relative z-10 inline-flex h-8 w-8 items-center justify-center rounded-control border text-xs font-semibold tabular-nums transition-transform duration-150",
+                            "relative z-10 inline-flex h-8 w-8 items-center justify-center rounded-control text-xs font-semibold tabular-nums transition-transform duration-150",
                             isActive
-                              ? "border-tech-teal bg-tech-teal text-white scale-[1.03]"
+                              ? "bg-tech-teal text-white scale-[1.03]"
                               : badgeStyle
                           )}
                         >
@@ -153,7 +153,7 @@ export function ProcessSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
-                      className="rounded-panel border border-border-subtle bg-light-surface/75 p-6 sm:p-8 shadow-card-subtle"
+                      className="rounded-panel border border-border-subtle/75 bg-light-surface/75 p-6 sm:p-8"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b border-border-subtle">
                         <div className="flex items-center gap-3">

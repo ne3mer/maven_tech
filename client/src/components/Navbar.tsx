@@ -125,8 +125,8 @@ export function Navbar() {
       className={cn(
         "sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-200",
         isScrolled
-          ? "border-border-strong/75 bg-white/88 backdrop-blur-md shadow-card-subtle"
-          : "border-border-subtle bg-white"
+          ? "border-border-subtle bg-white/95 backdrop-blur-md shadow-card-subtle"
+          : "border-border-subtle/80 bg-white"
       )}
     >
       <div className="container-site">
