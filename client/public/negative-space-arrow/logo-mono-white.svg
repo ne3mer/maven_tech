@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" width="1600" height="520">
+  
+  <polygon points="174.80,158.50 218.30,158.50 285.00,225.20 258.90,251.30 215.40,207.80 215.40,312.20 261.80,265.80 261.80,312.20 212.50,361.50 174.80,361.50" fill="#FFFFFF"/>
+  <polygon points="395.20,158.50 351.70,158.50 285.00,225.20 311.10,251.30 354.60,207.80 354.60,312.20 308.20,265.80 308.20,312.20 357.50,361.50 395.20,361.50" fill="#FFFFFF"/>
+  <text x="502" y="302" font-family="'Inter', 'Plus Jakarta Sans', 'Noto Sans', 'Helvetica Neue', Arial, sans-serif" font-size="118" font-weight="700" letter-spacing="4" fill="#FFFFFF">MAVEN</text>
+  <text x="987" y="302" font-family="'Inter', 'Plus Jakarta Sans', 'Noto Sans', 'Helvetica Neue', Arial, sans-serif" font-size="118" font-weight="400" letter-spacing="10" fill="#FFFFFF">TECH</text>
+</svg>

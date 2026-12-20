@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+:root {
+  --color-deep-navy: #0b1f33;
+  --color-tech-teal: #006d77;
+  --color-tech-teal-hover: #005860;
+  --color-bright-teal: #00b3a4;
+  --color-light-surface: #f4f7f9;
+  --color-white: #ffffff;
+  --color-slate: #64748b;
+
+  --color-border-subtle: #dce4ec;
+  --color-border-strong: #cbd5e1;
+  --color-border-dark: rgba(255, 255, 255, 0.14);
+  --color-on-dark-muted: #cbd5e1;
+
+  --color-background: #ffffff;
+  --color-foreground: #0b1f33;
+}
+
+@theme inline {
+  /* Core Brand & Surface Palette */
+  --color-deep-navy: var(--color-deep-navy);
+  --color-tech-teal: var(--color-tech-teal);
+  --color-tech-teal-hover: var(--color-tech-teal-hover);
+  --color-bright-teal: var(--color-bright-teal);
+  --color-light-surface: var(--color-light-surface);
+  --color-white: var(--color-white);
+  --color-slate: var(--color-slate);
+
+  /* Structural Borders & On-Dark Contrast */
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-strong: var(--color-border-strong);
+  --color-border-dark: var(--color-border-dark);
+  --color-on-dark-muted: var(--color-on-dark-muted);
+
+  /* Semantic Defaults */
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+
+  /* Typography */
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, sans-serif;
+
+  /* Container & Restrained Radius Scale (8px–14px) */
+  --container-site: 77.5rem; /* 1240px within 1200–1280px */
+  --radius-control: 0.5rem; /* 8px */
+  --radius-surface: 0.75rem; /* 12px */
+  --radius-panel: 0.875rem; /* 14px */
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    line-height: 1.625;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-deep-navy);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: rgba(0, 109, 119, 0.16);
+    color: var(--color-deep-navy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-tech-teal);
+    outline-offset: 2px;
+  }
+}
+
+/* Max-width container utility (1240px) with 8px-scale responsive gutters */
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Readable prose constraint (~65ch) */
+@utility prose-measure {
+  max-width: 65ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
