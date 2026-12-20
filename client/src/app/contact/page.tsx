@@ -14,6 +14,7 @@ import {
 export const metadata: Metadata = {
   title: CONTACT_PAGE_METADATA.title,
   description: CONTACT_PAGE_METADATA.description,
+  alternates: { canonical: "/contact" },
 };
 
 function ContactFormFallback() {

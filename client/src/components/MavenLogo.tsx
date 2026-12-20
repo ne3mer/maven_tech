@@ -30,8 +30,8 @@ const SIZE_CLASSES = {
 } as const;
 
 /**
- * Geometric negative-space M mark sourced from the Maven Tech brand kit
- * (`public/negative-space-arrow/`), paired with the Inter wordmark.
+ * Refined geometric negative-space M mark sourced from the Maven Tech brand kit
+ * (`public/negative-space-arrow-refined/negative-space-arrow/`), paired with Inter.
  */
 export function MavenLogo({
   variant = "dark",
@@ -43,7 +43,7 @@ export function MavenLogo({
   const styles = SIZE_CLASSES[size];
 
   const primaryFill = isLight ? "#FFFFFF" : "#0B1F33";
-  const innerFacetFill = isLight ? "#DCE4EA" : "#CBD5DF";
+  const innerFacetFill = isLight ? "#DCE4EA" : "#CBD5E1";
 
   return (
     <span
@@ -55,31 +55,27 @@ export function MavenLogo({
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        viewBox="22 24 56 52"
+        viewBox="18 22 64 56"
         className={cn(styles.mark, "shrink-0")}
         aria-hidden={markOnly ? undefined : true}
         role={markOnly ? "img" : undefined}
         aria-label={markOnly ? "Maven Tech" : undefined}
       >
         <polygon
-          points="22.64,24.80 33.44,24.80 50.00,41.36 43.52,47.84 32.72,37.04 32.72,62.96 44.24,51.44 44.24,62.96 32.00,75.20 22.64,75.20"
+          points="18.00,22.00 29.00,22.00 50.00,43.00 71.00,22.00 82.00,22.00 82.00,78.00 69.50,78.00 56.50,65.00 56.50,50.50 71.50,65.50 71.50,32.50 50.00,54.00 28.50,32.50 28.50,65.50 43.50,50.50 43.50,65.00 30.50,78.00 18.00,78.00"
           fill={primaryFill}
         />
         <polygon
-          points="77.36,24.80 66.56,24.80 50.00,41.36 56.48,47.84 67.28,37.04 67.28,62.96 55.76,51.44 55.76,62.96 68.00,75.20 77.36,75.20"
-          fill={primaryFill}
-        />
-        <polygon
-          points="32.72,37.04 43.52,47.84 32.72,58.64"
+          points="28.50,32.50 43.00,47.00 28.50,61.50"
           fill={innerFacetFill}
         />
         <polygon
-          points="67.28,37.04 67.28,58.64 61.88,53.24"
-          fill="#00B3A4"
+          points="71.50,32.50 57.00,47.00 64.25,54.25 71.50,47.00"
+          fill="#006D77"
         />
         <polygon
-          points="67.28,37.04 56.48,47.84 61.88,53.24 67.28,47.84"
-          fill="#006D77"
+          points="71.50,47.00 64.25,54.25 71.50,61.50"
+          fill="#00B3A4"
         />
       </svg>
 
@@ -92,7 +88,7 @@ export function MavenLogo({
         >
           <span
             className={cn(
-              "font-bold tracking-[0.04em]",
+              "font-bold tracking-[0.035em]",
               isLight ? "text-white" : "text-deep-navy"
             )}
           >
@@ -100,7 +96,7 @@ export function MavenLogo({
           </span>
           <span
             className={cn(
-              "font-normal tracking-[0.1em]",
+              "font-medium tracking-[0.07em]",
               isLight ? "text-bright-teal" : "text-tech-teal"
             )}
           >

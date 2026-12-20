@@ -25,6 +25,7 @@ import { CtaSection } from "@/sections/CtaSection";
 export const metadata: Metadata = {
   title: ABOUT_PAGE_METADATA.title,
   description: ABOUT_PAGE_METADATA.description,
+  alternates: { canonical: "/about" },
 };
 
 const PRINCIPLE_STYLES = [

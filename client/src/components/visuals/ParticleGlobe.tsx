@@ -12,19 +12,21 @@ interface SpherePoint {
 interface ArcConnection {
   from: [number, number]; // [latDeg, lonDeg]
   to: [number, number];
-  color: string;
+  strokeColor: string;
+  glowColor: string;
   dotColor: string;
   speed: number;
   offset: number;
 }
 
 const ARC_CONNECTIONS: readonly ArcConnection[] = [
-  // Budapest / Central Europe -> Western Europe Hub
+  // Central Europe -> Western Europe Hub
   {
     from: [47.5, 19.0],
     to: [51.5, -0.1],
-    color: "rgba(0, 179, 164, 0.72)",
-    dotColor: "#2DD4BF",
+    strokeColor: "rgba(0, 179, 164, 0.92)",
+    glowColor: "rgba(0, 179, 164, 0.22)",
+    dotColor: "#00B3A4",
     speed: 0.24,
     offset: 0.0,
   },
@@ -32,19 +34,21 @@ const ARC_CONNECTIONS: readonly ArcConnection[] = [
   {
     from: [47.5, 19.0],
     to: [40.7, -74.0],
-    color: "rgba(0, 109, 119, 0.65)",
+    strokeColor: "rgba(37, 99, 235, 0.82)",
+    glowColor: "rgba(37, 99, 235, 0.18)",
     dotColor: "#2563EB",
     speed: 0.19,
-    offset: 0.38,
+    offset: 0.36,
   },
   // Central Europe -> Nordics / API Hub
   {
     from: [47.5, 19.0],
     to: [59.3, 18.0],
-    color: "rgba(45, 212, 191, 0.78)",
-    dotColor: "#00B3A4",
-    speed: 0.28,
-    offset: 0.66,
+    strokeColor: "rgba(0, 109, 119, 0.90)",
+    glowColor: "rgba(0, 109, 119, 0.20)",
+    dotColor: "#2DD4BF",
+    speed: 0.27,
+    offset: 0.68,
   },
 ];
 
@@ -66,10 +70,10 @@ function generateFibonacciSphere(count: number): SpherePoint[] {
     const x = Math.cos(theta) * radiusAtY;
     const z = Math.sin(theta) * radiusAtY;
 
-    // Subtle organic clustering feel via deterministic harmonic tone selection
-    const band = Math.sin(x * 3.2 + y * 2.4) * Math.cos(z * 2.8);
+    // Balanced organic clustering across Deep Navy, Tech Teal, and Bright Teal
+    const band = Math.sin(x * 3.1 + y * 2.3) * Math.cos(z * 2.7);
     const tone: SpherePoint["tone"] =
-      band > 0.35 ? "bright" : band > -0.15 ? "teal" : "navy";
+      band > 0.3 ? "bright" : band > -0.18 ? "teal" : "navy";
 
     points.push({ x, y, z, tone });
   }
@@ -89,7 +93,8 @@ export function ParticleGlobe({ className }: { className?: string }) {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     let prefersReducedMotion = motionQuery.matches;
 
-    const points = generateFibonacciSphere(520);
+    // High-density 980-dot Fibonacci sphere (~1.9x density for strong visual presence)
+    const points = generateFibonacciSphere(980);
     const tiltX = 0.28; // ~16 deg axial tilt
     const cosTilt = Math.cos(tiltX);
     const sinTilt = Math.sin(tiltX);
@@ -146,34 +151,34 @@ export function ParticleGlobe({ className }: { className?: string }) {
       ctx.clearRect(0, 0, width, height);
 
       const cx = width * 0.5;
-      const cy = height * 0.52;
-      const radius = Math.min(width, height) * 0.39;
+      const cy = height * 0.48;
+      const radius = Math.min(width, height) * 0.4;
 
-      // Subtle icy-teal halo behind sphere
+      // Crisp soft icy-teal halo grounding the sphere
       const halo = ctx.createRadialGradient(
         cx,
         cy,
-        radius * 0.2,
+        radius * 0.15,
         cx,
         cy,
-        radius * 1.28
+        radius * 1.32
       );
-      halo.addColorStop(0, "rgba(230, 247, 245, 0.7)");
-      halo.addColorStop(0.65, "rgba(239, 246, 255, 0.35)");
+      halo.addColorStop(0, "rgba(230, 247, 245, 0.85)");
+      halo.addColorStop(0.55, "rgba(239, 246, 255, 0.42)");
       halo.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(cx, cy, radius * 1.28, 0, Math.PI * 2);
+      ctx.arc(cx, cy, radius * 1.32, 0, Math.PI * 2);
       ctx.fill();
 
-      // Delicate orbital hairline ring
-      ctx.strokeStyle = "rgba(0, 109, 119, 0.12)";
+      // Subtle structural rim & orbital hairline ring
+      ctx.strokeStyle = "rgba(11, 31, 51, 0.11)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(cx, cy, radius * 1.03, 0, Math.PI * 2);
       ctx.stroke();
 
-      // Project and depth-sort sphere micro-dots
+      // Project and depth-sort micro-dots
       const projected = points.map((pt) => {
         const p = project(pt.x, pt.y, pt.z, angle, cx, cy, radius);
         return { ...p, tone: pt.tone };
@@ -182,15 +187,22 @@ export function ParticleGlobe({ className }: { className?: string }) {
 
       for (const dot of projected) {
         const depthNorm = (dot.z + 1) * 0.5; // 0 (back) -> 1 (front)
-        const alpha = 0.08 + Math.pow(depthNorm, 1.65) * 0.84;
-        const dotRadius = 0.95 + depthNorm * 1.05;
+
+        // Strong front-to-back shading: faint back shell, crisp saturated front hemisphere
+        const isFront = dot.z >= 0;
+        const alpha = isFront
+          ? 0.28 + Math.pow(dot.z, 0.82) * 0.7
+          : 0.03 + Math.pow(depthNorm * 2, 2.2) * 0.12;
+        const dotRadius = isFront
+          ? 1.15 + dot.z * 0.95
+          : 0.65 + depthNorm * 0.65;
 
         if (dot.tone === "bright") {
           ctx.fillStyle = `rgba(0, 179, 164, ${alpha.toFixed(3)})`;
         } else if (dot.tone === "teal") {
           ctx.fillStyle = `rgba(0, 109, 119, ${alpha.toFixed(3)})`;
         } else {
-          ctx.fillStyle = `rgba(11, 31, 51, ${(alpha * 0.92).toFixed(3)})`;
+          ctx.fillStyle = `rgba(11, 31, 51, ${Math.min(1, alpha * 1.02).toFixed(3)})`;
         }
 
         ctx.beginPath();
@@ -198,22 +210,21 @@ export function ParticleGlobe({ className }: { className?: string }) {
         ctx.fill();
       }
 
-      // Draw animated elevated 3D integration arcs between key nodes
+      // Crisp elevated 3D integration arcs with soft under-glow & traveling signal pulses
       for (const arc of ARC_CONNECTIONS) {
         const vA = latLonToVec(arc.from[0], arc.from[1]);
         const vB = latLonToVec(arc.to[0], arc.to[1]);
 
-        const arcSteps = 28;
+        const arcSteps = 32;
         const curvePts: Array<{ sx: number; sy: number; z: number }> = [];
 
         for (let i = 0; i <= arcSteps; i++) {
           const u = i / arcSteps;
-          // Linear interpolation normalized back to sphere + smooth altitude lift
           const lx = vA[0] * (1 - u) + vB[0] * u;
           const ly = vA[1] * (1 - u) + vB[1] * u;
           const lz = vA[2] * (1 - u) + vB[2] * u;
           const len = Math.hypot(lx, ly, lz) || 1;
-          const altitude = 1 + Math.sin(u * Math.PI) * 0.24;
+          const altitude = 1 + Math.sin(u * Math.PI) * 0.27;
           curvePts.push(
             project(
               (lx / len) * altitude,
@@ -227,54 +238,72 @@ export function ParticleGlobe({ className }: { className?: string }) {
           );
         }
 
-        // Only draw arc clearly when its midpoint is on or near front hemisphere
         const midZ = curvePts[Math.floor(arcSteps / 2)].z;
-        const arcVis = Math.max(0.12, Math.min(1, (midZ + 0.45) / 1.1));
+        const arcVis = Math.max(0.16, Math.min(1, (midZ + 0.52) / 1.05));
 
         ctx.save();
         ctx.globalAlpha = arcVis;
+
+        // Soft contrast halo stroke behind arc for crisp readability over dense dots
         ctx.beginPath();
         ctx.moveTo(curvePts[0].sx, curvePts[0].sy);
         for (let i = 1; i < curvePts.length; i++) {
           ctx.lineTo(curvePts[i].sx, curvePts[i].sy);
         }
-        ctx.strokeStyle = arc.color;
-        ctx.lineWidth = 1.35;
+        ctx.strokeStyle = arc.glowColor;
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
         ctx.stroke();
 
-        // Endpoint hub nodes
+        // Razor-sharp main arc line
+        ctx.strokeStyle = arc.strokeColor;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        // Crisp endpoint hub markers
         const startNode = curvePts[0];
         const endNode = curvePts[curvePts.length - 1];
         for (const node of [startNode, endNode]) {
           if (node.z > -0.25) {
-            ctx.fillStyle = "rgba(0, 179, 164, 0.22)";
+            ctx.fillStyle = "#FFFFFF";
             ctx.beginPath();
-            ctx.arc(node.sx, node.sy, 5, 0, Math.PI * 2);
+            ctx.arc(node.sx, node.sy, 4.6, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.fillStyle = arc.dotColor;
             ctx.beginPath();
-            ctx.arc(node.sx, node.sy, 2.3, 0, Math.PI * 2);
+            ctx.arc(node.sx, node.sy, 2.75, 0, Math.PI * 2);
             ctx.fill();
           }
         }
 
-        // Traveling signal dot along the arc
+        // Traveling luminous signal dot with crisp short trail
         const progress = (arcTime * arc.speed + arc.offset) % 1;
         const idx = Math.min(
           curvePts.length - 1,
           Math.floor(progress * (curvePts.length - 1))
         );
+        const trailStart = Math.max(0, idx - 5);
         const pulsePt = curvePts[idx];
+
         if (pulsePt.z > -0.2) {
+          ctx.beginPath();
+          ctx.moveTo(curvePts[trailStart].sx, curvePts[trailStart].sy);
+          for (let i = trailStart + 1; i <= idx; i++) {
+            ctx.lineTo(curvePts[i].sx, curvePts[i].sy);
+          }
+          ctx.strokeStyle = "#FFFFFF";
+          ctx.lineWidth = 2.4;
+          ctx.stroke();
+
           ctx.fillStyle = "#FFFFFF";
           ctx.beginPath();
-          ctx.arc(pulsePt.sx, pulsePt.sy, 3.2, 0, Math.PI * 2);
+          ctx.arc(pulsePt.sx, pulsePt.sy, 4.2, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = arc.dotColor;
           ctx.beginPath();
-          ctx.arc(pulsePt.sx, pulsePt.sy, 2.1, 0, Math.PI * 2);
+          ctx.arc(pulsePt.sx, pulsePt.sy, 2.6, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();

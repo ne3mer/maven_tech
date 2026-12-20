@@ -18,6 +18,7 @@ import { CtaSection } from "@/sections/CtaSection";
 export const metadata: Metadata = {
   title: WORK_PAGE_METADATA.title,
   description: WORK_PAGE_METADATA.description,
+  alternates: { canonical: "/work" },
 };
 
 function WorkPreviewHeader({

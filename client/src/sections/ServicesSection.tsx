@@ -11,6 +11,7 @@ import {
 } from "motion/react";
 import Link from "next/link";
 import type { MouseEvent } from "react";
+import { MavenLogo } from "@/components/MavenLogo";
 import {
   FadeInUp,
   StaggerGroup,
@@ -156,28 +157,11 @@ function BackendFrostedCanvas() {
           {/* Top Row: Minimalist Geometric M Mark + Live Status */}
           <div className="flex items-center justify-between gap-2">
             <div className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-border-subtle/80 bg-white/90 shadow-card-subtle">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="22 24 56 52"
-                className="h-4 w-auto"
-              >
-                <polygon
-                  points="22.64,24.80 33.44,24.80 50.00,41.36 43.52,47.84 32.72,37.04 32.72,62.96 44.24,51.44 44.24,62.96 32.00,75.20 22.64,75.20"
-                  fill="#0B1F33"
-                />
-                <polygon
-                  points="77.36,24.80 66.56,24.80 50.00,41.36 56.48,47.84 67.28,37.04 67.28,62.96 55.76,51.44 55.76,62.96 68.00,75.20 77.36,75.20"
-                  fill="#0B1F33"
-                />
-                <polygon
-                  points="67.28,37.04 67.28,58.64 61.88,53.24"
-                  fill="#00B3A4"
-                />
-                <polygon
-                  points="67.28,37.04 56.48,47.84 61.88,53.24 67.28,47.84"
-                  fill="#006D77"
-                />
-              </svg>
+              <MavenLogo
+                variant="dark"
+                markOnly
+                className="[&>svg]:h-4 [&>svg]:w-auto"
+              />
             </div>
 
             <span className="inline-flex items-center gap-1.5 rounded-[6px] border border-tech-teal/20 bg-ice-teal/90 px-2 py-0.5 text-[10.5px] font-medium tabular-nums text-tech-teal">
@@ -293,40 +277,38 @@ export function ServicesSection() {
         </FadeInUp>
 
         {/* 3-Column Living Bento Showcase */}
-        <StaggerGroup className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <StaggerGroup className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
           {SERVICES_CONTENT.coreServices.map((service) => (
             <StaggerItem key={service.slug} className="flex">
-              <article className="group flex flex-col justify-between w-full overflow-hidden rounded-panel border border-border-subtle bg-white shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/45 hover:shadow-card-hover">
-                {/* Top Editorial Specification */}
-                <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <span className="text-xs font-semibold tabular-nums text-tech-teal">
-                        {service.number}
-                      </span>
-                      <Link
-                        href={`/services#${service.slug}`}
-                        className="inline-flex items-center gap-1 text-xs font-medium text-tech-teal hover:text-tech-teal-hover transition-colors"
-                      >
-                        <span>Explore</span>
-                        <ArrowRight
-                          className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                          strokeWidth={1.75}
-                          aria-hidden="true"
-                        />
-                      </Link>
-                    </div>
-
-                    <h3 className="text-xl font-semibold leading-[1.28] tracking-[-0.015em] text-deep-navy mb-2.5">
-                      {service.title}
-                    </h3>
-
-                    <p className="text-sm text-slate leading-[1.62] mb-5">
-                      {service.description}
-                    </p>
+              <article className="group flex flex-col w-full overflow-hidden rounded-panel border border-border-subtle bg-white shadow-card-subtle transition-all duration-200 hover:-translate-y-0.5 hover:border-tech-teal/45 hover:shadow-card-hover">
+                {/* Top Editorial Specification — consistent horizontal baselines across all 3 cards */}
+                <div className="p-6 sm:p-7 flex-1 flex flex-col">
+                  <div className="flex items-center justify-between gap-2 mb-3.5">
+                    <span className="text-xs font-semibold tabular-nums text-tech-teal">
+                      {service.number}
+                    </span>
+                    <Link
+                      href={`/services#${service.slug}`}
+                      className="inline-flex items-center gap-1 text-xs font-medium text-tech-teal hover:text-tech-teal-hover transition-colors"
+                    >
+                      <span>Explore</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                    </Link>
                   </div>
 
-                  <ul className="flex flex-wrap gap-1.5">
+                  <h3 className="text-xl font-semibold leading-[1.28] tracking-[-0.015em] text-deep-navy lg:min-h-[3.25rem] mb-2.5">
+                    {service.title}
+                  </h3>
+
+                  <p className="text-sm text-slate leading-[1.62] lg:min-h-[4.6rem] mb-5">
+                    {service.description}
+                  </p>
+
+                  <ul className="flex flex-wrap content-start gap-1.5">
                     {service.deliverables.map((item) => (
                       <li
                         key={item}

@@ -18,6 +18,7 @@ import { CtaSection } from "@/sections/CtaSection";
 export const metadata: Metadata = {
   title: PROCESS_PAGE_METADATA.title,
   description: PROCESS_PAGE_METADATA.description,
+  alternates: { canonical: "/process" },
 };
 
 const STAGE_BADGE_STYLES = [

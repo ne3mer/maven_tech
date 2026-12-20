@@ -11,6 +11,7 @@ import { WhyMavenSection } from "@/sections/WhyMavenSection";
 export const metadata: Metadata = {
   title: HOME_METADATA.title,
   description: HOME_METADATA.description,
+  alternates: { canonical: "/" },
 };
 
 export default function HomePage() {

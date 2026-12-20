@@ -31,6 +31,7 @@ import { CtaSection } from "@/sections/CtaSection";
 export const metadata: Metadata = {
   title: SERVICES_PAGE_METADATA.title,
   description: SERVICES_PAGE_METADATA.description,
+  alternates: { canonical: "/services" },
 };
 
 const SERVICE_VISUALS: Record<
