@@ -40,6 +40,15 @@ interface IntegrationRoute {
   initialProgress: number;
 }
 
+interface PreparedRoute {
+  route: IntegrationRoute;
+  vA: [number, number, number];
+  vB: [number, number, number];
+  omega: number;
+  sinOmega: number;
+  arcLift: number;
+}
+
 interface ArrivalRipple {
   hubId: HubId;
   age: number;
@@ -65,7 +74,7 @@ const HUB_NODES: readonly HubNode[] = [
   { id: "auth", label: "Auth", lat: 26, lon: -146, color: "#4F46E5" },
 ] as const;
 
-// 7 choreographed multi-route integration paths with staggered calm packet speeds
+// 7 choreographed multi-route integration paths with staggered calm packet speeds (cycles/sec)
 const INTEGRATION_ROUTES: readonly IntegrationRoute[] = [
   {
     from: "crm",
@@ -140,6 +149,29 @@ const STATUS_EVENTS = [
   { text: "Auth → API · verified", dot: "#4F46E5" },
 ] as const;
 
+const REST_TILT_X = 0.16;
+const MIN_TILT_X = -0.62;
+const MAX_TILT_X = 0.62;
+const DRAG_YAW_SENSITIVITY = 0.0065;
+const DRAG_PITCH_SENSITIVITY = 0.0055;
+const ARC_CURVE_SEGMENTS = 48;
+const PACKET_TAIL_SPAN = 0.19;
+const PACKET_TAIL_STEPS = 16;
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, value));
+}
+
+/**
+ * Smooth blended ease-in-out sine curve so packets glide fluidly out of
+ * source nodes, cruise across the arc, and decelerate gently on arrival.
+ */
+function easePacketProgress(t: number): number {
+  const u = clamp(t, 0, 1);
+  const sineEase = 0.5 - 0.5 * Math.cos(Math.PI * u);
+  return 0.25 * u + 0.75 * sineEase;
+}
+
 function latLonToVec(latDeg: number, lonDeg: number): [number, number, number] {
   const lat = (latDeg * Math.PI) / 180;
   const lon = (lonDeg * Math.PI) / 180;
@@ -200,11 +232,12 @@ function drawRoundedPill(
 
 /**
  * Living API Integration Hub — high-density rotating 3D dot-matrix globe with
- * 7 distributed business-system hubs, choreographed multi-route data packets,
- * arrival sync ripples, depth-faded front labels, and hover inspection physics.
+ * 7 distributed business-system hubs, frame-rate-independent smooth arc packets,
+ * arrival sync ripples, depth-faded front labels, and natural pointer/touch drag.
  */
 export function ParticleGlobe({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const redrawRef = useRef<(() => void) | null>(null);
   const prefersReducedMotionHook = useReducedMotion();
   const [statusIndex, setStatusIndex] = useState(0);
 
@@ -214,13 +247,19 @@ export function ParticleGlobe({ className }: { className?: string }) {
     hoverY: 0,
     hovering: false,
     dragging: false,
+    activePointerId: null as number | null,
     lastClientX: 0,
     lastClientY: 0,
-    dragVelocityY: 0,
-    dragTiltOffset: 0,
+    lastMoveTime: 0,
+    // Direct drag deltas applied to rotationY (yaw) and rotationX (pitch)
+    pendingYaw: 0,
+    pendingPitch: 0,
+    // Angular inertia velocities (rad/sec) preserved on pointer release
+    velocityYaw: 0,
+    velocityPitch: 0,
   });
 
-  // Calmly cycle bottom integration status caption every 3.8s
+  // Calmly cycle bottom integration status caption every 3.8s (decoupled from RAF)
   useEffect(() => {
     if (prefersReducedMotionHook) return;
     const id = window.setInterval(() => {
@@ -230,46 +269,112 @@ export function ParticleGlobe({ className }: { className?: string }) {
   }, [prefersReducedMotionHook]);
 
   function handlePointerDown(event: PointerEvent<HTMLCanvasElement>) {
-    interactionRef.current.dragging = true;
-    interactionRef.current.lastClientX = event.clientX;
-    interactionRef.current.lastClientY = event.clientY;
-    event.currentTarget.setPointerCapture(event.pointerId);
+    const state = interactionRef.current;
+    state.dragging = true;
+    state.activePointerId = event.pointerId;
+    state.lastClientX = event.clientX;
+    state.lastClientY = event.clientY;
+    state.lastMoveTime = performance.now();
+    state.velocityYaw = 0;
+    state.velocityPitch = 0;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (rect.width > 0 && rect.height > 0) {
+      state.pointerPxX = event.clientX - rect.left;
+      state.pointerPxY = event.clientY - rect.top;
+      state.hoverY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      state.hovering = event.pointerType === "mouse";
+    }
+
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Ignore synthetic/unsupported capture environments
+    }
   }
 
   function handlePointerMove(event: PointerEvent<HTMLCanvasElement>) {
+    const state = interactionRef.current;
     const rect = event.currentTarget.getBoundingClientRect();
     if (rect.width > 0 && rect.height > 0) {
-      interactionRef.current.pointerPxX = event.clientX - rect.left;
-      interactionRef.current.pointerPxY = event.clientY - rect.top;
-      interactionRef.current.hoverY =
-        ((event.clientY - rect.top) / rect.height - 0.5) * 2;
-      interactionRef.current.hovering = true;
+      state.pointerPxX = event.clientX - rect.left;
+      state.pointerPxY = event.clientY - rect.top;
+      state.hoverY = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      if (event.pointerType === "mouse") {
+        state.hovering = true;
+      }
     }
 
-    if (interactionRef.current.dragging) {
-      const dx = event.clientX - interactionRef.current.lastClientX;
-      const dy = event.clientY - interactionRef.current.lastClientY;
-      interactionRef.current.lastClientX = event.clientX;
-      interactionRef.current.lastClientY = event.clientY;
+    if (!state.dragging) return;
+    if (
+      state.activePointerId !== null &&
+      event.pointerId !== state.activePointerId
+    ) {
+      return;
+    }
 
-      interactionRef.current.dragVelocityY = dx * 0.005;
-      interactionRef.current.dragTiltOffset = Math.max(
-        -0.38,
-        Math.min(0.38, interactionRef.current.dragTiltOffset + dy * 0.0028)
-      );
+    const now = performance.now();
+    const dx = event.clientX - state.lastClientX;
+    const dy = event.clientY - state.lastClientY;
+    const moveDt = Math.max(0.004, (now - state.lastMoveTime) / 1000);
+
+    state.lastClientX = event.clientX;
+    state.lastClientY = event.clientY;
+    state.lastMoveTime = now;
+
+    // Negate dx & dy so front hemisphere naturally follows the pointer/finger:
+    // projection uses x1 = x*cosY - z*sinY and y2 = y*cosTilt - z1*sinTilt.
+    // Drag right (+dx) -> -yaw -> +x1 (front moves right).
+    // Drag down (+dy) -> -pitch -> +y2 (front moves down).
+    const dYaw = -dx * DRAG_YAW_SENSITIVITY;
+    const dPitch = -dy * DRAG_PITCH_SENSITIVITY;
+
+    state.pendingYaw += dYaw;
+    state.pendingPitch += dPitch;
+
+    const instVelYaw = clamp(dYaw / moveDt, -5.0, 5.0);
+    const instVelPitch = clamp(dPitch / moveDt, -3.2, 3.2);
+    state.velocityYaw = state.velocityYaw * 0.45 + instVelYaw * 0.55;
+    state.velocityPitch = state.velocityPitch * 0.45 + instVelPitch * 0.55;
+
+    // Support direct drag feedback even when prefers-reduced-motion pauses the idle loop
+    if (prefersReducedMotionHook) {
+      redrawRef.current?.();
     }
   }
 
   function handlePointerUp(event: PointerEvent<HTMLCanvasElement>) {
-    interactionRef.current.dragging = false;
+    const state = interactionRef.current;
+    if (!state.dragging) return;
+    if (
+      state.activePointerId !== null &&
+      event.pointerId !== state.activePointerId
+    ) {
+      return;
+    }
+
+    // If pointer paused briefly before release, clear residual flick velocity
+    if (performance.now() - state.lastMoveTime > 90) {
+      state.velocityYaw = 0;
+      state.velocityPitch = 0;
+    }
+
+    state.dragging = false;
+    state.activePointerId = null;
+    if (event.pointerType !== "mouse") {
+      state.hovering = false;
+    }
+
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
   }
 
-  function handlePointerLeave() {
-    interactionRef.current.hovering = false;
-    interactionRef.current.dragging = false;
+  function handlePointerLeave(event: PointerEvent<HTMLCanvasElement>) {
+    const state = interactionRef.current;
+    if (event.pointerType === "mouse") {
+      state.hovering = false;
+    }
   }
 
   useEffect(() => {
@@ -283,7 +388,7 @@ export function ParticleGlobe({ className }: { className?: string }) {
 
     const points = generateFibonacciSphere(960);
 
-    // Precompute unit 3D vectors for each hub
+    // Precompute unit 3D vectors for each hub and great-circle parameters per route
     const hubVectors = new Map<HubId, [number, number, number]>();
     const hubById = new Map<HubId, HubNode>();
     for (const hub of HUB_NODES) {
@@ -291,7 +396,21 @@ export function ParticleGlobe({ className }: { className?: string }) {
       hubById.set(hub.id, hub);
     }
 
-    // Live mutable packet progress & arrival ripples (zero React re-renders)
+    const preparedRoutes: PreparedRoute[] = INTEGRATION_ROUTES.map((route) => {
+      const vA = hubVectors.get(route.from)!;
+      const vB = hubVectors.get(route.to)!;
+      const dotProduct = clamp(
+        vA[0] * vB[0] + vA[1] * vB[1] + vA[2] * vB[2],
+        -1,
+        1
+      );
+      const omega = Math.acos(dotProduct);
+      const sinOmega = Math.sin(omega);
+      const arcLift = Math.min(0.21, 0.11 + (omega / Math.PI) * 0.14);
+      return { route, vA, vB, omega, sinOmega, arcLift };
+    });
+
+    // Mutable continuous simulation state (zero React state updates inside RAF)
     const routeProgress = INTEGRATION_ROUTES.map((r) => r.initialProgress);
     const ripples: ArrivalRipple[] = [
       { hubId: "api", age: 0.25, maxAge: 1.4, color: "#00B3A4" },
@@ -300,10 +419,11 @@ export function ParticleGlobe({ className }: { className?: string }) {
     let width = 0;
     let height = 0;
     let dpr = 1;
-    let angle = 0.22; // Composed initial angle showing Central API + CRM + Payments + ERP
-    let smoothTilt = 0.16;
+    let rotationY = 0.22; // Composed initial yaw showing Maven API + CRM + Payments + ERP
+    let rotationX = REST_TILT_X;
     let smoothHover = 0;
     let time = 0;
+    let lastTimestamp = 0;
     let rafId: number | null = null;
     let isVisible = true;
 
@@ -311,17 +431,14 @@ export function ParticleGlobe({ className }: { className?: string }) {
       x: number,
       y: number,
       z: number,
-      rotY: number,
-      tiltX: number,
+      cosY: number,
+      sinY: number,
+      cosTilt: number,
+      sinTilt: number,
       cx: number,
       cy: number,
       radius: number
     ) {
-      const cosY = Math.cos(rotY);
-      const sinY = Math.sin(rotY);
-      const cosTilt = Math.cos(tiltX);
-      const sinTilt = Math.sin(tiltX);
-
       const x1 = x * cosY - z * sinY;
       const z1 = x * sinY + z * cosY;
 
@@ -336,14 +453,66 @@ export function ParticleGlobe({ className }: { className?: string }) {
       };
     }
 
+    /**
+     * Evaluates an exact continuous floating-point 3D->2D point along a
+     * spherical great-circle arc for any u in [0, 1] (zero integer snapping).
+     */
+    function sampleArcPoint(
+      prep: PreparedRoute,
+      u: number,
+      cosY: number,
+      sinY: number,
+      cosTilt: number,
+      sinTilt: number,
+      cx: number,
+      cy: number,
+      radius: number
+    ) {
+      const t = clamp(u, 0, 1);
+      const { vA, vB, omega, sinOmega, arcLift } = prep;
+      let bx: number;
+      let by: number;
+      let bz: number;
+
+      if (sinOmega > 0.001) {
+        const wA = Math.sin((1 - t) * omega) / sinOmega;
+        const wB = Math.sin(t * omega) / sinOmega;
+        bx = vA[0] * wA + vB[0] * wB;
+        by = vA[1] * wA + vB[1] * wB;
+        bz = vA[2] * wA + vB[2] * wB;
+      } else {
+        bx = vA[0] * (1 - t) + vB[0] * t;
+        by = vA[1] * (1 - t) + vB[1] * t;
+        bz = vA[2] * (1 - t) + vB[2] * t;
+      }
+
+      const len = Math.hypot(bx, by, bz) || 1;
+      const altitude = 1 + Math.sin(t * Math.PI) * arcLift;
+
+      return project(
+        (bx / len) * altitude,
+        (by / len) * altitude,
+        (bz / len) * altitude,
+        cosY,
+        sinY,
+        cosTilt,
+        sinTilt,
+        cx,
+        cy,
+        radius
+      );
+    }
+
     function resize() {
       if (!canvas || !ctx) return;
       const rect = canvas.getBoundingClientRect();
-      width = Math.max(1, Math.floor(rect.width));
-      height = Math.max(1, Math.floor(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      width = rect.width;
+      height = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 3);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       drawFrame();
     }
@@ -351,7 +520,20 @@ export function ParticleGlobe({ className }: { className?: string }) {
     function drawFrame() {
       if (!ctx || width <= 0 || height <= 0) return;
 
+      // Keep crisp high-DPI transform even if devicePixelRatio changed (e.g. monitor drag / zoom)
+      const currentDpr = Math.min(window.devicePixelRatio || 1, 3);
+      if (currentDpr !== dpr) {
+        dpr = currentDpr;
+        canvas!.width = Math.round(width * dpr);
+        canvas!.height = Math.round(height * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
+
+      const cosY = Math.cos(rotationY);
+      const sinY = Math.sin(rotationY);
+      const cosTilt = Math.cos(rotationX);
+      const sinTilt = Math.sin(rotationX);
 
       // Generous padding so elevated arcs never clip top/sides and status sits cleanly below
       const cx = width * 0.5;
@@ -386,7 +568,18 @@ export function ParticleGlobe({ className }: { className?: string }) {
 
       // 1. Project & draw 960 high-density dot-matrix sphere points
       const projectedDots = points.map((pt) => {
-        const p = project(pt.x, pt.y, pt.z, angle, smoothTilt, cx, cy, radius);
+        const p = project(
+          pt.x,
+          pt.y,
+          pt.z,
+          cosY,
+          sinY,
+          cosTilt,
+          sinTilt,
+          cx,
+          cy,
+          radius
+        );
         return { ...p, tone: pt.tone };
       });
       projectedDots.sort((a, b) => a.z - b.z);
@@ -427,8 +620,10 @@ export function ParticleGlobe({ className }: { className?: string }) {
           vec[0],
           vec[1],
           vec[2],
-          angle,
-          smoothTilt,
+          cosY,
+          sinY,
+          cosTilt,
+          sinTilt,
           cx,
           cy,
           radius
@@ -436,52 +631,21 @@ export function ParticleGlobe({ className }: { className?: string }) {
         projectedHubs.set(hub.id, { hub, ...p });
       }
 
-      // 2. Draw choreographed great-circle arcs + fading comet-tail packets
-      for (let rIdx = 0; rIdx < INTEGRATION_ROUTES.length; rIdx++) {
-        const route = INTEGRATION_ROUTES[rIdx];
-        const vA = hubVectors.get(route.from)!;
-        const vB = hubVectors.get(route.to)!;
+      // 2. Draw choreographed great-circle arcs + continuous smooth comet-tail packets
+      for (let rIdx = 0; rIdx < preparedRoutes.length; rIdx++) {
+        const prep = preparedRoutes[rIdx];
+        const { route } = prep;
 
-        // Compute angular span so longer routes get proportional, non-clipping elevation
-        const dotProduct = Math.max(
-          -1,
-          Math.min(1, vA[0] * vB[0] + vA[1] * vB[1] + vA[2] * vB[2])
-        );
-        const omega = Math.acos(dotProduct);
-        const sinOmega = Math.sin(omega);
-        const arcLift = Math.min(0.21, 0.11 + (omega / Math.PI) * 0.14);
-
-        const steps = 34;
         const curvePts: Array<{ sx: number; sy: number; z: number }> = [];
-
-        for (let i = 0; i <= steps; i++) {
-          const u = i / steps;
-          let bx: number;
-          let by: number;
-          let bz: number;
-
-          if (sinOmega > 0.001) {
-            const wA = Math.sin((1 - u) * omega) / sinOmega;
-            const wB = Math.sin(u * omega) / sinOmega;
-            bx = vA[0] * wA + vB[0] * wB;
-            by = vA[1] * wA + vB[1] * wB;
-            bz = vA[2] * wA + vB[2] * wB;
-          } else {
-            bx = vA[0] * (1 - u) + vB[0] * u;
-            by = vA[1] * (1 - u) + vB[1] * u;
-            bz = vA[2] * (1 - u) + vB[2] * u;
-          }
-
-          const len = Math.hypot(bx, by, bz) || 1;
-          const altitude = 1 + Math.sin(u * Math.PI) * arcLift;
-
+        for (let i = 0; i <= ARC_CURVE_SEGMENTS; i++) {
           curvePts.push(
-            project(
-              (bx / len) * altitude,
-              (by / len) * altitude,
-              (bz / len) * altitude,
-              angle,
-              smoothTilt,
+            sampleArcPoint(
+              prep,
+              i / ARC_CURVE_SEGMENTS,
+              cosY,
+              sinY,
+              cosTilt,
+              sinTilt,
               cx,
               cy,
               radius
@@ -489,9 +653,9 @@ export function ParticleGlobe({ className }: { className?: string }) {
           );
         }
 
-        const midPt = curvePts[Math.floor(steps / 2)];
         const startPt = curvePts[0];
-        const endPt = curvePts[steps];
+        const midPt = curvePts[ARC_CURVE_SEGMENTS >> 1];
+        const endPt = curvePts[ARC_CURVE_SEGMENTS];
 
         // Hover proximity boost: smoothly brighten arcs near user's pointer
         const distToCursor =
@@ -505,24 +669,25 @@ export function ParticleGlobe({ className }: { className?: string }) {
           smoothHover * Math.exp(-(distToCursor * distToCursor) / 5600);
 
         const avgZ = (startPt.z + midPt.z + endPt.z) / 3;
-        const baseVis = Math.max(0.1, Math.min(0.92, (avgZ + 0.55) / 1.08));
+        const baseVis = clamp((avgZ + 0.55) / 1.08, 0.1, 0.92);
         const arcAlpha = Math.min(1, baseVis + hoverProximity * 0.35);
 
         ctx.save();
         ctx.globalAlpha = arcAlpha;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
 
         // Soft contrast halo
         ctx.beginPath();
         ctx.moveTo(startPt.sx, startPt.sy);
-        for (let i = 1; i <= steps; i++) {
+        for (let i = 1; i <= ARC_CURVE_SEGMENTS; i++) {
           ctx.lineTo(curvePts[i].sx, curvePts[i].sy);
         }
         ctx.strokeStyle =
           hoverProximity > 0.25
             ? "rgba(34, 211, 238, 0.26)"
             : "rgba(0, 179, 164, 0.14)";
-        ctx.lineWidth = 3.4 + hoverProximity * 1.4;
-        ctx.lineCap = "round";
+        ctx.lineWidth = 3.2 + hoverProximity * 1.3;
         ctx.stroke();
 
         // Crisp gradient arc stroke
@@ -535,43 +700,87 @@ export function ParticleGlobe({ className }: { className?: string }) {
         arcGrad.addColorStop(0, route.startColor);
         arcGrad.addColorStop(1, route.endColor);
         ctx.strokeStyle = arcGrad;
-        ctx.lineWidth = 1.35 + hoverProximity * 0.65;
+        ctx.lineWidth = 1.35 + hoverProximity * 0.6;
         ctx.stroke();
 
-        // Smooth traveling data packet with progressive fading comet tail
-        const prog = routeProgress[rIdx];
-        const headFloat = prog * steps;
-        const headIdx = Math.min(steps, Math.floor(headFloat));
-        const headPt = curvePts[headIdx];
+        // Continuous floating-point eased packet position (0 -> 1)
+        const easedU = easePacketProgress(routeProgress[rIdx]);
+        const headPt = sampleArcPoint(
+          prep,
+          easedU,
+          cosY,
+          sinY,
+          cosTilt,
+          sinTilt,
+          cx,
+          cy,
+          radius
+        );
 
         if (headPt.z > -0.25) {
-          const tailSegments = 9;
-          for (let s = 0; s < tailSegments; s++) {
-            const idxA = headIdx - s;
-            const idxB = idxA - 1;
-            if (idxB < 0) break;
+          // Graceful fade-in on departure & fade-out as arrival ripple triggers
+          const edgeFade =
+            Math.min(1, easedU / 0.06) * Math.min(1, (1 - easedU) / 0.05);
+          const packetVis = arcAlpha * edgeFade;
 
-            const tRatio = 1 - s / tailSegments;
-            ctx.save();
-            ctx.globalAlpha = arcAlpha * tRatio * 0.85;
-            ctx.strokeStyle = s < 2 ? "#FFFFFF" : route.packetColor;
-            ctx.lineWidth = 1.1 + tRatio * 1.45;
-            ctx.beginPath();
-            ctx.moveTo(curvePts[idxB].sx, curvePts[idxB].sy);
-            ctx.lineTo(curvePts[idxA].sx, curvePts[idxA].sy);
-            ctx.stroke();
-            ctx.restore();
+          const tailStartU = Math.max(0, easedU - PACKET_TAIL_SPAN);
+          const tailLenU = easedU - tailStartU;
+
+          if (tailLenU > 0.002 && packetVis > 0.01) {
+            let prevPt = sampleArcPoint(
+              prep,
+              tailStartU,
+              cosY,
+              sinY,
+              cosTilt,
+              sinTilt,
+              cx,
+              cy,
+              radius
+            );
+
+            for (let s = 1; s <= PACKET_TAIL_STEPS; s++) {
+              const frac = s / PACKET_TAIL_STEPS;
+              const currU = tailStartU + tailLenU * frac;
+              const currPt =
+                s === PACKET_TAIL_STEPS
+                  ? headPt
+                  : sampleArcPoint(
+                      prep,
+                      currU,
+                      cosY,
+                      sinY,
+                      cosTilt,
+                      sinTilt,
+                      cx,
+                      cy,
+                      radius
+                    );
+
+              const fade = frac * frac;
+              ctx.globalAlpha = packetVis * fade * 0.88;
+              ctx.strokeStyle =
+                frac > 0.82 ? "#FFFFFF" : route.packetColor;
+              ctx.lineWidth = 0.85 + frac * 1.65;
+              ctx.beginPath();
+              ctx.moveTo(prevPt.sx, prevPt.sy);
+              ctx.lineTo(currPt.sx, currPt.sy);
+              ctx.stroke();
+
+              prevPt = currPt;
+            }
           }
 
-          // Packet luminous core
+          // Packet luminous core (sub-pixel floating-point coordinates)
+          ctx.globalAlpha = packetVis;
           ctx.fillStyle = "#FFFFFF";
           ctx.beginPath();
-          ctx.arc(headPt.sx, headPt.sy, 3.6, 0, Math.PI * 2);
+          ctx.arc(headPt.sx, headPt.sy, 3.5, 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = route.packetColor;
           ctx.beginPath();
-          ctx.arc(headPt.sx, headPt.sy, 2.2, 0, Math.PI * 2);
+          ctx.arc(headPt.sx, headPt.sy, 2.15, 0, Math.PI * 2);
           ctx.fill();
         }
 
@@ -683,10 +892,7 @@ export function ParticleGlobe({ className }: { className?: string }) {
       for (const item of frontLabelCandidates) {
         if (placedBoxes.length >= 3) break;
 
-        const labelAlpha = Math.max(
-          0,
-          Math.min(0.95, (item.z - 0.34) / 0.34)
-        );
+        const labelAlpha = clamp((item.z - 0.34) / 0.34, 0, 0.95);
         if (labelAlpha <= 0.05) continue;
 
         const textW = ctx.measureText(item.hub.label).width;
@@ -699,8 +905,8 @@ export function ParticleGlobe({ className }: { className?: string }) {
         let py = item.sy - pillH / 2 - (item.hub.isCentral ? 11 : 2);
 
         // Clamp strictly inside safe visual margins (above bottom status caption)
-        px = Math.max(8, Math.min(width - pillW - 8, px));
-        py = Math.max(8, Math.min(height - 46 - pillH, py));
+        px = clamp(px, 8, width - pillW - 8);
+        py = clamp(py, 8, height - 46 - pillH);
 
         // Skip if colliding with an already placed higher-priority front label
         const collides = placedBoxes.some(
@@ -741,40 +947,77 @@ export function ParticleGlobe({ className }: { className?: string }) {
       }
     }
 
-    function tick() {
+    function applyDirectDrag() {
+      const state = interactionRef.current;
+      if (state.pendingYaw !== 0 || state.pendingPitch !== 0) {
+        rotationY += state.pendingYaw;
+        rotationX = clamp(
+          rotationX + state.pendingPitch,
+          MIN_TILT_X,
+          MAX_TILT_X
+        );
+        state.pendingYaw = 0;
+        state.pendingPitch = 0;
+      }
+    }
+
+    redrawRef.current = () => {
+      applyDirectDrag();
+      drawFrame();
+    };
+
+    function tick(now: number) {
       if (!isVisible || prefersReducedMotion) {
         rafId = null;
         return;
       }
 
-      const dt = 0.016;
+      // Frame-rate-independent deltaTime clamped to avoid jumps after tab switch
+      const dt =
+        lastTimestamp === 0
+          ? 1 / 60
+          : clamp((now - lastTimestamp) / 1000, 0.0001, 0.05);
+      lastTimestamp = now;
       time += dt;
 
       const state = interactionRef.current;
       const targetHover = state.hovering ? 1 : 0;
-      smoothHover += (targetHover - smoothHover) * 0.06;
+      smoothHover += (targetHover - smoothHover) * (1 - Math.exp(-4.5 * dt));
 
-      // Gently slow base rotation on hover for calm tactile inspection
-      const baseSpin = 0.00145 * (1 - smoothHover * 0.68);
-      const targetTilt =
-        0.16 +
-        state.dragTiltOffset +
-        (state.hovering ? state.hoverY * 0.09 : 0);
+      if (state.dragging) {
+        // Direct 1:1 tracking while pointer/finger is down
+        applyDirectDrag();
+      } else {
+        // Calm base spin (rad/sec) slowed subtly on mouse hover + smooth inertia damping
+        const baseSpinSpeed = 0.088 * (1 - smoothHover * 0.68);
+        rotationY += (baseSpinSpeed + state.velocityYaw) * dt;
+        rotationX = clamp(
+          rotationX + state.velocityPitch * dt,
+          MIN_TILT_X,
+          MAX_TILT_X
+        );
 
-      angle += baseSpin + state.dragVelocityY;
-      smoothTilt += (targetTilt - smoothTilt) * 0.045;
+        // Exponential frame-rate-independent inertia decay
+        const yawDecay = Math.exp(-3.2 * dt);
+        const pitchDecay = Math.exp(-4.6 * dt);
+        state.velocityYaw *= yawDecay;
+        state.velocityPitch *= pitchDecay;
 
-      state.dragVelocityY *= 0.94;
-      if (!state.dragging) {
-        state.dragTiltOffset *= 0.97;
+        if (Math.abs(state.velocityYaw) < 0.0005) state.velocityYaw = 0;
+        if (Math.abs(state.velocityPitch) < 0.0005) state.velocityPitch = 0;
+
+        // Gently settle pitch toward composed resting angle (+ subtle natural hover pitch)
+        const targetPitch =
+          REST_TILT_X + (state.hovering ? -state.hoverY * 0.07 : 0);
+        rotationX += (targetPitch - rotationX) * (1 - Math.exp(-0.9 * dt));
       }
 
-      // Advance data packets & spawn arrival handshake ripples on delivery
+      // Advance continuous floating-point data packets & spawn arrival handshake ripples
       for (let i = 0; i < INTEGRATION_ROUTES.length; i++) {
         const route = INTEGRATION_ROUTES[i];
         routeProgress[i] += route.speed * dt;
         if (routeProgress[i] >= 1) {
-          routeProgress[i] -= 1;
+          routeProgress[i] %= 1;
           const destHub = hubById.get(route.to);
           if (destHub) {
             ripples.push({
@@ -801,6 +1044,7 @@ export function ParticleGlobe({ className }: { className?: string }) {
 
     function startLoop() {
       if (prefersReducedMotion || !isVisible || rafId !== null) return;
+      lastTimestamp = 0;
       rafId = window.requestAnimationFrame(tick);
     }
 
@@ -842,6 +1086,7 @@ export function ParticleGlobe({ className }: { className?: string }) {
     startLoop();
 
     return () => {
+      redrawRef.current = null;
       stopLoop();
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
@@ -859,6 +1104,7 @@ export function ParticleGlobe({ className }: { className?: string }) {
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
+        onLostPointerCapture={handlePointerUp}
         onPointerLeave={handlePointerLeave}
         aria-label="Living API Integration Hub globe showing distributed systems syncing through Maven API"
         role="img"
