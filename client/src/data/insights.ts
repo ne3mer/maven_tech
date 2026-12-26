@@ -3,6 +3,18 @@ export type InsightCategory =
   | "Backend & APIs"
   | "Delivery & Process";
 
+export interface PublishedInsight {
+  slug: string;
+  path: `/insights/${string}`;
+  category: InsightCategory;
+  title: string;
+  excerpt: string;
+  publishedAt: string;
+  publishedDisplay: string;
+  readingTime: string;
+  author: string;
+}
+
 export interface PlannedTopicTrack {
   number: string;
   category: InsightCategory;
@@ -14,7 +26,7 @@ export interface PlannedTopicTrack {
 export const INSIGHTS_PAGE_METADATA = {
   title: "Insights",
   description:
-    "Practical engineering notes and technical guides on web architecture, backend systems, API integrations, and structured B2B delivery—publishing soon.",
+    "Practical engineering guides and checklists from Maven Tech Computers Kft. on EU white-label partnerships, Next.js web architecture, API integrations, and structured delivery.",
 } as const;
 
 export const INSIGHTS_HEADER = {
@@ -22,7 +34,7 @@ export const INSIGHTS_HEADER = {
   eyebrow: "Technical Notes & Guides",
   title: "Practical Notes on Engineering and Delivery",
   description:
-    "Short, grounded articles written for agency leads and technical decision-makers—focused on real scoping trade-offs, backend architecture, and reliable handover rather than industry hype.",
+    "Grounded articles and reusable checklists written for agency leads and technical decision-makers—focused on scoping trade-offs, backend architecture, and clean handover rather than industry hype.",
 } as const;
 
 export const INSIGHT_CATEGORIES: readonly InsightCategory[] = [
@@ -31,12 +43,21 @@ export const INSIGHT_CATEGORIES: readonly InsightCategory[] = [
   "Delivery & Process",
 ] as const;
 
-export const PUBLISHING_SOON_BANNER = {
-  statusLabel: "Publishing Soon",
-  title: "Technical Notes Are Currently in Preparation",
-  description:
-    "We prefer publishing concrete, tested engineering notes over filler blog posts. Below are the three topic tracks currently being drafted—if you would like to discuss any of these areas directly for an upcoming project, reach out or review our delivery workflow.",
-} as const;
+export const PUBLISHED_INSIGHTS: readonly PublishedInsight[] = [
+  {
+    slug: "white-label-dev-partner-eu-checklist",
+    path: "/insights/white-label-dev-partner-eu-checklist",
+    category: "Delivery & Process",
+    title:
+      "Choosing a White-Label Dev Partner in the EU: NDA, Code Ownership & Handoff Checklist",
+    excerpt:
+      "A practical evaluation guide for European digital agencies covering mutual NDAs, GDPR boundaries, day-one Git ownership, Figma-to-code expectations, and a reusable pre-kickoff checklist.",
+    publishedAt: "2026-12-26",
+    publishedDisplay: "December 26, 2026",
+    readingTime: "7 min read",
+    author: "Maven Tech Engineering Team",
+  },
+] as const;
 
 export const PLANNED_TOPIC_TRACKS: readonly PlannedTopicTrack[] = [
   {

@@ -116,3 +116,55 @@ export function FaqPageJsonLd({
 
   return <JsonLd data={schema} />;
 }
+
+export interface ArticleSchemaProps {
+  headline: string;
+  description: string;
+  path: string;
+  datePublished: string;
+  dateModified?: string;
+  section: string;
+  authorName?: string;
+}
+
+export function ArticleJsonLd({
+  headline,
+  description,
+  path,
+  datePublished,
+  dateModified,
+  section,
+  authorName = SITE_CONFIG.legalName,
+}: ArticleSchemaProps) {
+  const url = `${SITE_URL}${path}`;
+  const schema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline,
+    description,
+    url,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+    },
+    datePublished,
+    dateModified: dateModified ?? datePublished,
+    articleSection: section,
+    inLanguage: "en",
+    author: {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: authorName,
+      url: SITE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_CONFIG.legalName,
+      url: SITE_URL,
+    },
+  };
+
+  return <JsonLd data={schema} />;
+}
