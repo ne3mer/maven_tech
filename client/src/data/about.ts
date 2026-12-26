@@ -33,7 +33,7 @@ export const COMPANY_OVERVIEW = {
     "Rather than over-promising across every emerging trend, we concentrate on practical foundations: modern web applications, well-structured backend services, and dependable integrations between business systems.",
   ],
   facts: [
-    { label: "Legal Entity", value: "Maven Tech Computers Kft." },
+    { label: "Legal Entity", value: "MavenTech Computers Kft." },
     { label: "Registration", value: "Hungary (Late 2024)" },
     { label: "Location & Timezone", value: "Budapest · CET / CEST" },
     { label: "Primary Clients", value: "Digital Agencies & SMEs" },

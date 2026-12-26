@@ -48,7 +48,7 @@ export const PROJECT_TYPE_OPTIONS: readonly ProjectTypeOption[] = [
 ] as const;
 
 export const COMPANY_CONTACT_FACTS = {
-  entity: "Maven Tech Computers Kft.",
+  entity: "MavenTech Computers Kft.",
   location: "Budapest, Hungary",
   timezone: "Central European Time (CET / CEST)",
   responseWindow: "1–2 business days",

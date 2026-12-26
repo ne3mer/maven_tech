@@ -11,7 +11,7 @@ export const LEGAL_DRAFT_NOTICE =
 export const PRIVACY_PAGE_METADATA = {
   title: "Privacy Policy",
   description:
-    "EU and GDPR privacy notice explaining how Maven Tech Computers Kft. collects, processes, retains, and safeguards business inquiry data submitted through this website.",
+    "EU and GDPR privacy notice explaining how MavenTech Computers Kft. collects, processes, retains, and safeguards business inquiry data submitted through this website.",
 } as const;
 
 export const PRIVACY_HEADER = {
@@ -19,7 +19,7 @@ export const PRIVACY_HEADER = {
   eyebrow: "EU & GDPR Privacy Notice",
   title: "Privacy Policy",
   description:
-    "How Maven Tech Computers Kft. handles business contact data submitted through this website in accordance with the EU General Data Protection Regulation (GDPR) and applicable Hungarian data protection law.",
+    "How MavenTech Computers Kft. handles business contact data submitted through this website in accordance with the EU General Data Protection Regulation (GDPR) and applicable Hungarian data protection law.",
 } as const;
 
 export const PRIVACY_SECTIONS: readonly LegalSection[] = [
@@ -27,7 +27,7 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
     number: "01",
     heading: "Data Controller",
     paragraphs: [
-      "This website is operated by Maven Tech Computers Kft., a software engineering company registered in Budapest, Hungary. Maven Tech Computers Kft. acts as the data controller for personal data submitted directly through this website.",
+      "This website is operated by MavenTech Computers Kft. (MavenTech Computers Korlátolt Felelősségű Társaság), a software engineering company registered in Budapest, Hungary. MavenTech Computers Kft. acts as the data controller for personal data submitted directly through this website.",
     ],
   },
   {
@@ -54,9 +54,10 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
   },
   {
     number: "04",
-    heading: "Cookies, Hosting & Tracking Minimalism",
+    heading: "Cookies, Hosting & Privacy-Friendly Analytics",
     paragraphs: [
-      "This website is engineered without third-party advertising trackers, behavioral profiling pixels, or cross-site marketing cookies. Typography is self-hosted through Next.js to avoid external font-tracking requests. Standard server access logs and email delivery infrastructure are used strictly for site reliability, abuse prevention, and delivering inquiries you submit.",
+      "This website is engineered without third-party advertising trackers, behavioral profiling pixels, or cross-site marketing cookies. Typography is self-hosted through Next.js to avoid external font-tracking requests.",
+      "To understand overall site performance and page demand without compromising visitor privacy, we use Vercel Web Analytics. Vercel Web Analytics is cookieless, aggregates anonymous page-view metrics only, does not collect personal data, and does not track visitors across websites. Standard server access logs and email delivery infrastructure are used strictly for site reliability, abuse prevention, and delivering inquiries you submit.",
     ],
   },
   {
@@ -86,7 +87,7 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
     number: "07",
     heading: "Exercising Your Privacy Rights",
     paragraphs: [
-      "To request access, correction, or deletion of your inquiry data, or to ask a question about how Maven Tech Computers Kft. handles personal data, please contact us directly using the email address listed above or via our Contact page. We review and respond to privacy requests within statutory GDPR timeframes.",
+      "To request access, correction, or deletion of your inquiry data, or to ask a question about how MavenTech Computers Kft. handles personal data, please contact us directly using the email address listed above or via our Contact page. We review and respond to privacy requests within statutory GDPR timeframes.",
     ],
   },
 ] as const;
@@ -94,7 +95,7 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
 export const TERMS_PAGE_METADATA = {
   title: "Terms of Service (Draft)",
   description:
-    "Draft website terms of service governing general use of the Maven Tech Computers Kft. corporate website.",
+    "Draft website terms of service governing general use of the MavenTech Computers Kft. corporate website.",
 } as const;
 
 export const TERMS_HEADER = {
@@ -102,7 +103,7 @@ export const TERMS_HEADER = {
   eyebrow: "Legal Notice · Draft",
   title: "Terms of Service",
   description:
-    "General terms governing access to and use of the Maven Tech Computers Kft. corporate website and informational materials.",
+    "General terms governing access to and use of the MavenTech Computers Kft. corporate website and informational materials.",
 } as const;
 
 export const TERMS_SECTIONS: readonly LegalSection[] = [
@@ -110,7 +111,7 @@ export const TERMS_SECTIONS: readonly LegalSection[] = [
     number: "01",
     heading: "Scope & Acceptance",
     paragraphs: [
-      "These Terms of Service govern general access to the corporate website operated by Maven Tech Computers Kft. (Budapest, Hungary). By accessing or browsing this website, you agree to use it lawfully and in accordance with these terms.",
+      "These Terms of Service govern general access to the corporate website operated by MavenTech Computers Kft. (Budapest, Hungary). By accessing or browsing this website, you agree to use it lawfully and in accordance with these terms.",
     ],
   },
   {
@@ -125,7 +126,7 @@ export const TERMS_SECTIONS: readonly LegalSection[] = [
     number: "03",
     heading: "Intellectual Property",
     paragraphs: [
-      "Unless explicitly noted otherwise, the Maven Tech name, geometric brand mark, website layout, copy, diagrams, and custom source code published on this website are the intellectual property of Maven Tech Computers Kft. and are protected under applicable copyright and trademark laws.",
+      "Unless explicitly noted otherwise, the Maven Tech name, geometric brand mark, website layout, copy, diagrams, and custom source code published on this website are the intellectual property of MavenTech Computers Kft. and are protected under applicable copyright and trademark laws.",
       "You may view and print pages for internal commercial evaluation of our services, but you may not copy, redistribute, or misrepresent Maven Tech materials as your own without prior written consent.",
     ],
   },
@@ -138,7 +139,7 @@ export const TERMS_SECTIONS: readonly LegalSection[] = [
     bullets: [
       "Submit automated spam, malicious payloads, or misleading inquiries",
       "Attempt to disrupt, probe, or bypass website infrastructure or security controls",
-      "Misrepresent affiliation with Maven Tech Computers Kft.",
+      "Misrepresent affiliation with MavenTech Computers Kft.",
     ],
   },
   {

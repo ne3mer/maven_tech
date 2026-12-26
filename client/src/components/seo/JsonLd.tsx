@@ -12,8 +12,8 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
 }
 
 /**
- * Site-wide Organization / LocalBusiness structured data for Maven Tech Computers Kft.
- * Optional street address, registration number, and email are populated only when
+ * Site-wide Organization / LocalBusiness structured data for MavenTech Computers Kft.
+ * Optional street address, registration number, tax ID, and email are populated only when
  * configured via NEXT_PUBLIC_* env vars so unverified placeholder values are never emitted.
  */
 export function OrganizationJsonLd() {
@@ -42,6 +42,7 @@ export function OrganizationJsonLd() {
     "@type": ["Organization", "LocalBusiness"],
     "@id": `${SITE_URL}/#organization`,
     name: SITE_CONFIG.legalName,
+    legalName: SITE_CONFIG.fullLegalName,
     alternateName: SITE_CONFIG.name,
     url: SITE_URL,
     description: SITE_CONFIG.defaultDescription,

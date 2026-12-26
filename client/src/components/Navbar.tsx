@@ -396,7 +396,7 @@ export function Navbar() {
 
                 <div className="text-xs leading-[1.6] text-slate">
                   <p className="font-medium text-deep-navy">
-                    Maven Tech Computers Kft.
+                    MavenTech Computers Kft.
                   </p>
                   <p>Budapest, Hungary · CET / CEST</p>
                 </div>

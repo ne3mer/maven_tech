@@ -27,7 +27,8 @@ const publicContactEmail =
 
 export const SITE_CONFIG = {
   name: "Maven Tech",
-  legalName: "Maven Tech Computers Kft.",
+  legalName: "MavenTech Computers Kft.",
+  fullLegalName: "MavenTech Computers Korlátolt Felelősségű Társaság",
   url: SITE_URL,
   contactEmail: publicContactEmail,
   defaultTitle:

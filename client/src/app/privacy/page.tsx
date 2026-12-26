@@ -41,6 +41,7 @@ export default function PrivacyPolicyPage() {
     tabular?: boolean;
   }> = [
     { label: "Data Controller", value: SITE_CONFIG.legalName },
+    { label: "Full Registered Name", value: SITE_CONFIG.fullLegalName },
     {
       label: streetAddress || postalCode ? "Registered Address" : "Location",
       value: formattedAddress,

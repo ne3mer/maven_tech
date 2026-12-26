@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MavenLogo } from "@/components/MavenLogo";
 import { FOOTER_NAV_LINKS, LEGAL_LINKS } from "@/data/navigation";
+import { SITE_CONFIG } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -48,7 +49,7 @@ export function Footer() {
             </h2>
             <div className="space-y-1 text-sm">
               <p className="font-medium text-white">
-                Maven Tech Computers Kft.
+                {SITE_CONFIG.legalName}
               </p>
               <p className="text-on-dark-muted">Budapest, Hungary</p>
             </div>
@@ -70,7 +71,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-border-dark flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-xs text-on-dark-muted">
           <p className="tabular-nums">
-            &copy; 2026 Maven Tech Computers Kft. All rights reserved.
+            &copy; 2026 {SITE_CONFIG.legalName} All rights reserved.
           </p>
           <p>
             Information on this site is provided for general reference; project
