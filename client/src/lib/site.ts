@@ -1,5 +1,6 @@
 const DEFAULT_SITE_URL = "https://maventech.example";
 const DEFAULT_CONTACT_EMAIL = "ceo@maventech.eu";
+const DEFAULT_COMPANY_PHONE = "+36 70 402 6493";
 
 function resolveSiteUrl(): string {
   const explicitUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -24,6 +25,9 @@ export const SITE_URL = resolveSiteUrl();
 
 const publicContactEmail =
   process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || DEFAULT_CONTACT_EMAIL;
+const companyPhone =
+  process.env.NEXT_PUBLIC_COMPANY_PHONE?.trim() || DEFAULT_COMPANY_PHONE;
+const companyPhoneHref = `tel:${companyPhone.replace(/[^\d+]/g, "")}`;
 
 export const SITE_CONFIG = {
   name: "Maven Tech",
@@ -31,6 +35,8 @@ export const SITE_CONFIG = {
   fullLegalName: "MavenTech Computers Korlátolt Felelősségű Társaság",
   url: SITE_URL,
   contactEmail: publicContactEmail,
+  phone: companyPhone,
+  phoneHref: companyPhoneHref,
   defaultTitle:
     "Maven Tech — Software Development Partner for European Agencies & B2B Teams",
   titleTemplate: "%s | Maven Tech",

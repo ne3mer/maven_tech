@@ -111,6 +111,18 @@ export default function ContactPage() {
                   </div>
 
                   <div className="px-3 py-4 sm:px-4 flex items-center justify-between gap-4">
+                    <dt className="text-slate">Phone</dt>
+                    <dd className="font-medium tabular-nums text-right">
+                      <a
+                        href={SITE_CONFIG.phoneHref}
+                        className="text-tech-teal underline decoration-tech-teal/35 underline-offset-4 transition-colors duration-200 hover:text-tech-teal-hover hover:decoration-tech-teal"
+                      >
+                        {SITE_CONFIG.phone}
+                      </a>
+                    </dd>
+                  </div>
+
+                  <div className="px-3 py-4 sm:px-4 flex items-center justify-between gap-4">
                     <dt className="text-slate">Typical Response</dt>
                     <dd className="font-medium tabular-nums text-deep-navy text-right">
                       {COMPANY_CONTACT_FACTS.responseWindow}

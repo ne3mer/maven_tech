@@ -49,6 +49,7 @@ export function OrganizationJsonLd() {
     areaServed: [...SITE_CONFIG.areaServed],
     address,
     ...(contactEmail ? { email: contactEmail } : {}),
+    ...(SITE_CONFIG.phone ? { telephone: SITE_CONFIG.phone } : {}),
     ...(taxNumber ? { taxID: taxNumber } : {}),
     ...(registrationNumber
       ? {
