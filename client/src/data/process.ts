@@ -44,7 +44,7 @@ export const DELIVERY_STAGES: readonly DeliveryStage[] = [
     title: "Technical Assessment",
     phase: "Architecture",
     whatHappens:
-      "A qualified Technical Lead evaluates architecture options, third-party API limits, security boundaries, and realistic effort ranges.",
+      "Senior engineers evaluate architecture options, third-party API limits, security boundaries, and realistic effort ranges before pricing is finalized.",
     deliverable:
       "Technical feasibility notes, proposed stack/architecture outline, and identified risks.",
   },

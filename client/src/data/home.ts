@@ -188,7 +188,7 @@ export const PROCESS_CONTENT = {
       outcome:
         "Architecture review, integration risks identified, and realistic effort boundaries.",
       whatHappens:
-        "A Technical Lead evaluates existing repositories, third-party APIs, security expectations, and data schemas before estimates are locked.",
+        "Senior engineers evaluate existing repositories, third-party APIs, security expectations, and data schemas before estimates are locked.",
       milestoneFocus: "Architecture outline & surfaced technical risks",
     },
     {

@@ -17,8 +17,13 @@ export function JsonLd({ data }: { data: Record<string, unknown> }) {
  * configured via NEXT_PUBLIC_* env vars so unverified placeholder values are never emitted.
  */
 export function OrganizationJsonLd() {
-  const { streetAddress, postalCode, registrationNumber, contactEmail } =
-    SITE_CONFIG.placeholders;
+  const {
+    streetAddress,
+    postalCode,
+    registrationNumber,
+    taxNumber,
+    contactEmail,
+  } = SITE_CONFIG.companyIdentifiers;
 
   const address: Record<string, string> = {
     "@type": "PostalAddress",
@@ -43,6 +48,7 @@ export function OrganizationJsonLd() {
     areaServed: [...SITE_CONFIG.areaServed],
     address,
     ...(contactEmail ? { email: contactEmail } : {}),
+    ...(taxNumber ? { taxID: taxNumber } : {}),
     ...(registrationNumber
       ? {
           identifier: {

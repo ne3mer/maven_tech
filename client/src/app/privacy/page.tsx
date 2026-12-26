@@ -5,11 +5,11 @@ import { FadeInUp } from "@/components/motion/MotionPrimitives";
 import { PageHeader } from "@/components/PageHeader";
 import { ArchitecturalGridRails } from "@/components/visuals/ArchitecturalGridRails";
 import {
-  LEGAL_DRAFT_NOTICE,
   PRIVACY_HEADER,
   PRIVACY_PAGE_METADATA,
   PRIVACY_SECTIONS,
 } from "@/data/legal";
+import { SITE_CONFIG } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: PRIVACY_PAGE_METADATA.title,
@@ -18,6 +18,62 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicyPage() {
+  const {
+    streetAddress,
+    postalCode,
+    registrationNumber,
+    taxNumber,
+    contactEmail,
+  } = SITE_CONFIG.companyIdentifiers;
+
+  const formattedAddress = [
+    streetAddress,
+    [postalCode, SITE_CONFIG.locality].filter(Boolean).join(" "),
+    "Hungary",
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+  const controllerRows: Array<{
+    label: string;
+    value: string;
+    href?: string;
+    tabular?: boolean;
+  }> = [
+    { label: "Data Controller", value: SITE_CONFIG.legalName },
+    {
+      label: streetAddress || postalCode ? "Registered Address" : "Location",
+      value: formattedAddress,
+    },
+    ...(registrationNumber
+      ? [
+          {
+            label: "Company Registration (Cégjegyzékszám)",
+            value: registrationNumber,
+            tabular: true,
+          },
+        ]
+      : []),
+    ...(taxNumber
+      ? [
+          {
+            label: "Tax Number (Adószám)",
+            value: taxNumber,
+            tabular: true,
+          },
+        ]
+      : []),
+    ...(contactEmail
+      ? [
+          {
+            label: "Privacy Contact",
+            value: contactEmail,
+            href: `mailto:${contactEmail}`,
+          },
+        ]
+      : []),
+  ];
+
   return (
     <>
       <PageHeader {...PRIVACY_HEADER} />
@@ -27,18 +83,40 @@ export default function PrivacyPolicyPage() {
 
         <div className="container-site relative z-10">
           <div className="max-w-[70ch]">
-            {/* Clearly Visible Left-Ruled Draft Notice */}
+            {/* Controller Details Summary driven cleanly from SITE_CONFIG */}
             <FadeInUp>
-              <div
-                role="note"
-                className="mb-12 border-l-2 border-warm-amber bg-amber-soft/65 px-6 py-5"
-              >
-                <p className="text-xs font-medium uppercase tracking-[0.1em] text-warm-amber mb-1">
-                  Legal Review Pending
-                </p>
-                <p className="text-sm font-medium text-deep-navy leading-[1.65]">
-                  {LEGAL_DRAFT_NOTICE}
-                </p>
+              <div className="mb-12 rounded-panel border border-border-subtle/85 bg-light-surface/75 overflow-hidden">
+                <div className="px-6 py-4 sm:px-7 border-b border-border-subtle/80">
+                  <p className="text-xs font-semibold uppercase tracking-[0.1em] text-tech-teal">
+                    Controller Identification
+                  </p>
+                </div>
+                <dl className="divide-y divide-border-subtle/80 text-sm">
+                  {controllerRows.map((row) => (
+                    <div
+                      key={row.label}
+                      className="px-6 py-4 sm:px-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-6"
+                    >
+                      <dt className="text-slate">{row.label}</dt>
+                      <dd
+                        className={`font-medium text-deep-navy sm:text-right ${
+                          row.tabular ? "tabular-nums" : ""
+                        }`}
+                      >
+                        {row.href ? (
+                          <a
+                            href={row.href}
+                            className="text-tech-teal underline decoration-tech-teal/35 underline-offset-4 transition-colors hover:text-tech-teal-hover hover:decoration-tech-teal"
+                          >
+                            {row.value}
+                          </a>
+                        ) : (
+                          row.value
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
             </FadeInUp>
 
@@ -55,7 +133,7 @@ export default function PrivacyPolicyPage() {
                     </h2>
                   </div>
 
-                  <div className="space-y-4 text-sm sm:text-base text-[#475569] leading-[1.72]">
+                  <div className="space-y-4 text-sm sm:text-base text-[#334155] leading-[1.72]">
                     {section.paragraphs.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}

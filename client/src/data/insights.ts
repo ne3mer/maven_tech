@@ -17,14 +17,6 @@ export interface PublishedInsight {
   ctaLabel: string;
 }
 
-export interface PlannedTopicTrack {
-  number: string;
-  category: InsightCategory;
-  title: string;
-  summary: string;
-  keyAreas: readonly string[];
-}
-
 export const INSIGHTS_PAGE_METADATA = {
   title: "Insights",
   description:
@@ -42,8 +34,6 @@ export const INSIGHTS_HEADER = {
 export const INSIGHT_CATEGORIES: readonly InsightCategory[] = [
   "Architecture & Modernization",
   "Delivery & Process",
-  "Engineering",
-  "Backend & APIs",
 ] as const;
 
 export const PUBLISHED_INSIGHTS: readonly PublishedInsight[] = [
@@ -74,44 +64,5 @@ export const PUBLISHED_INSIGHTS: readonly PublishedInsight[] = [
     readingTime: "7 min read",
     author: "Maven Tech Engineering Team",
     ctaLabel: "Read Checklist",
-  },
-] as const;
-
-export const PLANNED_TOPIC_TRACKS: readonly PlannedTopicTrack[] = [
-  {
-    number: "01",
-    category: "Delivery & Process",
-    title: "Scoping Web & Backend Pilots for Digital Agencies",
-    summary:
-      "How to structure a bounded 1–3 week pilot engagement to validate technical fit, communication cadence, and code quality before committing to a full build.",
-    keyAreas: [
-      "Writing clear acceptance boundaries",
-      "Separating discovery from implementation risk",
-      "White-label collaboration & handoff norms",
-    ],
-  },
-  {
-    number: "02",
-    category: "Backend & APIs",
-    title: "Practical API Integration Patterns for Business Workflows",
-    summary:
-      "Designing retry-safe webhook receivers, idempotent CRM/ERP connectors, and typed validation layers that stay easy to debug in production.",
-    keyAreas: [
-      "Idempotency keys & duplicate prevention",
-      "Schema validation & clean error contracts",
-      "Operational logging without heavy tooling",
-    ],
-  },
-  {
-    number: "03",
-    category: "Engineering",
-    title: "Release Readiness, QA Verification & Clean Handover",
-    summary:
-      "A pragmatic pre-launch checklist covering repository structure, environment documentation, acceptance sign-off, and smooth transfer to internal teams.",
-    keyAreas: [
-      "Documented deployment runbooks",
-      "Milestone acceptance & regression checks",
-      "Long-term maintainability in TypeScript",
-    ],
   },
 ] as const;

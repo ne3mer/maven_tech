@@ -97,6 +97,6 @@ export const TEAM_MEMBERS: readonly TeamMember[] = [
 ] as const;
 
 export const TECHNICAL_LEAD_NOTE = {
-  title: "Technical Leadership & QA Oversight",
-  body: "Technical feasibility assessments, system architecture reviews, code quality standards, and pre-release QA oversight are assigned to a qualified Technical Lead for every engagement.",
+  title: "Senior Engineering & QA Oversight",
+  body: "Technical feasibility assessments, system architecture reviews, code quality standards, and pre-release QA verification are handled directly by the senior engineers building and overseeing your engagement.",
 } as const;

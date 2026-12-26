@@ -9,17 +9,17 @@ export const LEGAL_DRAFT_NOTICE =
   "Draft template — to be reviewed and finalized with Hungarian legal counsel before public launch, including official company registration details and GDPR contact email.";
 
 export const PRIVACY_PAGE_METADATA = {
-  title: "Privacy Policy (Draft)",
+  title: "Privacy Policy",
   description:
-    "Draft privacy notice explaining what inquiry data Maven Tech Computers Kft. collects via this website, why it is processed, and how GDPR rights apply.",
+    "EU and GDPR privacy notice explaining how Maven Tech Computers Kft. collects, processes, retains, and safeguards business inquiry data submitted through this website.",
 } as const;
 
 export const PRIVACY_HEADER = {
   breadcrumbLabel: "Privacy Policy",
-  eyebrow: "Legal Notice · Draft",
+  eyebrow: "EU & GDPR Privacy Notice",
   title: "Privacy Policy",
   description:
-    "How Maven Tech Computers Kft. handles personal data submitted through this website in accordance with applicable European data protection principles.",
+    "How Maven Tech Computers Kft. handles business contact data submitted through this website in accordance with the EU General Data Protection Regulation (GDPR) and applicable Hungarian data protection law.",
 } as const;
 
 export const PRIVACY_SECTIONS: readonly LegalSection[] = [
@@ -27,14 +27,14 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
     number: "01",
     heading: "Data Controller",
     paragraphs: [
-      "This website is operated by Maven Tech Computers Kft. (Budapest, Hungary). Official company registration details, tax identifiers, and the dedicated GDPR privacy contact email will be inserted here following final review with Hungarian legal counsel prior to public launch.",
+      "This website is operated by Maven Tech Computers Kft., a software engineering company registered in Budapest, Hungary. Maven Tech Computers Kft. acts as the data controller for personal data submitted directly through this website.",
     ],
   },
   {
     number: "02",
     heading: "Information Collected via the Contact Form",
     paragraphs: [
-      "When you submit an inquiry through our Contact page, we collect only the fields you voluntarily provide:",
+      "When you submit an inquiry through our Contact page or contact us directly by email, we collect only the business contact details you voluntarily provide:",
     ],
     bullets: [
       "Full Name (required)",
@@ -48,29 +48,30 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
     number: "03",
     heading: "Purpose & Legal Basis of Processing",
     paragraphs: [
-      "We process inquiry data solely to review your request, evaluate project fit, respond to your message, and—where requested—prepare a discovery call or commercial proposal (steps taken at your request prior to entering into a contract under GDPR Article 6(1)(b), or legitimate business communication under Article 6(1)(f)).",
+      "We process inquiry data solely to review your request, evaluate technical fit, respond to your message, and—where requested—arrange a discovery call, NDA, or commercial proposal. Processing is carried out as pre-contractual steps taken at your request under GDPR Article 6(1)(b), or based on our legitimate interest in responding to B2B business communications under Article 6(1)(f).",
       "We do not sell personal data, share inquiry details with unrelated third-party marketers, or add visitors to automated marketing newsletters without explicit opt-in consent.",
     ],
   },
   {
     number: "04",
-    heading: "Cookies & Tracking Minimalism",
+    heading: "Cookies, Hosting & Tracking Minimalism",
     paragraphs: [
-      "This website is built without unnecessary third-party advertising trackers or behavioral profiling cookies. Fonts are self-hosted through Next.js to avoid external font-tracking requests. If privacy-respecting analytics or additional subprocessors are introduced later, this notice will be updated prior to activation.",
+      "This website is engineered without third-party advertising trackers, behavioral profiling pixels, or cross-site marketing cookies. Typography is self-hosted through Next.js to avoid external font-tracking requests. Standard server access logs and email delivery infrastructure are used strictly for site reliability, abuse prevention, and delivering inquiries you submit.",
     ],
   },
   {
     number: "05",
-    heading: "Data Retention",
+    heading: "Data Retention & Security",
     paragraphs: [
-      "Contact inquiry records are retained only for as long as reasonably needed to manage your inquiry, follow up on potential collaboration, or meet applicable Hungarian statutory accounting and contractual record-keeping obligations. Inquiries that do not progress to an engagement are reviewed periodically for deletion.",
+      "Contact inquiry records are retained only for as long as reasonably necessary to respond to your request, manage an active commercial discussion, or fulfill applicable Hungarian statutory accounting and contractual record-keeping obligations. Inquiries that do not progress to an engagement are reviewed periodically for deletion.",
+      "We apply appropriate technical and organizational safeguards—including TLS encryption in transit and restricted mailbox access—to protect business contact data against unauthorized access or disclosure.",
     ],
   },
   {
     number: "06",
     heading: "Your Rights Under GDPR",
     paragraphs: [
-      "Subject to applicable law under the EU General Data Protection Regulation (GDPR), you have the right to request:",
+      "Under the EU General Data Protection Regulation (GDPR), you have the right to request:",
     ],
     bullets: [
       "Access to the personal data we hold about you",
@@ -78,14 +79,14 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
       "Erasure of your personal data where no lawful retention basis applies",
       "Restriction of processing or objection to processing based on legitimate interests",
       "Data portability where processing is based on consent or contract",
-      "Lodging a complaint with the competent supervisory authority in Hungary (NAIH) or your EU member state",
+      "Lodging a complaint with the Hungarian National Authority for Data Protection and Freedom of Information (NAIH) or your local EU supervisory authority",
     ],
   },
   {
     number: "07",
-    heading: "Privacy Requests",
+    heading: "Exercising Your Privacy Rights",
     paragraphs: [
-      "Until the dedicated GDPR contact address is published upon legal finalization, privacy questions regarding an inquiry you submitted may be raised via our Contact page.",
+      "To request access, correction, or deletion of your inquiry data, or to ask a question about how Maven Tech Computers Kft. handles personal data, please contact us directly using the email address listed above or via our Contact page. We review and respond to privacy requests within statutory GDPR timeframes.",
     ],
   },
 ] as const;

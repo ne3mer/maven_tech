@@ -1,3 +1,4 @@
+import { Mail } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/ContactForm";
@@ -10,6 +11,7 @@ import {
   CONTACT_PAGE_METADATA,
   NEXT_STEPS,
 } from "@/data/contact";
+import { SITE_CONFIG } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: CONTACT_PAGE_METADATA.title,
@@ -97,6 +99,18 @@ export default function ContactPage() {
                   </div>
 
                   <div className="px-3 py-4 sm:px-4 flex items-center justify-between gap-4">
+                    <dt className="text-slate">Direct Email</dt>
+                    <dd className="font-medium text-right">
+                      <a
+                        href={`mailto:${SITE_CONFIG.contactEmail}`}
+                        className="text-tech-teal underline decoration-tech-teal/35 underline-offset-4 transition-colors duration-200 hover:text-tech-teal-hover hover:decoration-tech-teal"
+                      >
+                        {SITE_CONFIG.contactEmail}
+                      </a>
+                    </dd>
+                  </div>
+
+                  <div className="px-3 py-4 sm:px-4 flex items-center justify-between gap-4">
                     <dt className="text-slate">Typical Response</dt>
                     <dd className="font-medium tabular-nums text-deep-navy text-right">
                       {COMPANY_CONTACT_FACTS.responseWindow}
@@ -106,8 +120,26 @@ export default function ContactPage() {
               </div>
             </FadeInUp>
 
-            {/* Right Contact Form */}
-            <FadeInUp delay={0.1} className="lg:col-span-7">
+            {/* Right Direct Email Bar & Contact Form */}
+            <FadeInUp delay={0.1} className="lg:col-span-7 space-y-5">
+              <div className="rounded-surface border border-border-subtle/80 bg-white px-6 py-4 sm:px-7 flex flex-wrap items-center justify-between gap-3 shadow-card-subtle">
+                <div className="flex items-center gap-3 text-sm text-[#334155]">
+                  <span
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-ice-teal text-tech-teal"
+                    aria-hidden="true"
+                  >
+                    <Mail className="h-4 w-4" strokeWidth={1.75} />
+                  </span>
+                  <span>Prefer email? Write directly to our team:</span>
+                </div>
+                <a
+                  href={`mailto:${SITE_CONFIG.contactEmail}`}
+                  className="text-sm font-semibold text-tech-teal underline decoration-tech-teal/35 underline-offset-4 transition-colors duration-200 hover:text-tech-teal-hover hover:decoration-tech-teal"
+                >
+                  {SITE_CONFIG.contactEmail}
+                </a>
+              </div>
+
               <Suspense fallback={<ContactFormFallback />}>
                 <ContactForm />
               </Suspense>

@@ -97,7 +97,7 @@ const PRE_KICKOFF_CHECKLIST = [
     group: "03 · Delivery, Design Handoff & QA Gates",
     items: [
       {
-        check: "Named technical lead assigned for scoping and direct communication",
+        check: "Direct scoping and communication with the senior engineers building the project",
         verify: "No sales-only relay between your project manager and the developer writing code.",
       },
       {
@@ -121,7 +121,7 @@ const ARTICLE_FAQS = [
     question:
       "Should our agency give a white-label partner direct access to the end client's Slack?",
     answer:
-      "Both models work—it depends on how your agency positions technical delivery. Many agencies keep the partner completely behind the scenes inside internal Slack or Linear channels while account managers own client calls. Others introduce the partner's technical lead as an extended engineering specialist under an agency email alias. Decide which model you prefer before kickoff and write it into the engagement brief.",
+      "Both models work—it depends on how your agency positions technical delivery. Many agencies keep the partner completely behind the scenes inside internal Slack or Linear channels while account managers own client calls. Others introduce the partner's senior engineer directly as an extended specialist under an agency email alias. Decide which model you prefer before kickoff and write it into the engagement brief.",
   },
   {
     question:
