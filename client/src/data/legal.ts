@@ -9,7 +9,7 @@ export const LEGAL_DRAFT_NOTICE =
   "Draft template — to be reviewed and finalized with Hungarian legal counsel before public launch, including official company registration details and GDPR contact email.";
 
 export const PRIVACY_PAGE_METADATA = {
-  title: "Privacy Policy (Draft) — Maven Tech Computers Kft.",
+  title: "Privacy Policy (Draft)",
   description:
     "Draft privacy notice explaining what inquiry data Maven Tech Computers Kft. collects via this website, why it is processed, and how GDPR rights apply.",
 } as const;
@@ -91,7 +91,7 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
 ] as const;
 
 export const TERMS_PAGE_METADATA = {
-  title: "Terms of Service (Draft) — Maven Tech Computers Kft.",
+  title: "Terms of Service (Draft)",
   description:
     "Draft website terms of service governing general use of the Maven Tech Computers Kft. corporate website.",
 } as const;

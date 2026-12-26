@@ -7,7 +7,7 @@ export interface DeliveryStage {
 }
 
 export const PROCESS_PAGE_METADATA = {
-  title: "Delivery Process — Maven Tech Computers Kft.",
+  title: "Delivery Process",
   description:
     "How Maven Tech takes software projects from initial qualification and technical assessment through milestone delivery, QA, and clean handover.",
 } as const;

@@ -11,7 +11,7 @@ export interface WorkEntry {
 }
 
 export const WORK_PAGE_METADATA = {
-  title: "Selected Experience & Technical Demos — Maven Tech Computers Kft.",
+  title: "Selected Experience & Technical Demos",
   description:
     "Transparently attributed engineering experience and internal technical reference demos illustrating Maven Tech's web, backend, and API integration approach.",
 } as const;

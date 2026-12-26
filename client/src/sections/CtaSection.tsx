@@ -13,7 +13,27 @@ import {
 } from "@/components/visuals/RadialBurst";
 import { CTA_CONTENT } from "@/data/home";
 
-export function CtaSection() {
+export interface CtaSectionProps {
+  eyebrow?: string;
+  heading?: string;
+  supportingCopy?: string;
+  primaryCta?: {
+    label: string;
+    href: string;
+  };
+  secondaryCta?: {
+    label: string;
+    href: string;
+  };
+}
+
+export function CtaSection({
+  eyebrow = "Start a Scoped Conversation",
+  heading = CTA_CONTENT.heading,
+  supportingCopy = CTA_CONTENT.supportingCopy,
+  primaryCta = CTA_CONTENT.primaryCta,
+  secondaryCta = CTA_CONTENT.secondaryCta,
+}: CtaSectionProps = {}) {
   const pointerRef = useRef<RadialBurstPointer>({
     x: 0.5,
     y: 0.5,
@@ -74,25 +94,25 @@ export function CtaSection() {
       <div className="container-site relative z-10">
         <FadeInUp className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#7CEBE0] mb-6">
-            Start a Scoped Conversation
+            {eyebrow}
           </p>
 
           <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.12] tracking-[-0.03em] text-white mb-6">
-            {CTA_CONTENT.heading}
+            {heading}
           </h2>
 
           <p className="mx-auto max-w-[52ch] text-base sm:text-lg text-on-dark-muted leading-[1.68] mb-10">
-            {CTA_CONTENT.supportingCopy}
+            {supportingCopy}
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Button
-              href={CTA_CONTENT.primaryCta.href}
+              href={primaryCta.href}
               variant="light"
               size="lg"
               className="group transition-colors duration-300"
             >
-              <span>{CTA_CONTENT.primaryCta.label}</span>
+              <span>{primaryCta.label}</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1"
                 strokeWidth={1.6}
@@ -100,12 +120,12 @@ export function CtaSection() {
               />
             </Button>
             <Button
-              href={CTA_CONTENT.secondaryCta.href}
+              href={secondaryCta.href}
               variant="outline-light"
               size="lg"
               className="bg-deep-navy/40 backdrop-blur-sm transition-colors duration-300"
             >
-              {CTA_CONTENT.secondaryCta.label}
+              {secondaryCta.label}
             </Button>
           </div>
         </FadeInUp>

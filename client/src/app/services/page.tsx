@@ -10,6 +10,7 @@ import {
 import { PageHeader } from "@/components/PageHeader";
 import { Button } from "@/components/ui/Button";
 import { ArchitecturalGridRails } from "@/components/visuals/ArchitecturalGridRails";
+import { SERVICE_LANDING_PAGES } from "@/data/servicePages";
 import {
   ADDITIONAL_CAPABILITIES,
   CORE_SERVICES_DETAIL,
@@ -165,7 +166,7 @@ export default function ServicesPage() {
 
                       <ServiceArchitecturalPlate slug={service.slug} />
 
-                      <div>
+                      <div className="flex flex-wrap items-center gap-4">
                         <Button
                           href={`/contact?type=${service.slug}`}
                           variant="primary"
@@ -179,6 +180,18 @@ export default function ServicesPage() {
                             aria-hidden="true"
                           />
                         </Button>
+
+                        <Link
+                          href={service.detailPageHref}
+                          className="group inline-flex items-center gap-1.5 text-sm font-medium text-tech-teal hover:text-tech-teal-hover transition-colors duration-300"
+                        >
+                          <span>{service.detailPageLabel}</span>
+                          <ArrowRight
+                            className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1"
+                            strokeWidth={1.6}
+                            aria-hidden="true"
+                          />
+                        </Link>
                       </div>
                     </div>
 
@@ -237,8 +250,60 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* Dedicated Service Detail Guides — Clean Internal Linking Hub */}
+      <section className="relative bg-light-surface border-t border-border-subtle/80 py-20 lg:py-24 overflow-hidden">
+        <ArchitecturalGridRails />
+
+        <div className="container-site relative z-10">
+          <FadeInUp className="max-w-2xl mb-12">
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-tech-teal mb-3">
+              Dedicated Service Guides
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-semibold leading-[1.18] tracking-[-0.025em] text-deep-navy mb-3.5">
+              Deep-Dive Pages by Engagement &amp; System Type
+            </h2>
+            <p className="prose-measure text-base text-[#334155] leading-[1.68]">
+              Review detailed deliverables, technical standards, and answers to
+              common questions for each core area we deliver from Budapest.
+            </p>
+          </FadeInUp>
+
+          <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {SERVICE_LANDING_PAGES.map((page) => (
+              <StaggerItem key={page.slug} className="flex">
+                <article className="group flex flex-col justify-between gap-6 w-full rounded-panel border border-border-subtle/80 bg-white p-7 sm:p-8 shadow-card-subtle transition-colors duration-300 hover:border-tech-teal/40">
+                  <div>
+                    <span className="block text-xs font-medium tabular-nums text-tech-teal mb-3">
+                      {page.number}
+                    </span>
+                    <h3 className="text-lg sm:text-xl font-semibold leading-[1.3] text-deep-navy mb-2.5">
+                      {page.shortTitle}
+                    </h3>
+                    <p className="text-sm sm:text-[15px] text-[#334155] leading-[1.68]">
+                      {page.shortSummary}
+                    </p>
+                  </div>
+
+                  <Link
+                    href={page.path}
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-tech-teal hover:text-tech-teal-hover transition-colors duration-300"
+                  >
+                    <span>{page.anchorText}</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1"
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </article>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </div>
+      </section>
+
       {/* Additional Project-Dependent Capabilities — Hairline Editorial Table */}
-      <section className="relative bg-light-surface border-y border-border-subtle/80 py-20 lg:py-28 overflow-hidden">
+      <section className="relative bg-white border-y border-border-subtle/80 py-20 lg:py-28 overflow-hidden">
         <ArchitecturalGridRails />
 
         <div className="container-site relative z-10">
@@ -282,7 +347,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Engagement Models — 4-Column Hairline Architectural Strip */}
-      <section className="relative bg-white py-20 lg:py-28 overflow-hidden">
+      <section className="relative bg-light-surface py-20 lg:py-28 overflow-hidden">
         <ArchitecturalGridRails />
 
         <div className="container-site relative z-10">
@@ -326,17 +391,28 @@ export default function ServicesPage() {
                     </p>
                   </div>
 
-                  <Link
-                    href={`/contact?type=${model.contactType}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-tech-teal hover:text-tech-teal-hover transition-colors duration-300"
-                  >
-                    <span>Inquire</span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1"
-                      strokeWidth={1.6}
-                      aria-hidden="true"
-                    />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <Link
+                      href={`/contact?type=${model.contactType}`}
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-tech-teal hover:text-tech-teal-hover transition-colors duration-300"
+                    >
+                      <span>Inquire</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-1"
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                      />
+                    </Link>
+
+                    {model.id === "white-label" ? (
+                      <Link
+                        href="/services/agency-partner"
+                        className="text-xs font-medium text-slate hover:text-tech-teal transition-colors duration-300"
+                      >
+                        Agency Partner Guide
+                      </Link>
+                    ) : null}
+                  </div>
                 </article>
               </StaggerItem>
             ))}

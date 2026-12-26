@@ -13,7 +13,7 @@ export interface TeamMember {
 }
 
 export const ABOUT_PAGE_METADATA = {
-  title: "About — Maven Tech Computers Kft.",
+  title: "About",
   description:
     "About Maven Tech Computers Kft., a Hungary-based software development partner focused on practical web, backend, and API engineering for digital agencies and SMEs.",
 } as const;

@@ -25,9 +25,23 @@ export const SITE_CONFIG = {
   name: "Maven Tech",
   legalName: "Maven Tech Computers Kft.",
   url: SITE_URL,
-  defaultTitle: "Maven Tech — Software Development Partner for Agencies & SMEs",
+  defaultTitle:
+    "Maven Tech — Software Development Partner for European Agencies & B2B Teams",
+  titleTemplate: "%s | Maven Tech",
   defaultDescription:
-    "Maven Tech Computers Kft. helps digital agencies and growing businesses deliver reliable web, backend, and API integration software through practical engineering and structured delivery.",
+    "Budapest-based software engineering partner for European digital agencies and B2B teams. Reliable Next.js web applications, Node.js backends, API integrations, white-label agency delivery, and legacy modernization.",
+  locality: "Budapest",
   countryCode: "HU",
-  areaServed: "Europe",
+  areaServed: ["HU", "EU"] as const,
+  timezone: "CET / CEST",
+  /**
+   * Optional pre-launch placeholders — populate via environment variables
+   * before public production launch so structured data stays 100% factual.
+   */
+  placeholders: {
+    streetAddress: process.env.NEXT_PUBLIC_COMPANY_STREET_ADDRESS?.trim() || "",
+    postalCode: process.env.NEXT_PUBLIC_COMPANY_POSTAL_CODE?.trim() || "",
+    registrationNumber: process.env.NEXT_PUBLIC_COMPANY_REG_NUMBER?.trim() || "",
+    contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "",
+  },
 } as const;

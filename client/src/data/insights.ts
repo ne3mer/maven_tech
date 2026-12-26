@@ -12,7 +12,7 @@ export interface PlannedTopicTrack {
 }
 
 export const INSIGHTS_PAGE_METADATA = {
-  title: "Insights — Maven Tech Computers Kft.",
+  title: "Insights",
   description:
     "Practical engineering notes and technical guides on web architecture, backend systems, API integrations, and structured B2B delivery—publishing soon.",
 } as const;

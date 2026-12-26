@@ -9,7 +9,7 @@ import { TrustStrip } from "@/sections/TrustStrip";
 import { WhyMavenSection } from "@/sections/WhyMavenSection";
 
 export const metadata: Metadata = {
-  title: HOME_METADATA.title,
+  title: { absolute: HOME_METADATA.title },
   description: HOME_METADATA.description,
   alternates: { canonical: "/" },
 };

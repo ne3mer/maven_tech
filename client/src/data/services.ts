@@ -12,6 +12,8 @@ export interface DetailedService {
   deliverables: readonly string[];
   engagementFit: readonly string[];
   ctaLabel: string;
+  detailPageHref: string;
+  detailPageLabel: string;
 }
 
 export interface AdditionalCapability {
@@ -29,9 +31,9 @@ export interface EngagementModel {
 }
 
 export const SERVICES_PAGE_METADATA = {
-  title: "Services — Maven Tech Computers Kft.",
+  title: "Software Development Services",
   description:
-    "Core web development, backend engineering, and API & system integration services for digital agencies and SMEs, plus flexible engagement models.",
+    "Core web development, backend engineering, API & system integration, white-label agency partnerships, and MVP modernization from Budapest, Hungary.",
 } as const;
 
 export const SERVICES_HEADER = {
@@ -63,6 +65,8 @@ export const CORE_SERVICES_DETAIL: readonly DetailedService[] = [
       "Scoped Pilot",
     ],
     ctaLabel: "Discuss Web Development",
+    detailPageHref: "/services/web-applications",
+    detailPageLabel: "Explore Custom Web Applications",
   },
   {
     number: "02",
@@ -84,6 +88,8 @@ export const CORE_SERVICES_DETAIL: readonly DetailedService[] = [
       "Scoped Pilot",
     ],
     ctaLabel: "Discuss Backend Engineering",
+    detailPageHref: "/services/mvp-modernization",
+    detailPageLabel: "Explore MVP & Legacy Modernization",
   },
   {
     number: "03",
@@ -105,6 +111,8 @@ export const CORE_SERVICES_DETAIL: readonly DetailedService[] = [
       "White-Label for Agencies",
     ],
     ctaLabel: "Discuss API & Integration",
+    detailPageHref: "/services/api-integrations",
+    detailPageLabel: "Explore Custom API & System Integrations",
   },
 ] as const;
 

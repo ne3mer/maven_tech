@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { SERVICE_LANDING_PAGES } from "@/data/servicePages";
 import { SITE_URL } from "@/lib/site";
 
-const LAST_MODIFIED = new Date("2026-12-20");
+const LAST_MODIFIED = new Date("2026-12-26");
 
 const PUBLIC_ROUTES: ReadonlyArray<{
   path: string;
@@ -10,6 +11,11 @@ const PUBLIC_ROUTES: ReadonlyArray<{
 }> = [
   { path: "", changeFrequency: "weekly", priority: 1.0 },
   { path: "/services", changeFrequency: "monthly", priority: 0.9 },
+  ...SERVICE_LANDING_PAGES.map((service) => ({
+    path: service.path,
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
+  })),
   { path: "/process", changeFrequency: "monthly", priority: 0.8 },
   { path: "/work", changeFrequency: "monthly", priority: 0.8 },
   { path: "/about", changeFrequency: "monthly", priority: 0.7 },

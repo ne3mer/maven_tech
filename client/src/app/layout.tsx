@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { Providers } from "@/components/Providers";
+import { OrganizationJsonLd } from "@/components/seo/JsonLd";
 import { SITE_CONFIG } from "@/lib/site";
 import "./globals.css";
 
@@ -20,7 +21,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
-  title: SITE_CONFIG.defaultTitle,
+  title: {
+    default: SITE_CONFIG.defaultTitle,
+    template: SITE_CONFIG.titleTemplate,
+  },
   description: SITE_CONFIG.defaultDescription,
   alternates: {
     canonical: "/",
@@ -29,8 +33,14 @@ export const metadata: Metadata = {
     title: SITE_CONFIG.defaultTitle,
     description: SITE_CONFIG.defaultDescription,
     type: "website",
+    locale: "en_US",
     siteName: SITE_CONFIG.name,
     url: SITE_CONFIG.url,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_CONFIG.defaultTitle,
+    description: SITE_CONFIG.defaultDescription,
   },
   icons: {
     icon: [
@@ -49,19 +59,6 @@ export const metadata: Metadata = {
     apple: "/maven-tech-master-pack/apple-touch-icon.png",
   },
 };
-
-const ORGANIZATION_JSON_LD = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: SITE_CONFIG.legalName,
-  url: SITE_CONFIG.url,
-  areaServed: SITE_CONFIG.areaServed,
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Budapest",
-    addressCountry: SITE_CONFIG.countryCode,
-  },
-} as const;
 
 const LIGHT_ROOT_STYLE = {
   backgroundColor: "#ffffff",
@@ -83,12 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         className="font-sans bg-white text-[#0B1F33] min-h-full flex flex-col"
         style={LIGHT_ROOT_STYLE}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(ORGANIZATION_JSON_LD),
-          }}
-        />
+        <OrganizationJsonLd />
         <Providers>
           <Navbar />
           <main className="flex-1 bg-white">{children}</main>

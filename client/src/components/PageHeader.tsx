@@ -3,21 +3,29 @@
 import { ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { EASE_OUT_EXPO } from "@/components/motion/MotionPrimitives";
 import { ArchitecturalGridRails } from "@/components/visuals/ArchitecturalGridRails";
 
 export interface PageHeaderProps {
   breadcrumbLabel: string;
+  parentBreadcrumb?: {
+    label: string;
+    href: string;
+  };
   eyebrow: string;
   title: string;
   description: string;
+  actions?: ReactNode;
 }
 
 export function PageHeader({
   breadcrumbLabel,
+  parentBreadcrumb,
   eyebrow,
   title,
   description,
+  actions,
 }: PageHeaderProps) {
   return (
     <section className="relative overflow-hidden bg-white border-b border-border-subtle/80 py-18 sm:py-22 lg:py-26">
@@ -49,6 +57,21 @@ export function PageHeader({
             <li aria-hidden="true">
               <ChevronRight className="h-3.5 w-3.5 text-border-strong" />
             </li>
+            {parentBreadcrumb ? (
+              <>
+                <li>
+                  <Link
+                    href={parentBreadcrumb.href}
+                    className="transition-colors duration-300 hover:text-tech-teal"
+                  >
+                    {parentBreadcrumb.label}
+                  </Link>
+                </li>
+                <li aria-hidden="true">
+                  <ChevronRight className="h-3.5 w-3.5 text-border-strong" />
+                </li>
+              </>
+            ) : null}
             <li aria-current="page" className="text-deep-navy">
               {breadcrumbLabel}
             </li>
@@ -77,10 +100,21 @@ export function PageHeader({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.24, ease: EASE_OUT_EXPO }}
-          className="prose-measure text-base sm:text-lg text-[#475569] leading-[1.68]"
+          className="prose-measure text-base sm:text-lg text-[#334155] leading-[1.68]"
         >
           {description}
         </motion.p>
+
+        {actions ? (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.32, ease: EASE_OUT_EXPO }}
+            className="mt-8 flex flex-wrap items-center gap-4"
+          >
+            {actions}
+          </motion.div>
+        ) : null}
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ export interface ProjectTypeOption {
 }
 
 export const CONTACT_PAGE_METADATA = {
-  title: "Contact — Maven Tech Computers Kft.",
+  title: "Contact",
   description:
     "Share your web, backend, or API integration goals with Maven Tech Computers Kft. Expect a clear, honest response within 1–2 business days.",
 } as const;
