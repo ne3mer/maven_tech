@@ -1,6 +1,6 @@
 const DEFAULT_SITE_URL = "https://maventech.example";
 const DEFAULT_CONTACT_EMAIL = "ceo@maventech.eu";
-const DEFAULT_COMPANY_PHONE = "+36 70 402 6493";
+const DEFAULT_COMPANY_PHONE = "+36 70 783 0161";
 
 function resolveSiteUrl(): string {
   const explicitUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
