@@ -50,6 +50,9 @@ export function OrganizationJsonLd() {
     address,
     ...(contactEmail ? { email: contactEmail } : {}),
     ...(SITE_CONFIG.phone ? { telephone: SITE_CONFIG.phone } : {}),
+    ...(SITE_CONFIG.socialLinks.linkedin
+      ? { sameAs: [SITE_CONFIG.socialLinks.linkedin] }
+      : {}),
     ...(taxNumber ? { taxID: taxNumber } : {}),
     ...(registrationNumber
       ? {

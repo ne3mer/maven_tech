@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/ContactForm";
@@ -118,6 +118,25 @@ export default function ContactPage() {
                         className="text-tech-teal underline decoration-tech-teal/35 underline-offset-4 transition-colors duration-200 hover:text-tech-teal-hover hover:decoration-tech-teal"
                       >
                         {SITE_CONFIG.phone}
+                      </a>
+                    </dd>
+                  </div>
+
+                  <div className="px-3 py-4 sm:px-4 flex items-center justify-between gap-4">
+                    <dt className="text-slate">LinkedIn</dt>
+                    <dd className="font-medium text-right">
+                      <a
+                        href={SITE_CONFIG.socialLinks.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-tech-teal underline decoration-tech-teal/35 underline-offset-4 transition-colors duration-200 hover:text-tech-teal-hover hover:decoration-tech-teal"
+                      >
+                        <span>linkedin.com/company/maven-tech-eu</span>
+                        <ArrowUpRight
+                          className="h-3.5 w-3.5 shrink-0"
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
                       </a>
                     </dd>
                   </div>

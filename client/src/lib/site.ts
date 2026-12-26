@@ -1,6 +1,7 @@
 const DEFAULT_SITE_URL = "https://maventech.example";
 const DEFAULT_CONTACT_EMAIL = "ceo@maventech.eu";
 const DEFAULT_COMPANY_PHONE = "+36 70 783 0161";
+const DEFAULT_LINKEDIN_URL = "https://www.linkedin.com/company/maven-tech-eu";
 
 function resolveSiteUrl(): string {
   const explicitUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -28,6 +29,8 @@ const publicContactEmail =
 const companyPhone =
   process.env.NEXT_PUBLIC_COMPANY_PHONE?.trim() || DEFAULT_COMPANY_PHONE;
 const companyPhoneHref = `tel:${companyPhone.replace(/[^\d+]/g, "")}`;
+const linkedinUrl =
+  process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() || DEFAULT_LINKEDIN_URL;
 
 export const SITE_CONFIG = {
   name: "Maven Tech",
@@ -37,6 +40,9 @@ export const SITE_CONFIG = {
   contactEmail: publicContactEmail,
   phone: companyPhone,
   phoneHref: companyPhoneHref,
+  socialLinks: {
+    linkedin: linkedinUrl,
+  },
   defaultTitle:
     "Maven Tech — Software Development Partner for European Agencies & B2B Teams",
   titleTemplate: "%s | Maven Tech",
