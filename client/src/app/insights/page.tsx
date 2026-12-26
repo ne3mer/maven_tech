@@ -108,7 +108,7 @@ export default function InsightsPage() {
                         size="md"
                         className="group/btn transition-colors duration-300"
                       >
-                        <span>Read Checklist</span>
+                        <span>{article.ctaLabel}</span>
                         <ArrowRight
                           className="h-4 w-4 transition-transform duration-300 ease-out group-hover/btn:translate-x-1"
                           strokeWidth={1.6}
